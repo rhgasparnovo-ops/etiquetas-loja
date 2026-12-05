@@ -84,9 +84,11 @@ button,.chip-btn,.bnav button,.list-item-actions button,.tipo-selector button,in
 .hdr-logos .divider{width:1px;height:20px;background:var(--line)}
 .hdr-txt strong{font-size:19px;font-weight:800;letter-spacing:-.02em}
 .hdr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.auth-card{display:flex;align-items:center;gap:6px;height:42px;padding:0 6px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);overflow:hidden;box-shadow:var(--sh-1)}
+.auth-card{display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 6px 3px 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);overflow:visible;box-shadow:var(--sh-1);max-width:100%}
 .auth-card.logged{background:#f0fdf4;border-color:#bbf7d0}
-.auth-icon{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.auth-card.need-login{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.auth-icon{width:32px;height:32px;border-radius:50%;flex-shrink:0;background:var(--brand-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;overflow:hidden}
+.auth-icon img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .auth-card.logged .auth-icon{background:linear-gradient(135deg,#22c55e,#16a34a)}
 .auth-icon svg{width:14px;height:14px}
 .auth-txt{display:none;flex-direction:column;line-height:1.15;min-width:0;padding-right:4px}
@@ -94,11 +96,23 @@ button,.chip-btn,.bnav button,.list-item-actions button,.tipo-selector button,in
 .auth-txt strong{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .auth-txt span{font-size:11px;color:var(--ink-3);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth-card.logged .auth-txt span{color:#14532d;font-weight:600}
-.auth-btn{display:flex;align-items:center;flex-shrink:0}
-.auth-btn > div[data-gsi]{transform:scale(.82);transform-origin:center right;margin:-4px -12px}
+.auth-btn{display:flex;align-items:center;flex-shrink:0;min-height:34px}
+.auth-retry{display:none;align-items:center;justify-content:center;gap:5px;padding:6px 12px;background:var(--brand-grad);color:#fff;border-radius:var(--r-pill);font-size:12px;font-weight:800;white-space:nowrap}
 .auth-logout{display:none;align-items:center;justify-content:center;padding:6px 14px;background:#fff;color:#b91c1c;border:1px solid #fecaca;border-radius:var(--r-pill);font-size:11.5px;font-weight:800;white-space:nowrap}
 .auth-card.logged .auth-logout{display:inline-flex}
-.auth-card.logged .auth-btn{display:none}
+.auth-card.logged .auth-btn,.auth-card.logged .auth-retry{display:none}
+@media (max-width:600px){
+  .app-header{padding:10px 12px;padding-top:calc(10px + var(--safe-t));padding-left:calc(12px + var(--safe-l));padding-right:calc(12px + var(--safe-r))}
+  .hdr-inner{flex-wrap:wrap;gap:8px;align-items:center}
+  .hdr-left{flex-direction:row;align-items:center;gap:10px;flex:1 1 auto}
+  .hdr-logos{padding:4px 8px}
+  .hdr-logos img{height:22px;max-width:52px}
+  .hdr-txt strong{font-size:16px}
+  .hdr-actions{width:100%;justify-content:flex-end}
+  .auth-card{width:100%;justify-content:space-between;padding:4px 8px}
+  .auth-card:not(.logged){justify-content:space-between}
+  .auth-txt span{max-width:170px}
+}
 .main{max-width:1500px;margin:0 auto;padding:18px 16px;padding-bottom:calc(150px + var(--safe-b))}
 .grid-main{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .col-form{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -126,9 +140,15 @@ body[data-view="editor"] .view-editor,body[data-view="preview"] .view-preview,bo
 input[type=text],input[type=email],input[type=number],input[type=date],input[type=search],select,textarea{width:100%;padding:13px 14px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);color:var(--ink);font-weight:600;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;font-size:16px;transition:all .16s}
 input[type=text],textarea,input[type=search]{text-transform:uppercase}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 4px rgba(200,16,46,.09)}
-select{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c8102e' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-position:calc(100% - 14px) 50%;background-repeat:no-repeat;padding-right:42px}
+select{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23c8102e' d='M6 8L0 0h12z'/%3E%3C/svg%3E");background-position:calc(100% - 14px) 50%;background-repeat:no-repeat;padding-right:42px}
+select::-ms-expand{display:none}
+input[type=file]{width:100%;padding:12px 14px;background:var(--surface-2);border:1.5px dashed var(--line-2);border-radius:var(--r-md);color:var(--ink-2);font-size:13.5px!important;font-weight:600;cursor:pointer;transition:all .16s}
+input[type=file]:hover{border-color:var(--brand);background:#fff}
+input[type=file]::file-selector-button{margin-right:12px;padding:8px 14px;border:none;border-radius:var(--r-pill);background:var(--brand-grad);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:opacity .15s}
+input[type=file]::file-selector-button:hover{opacity:.92}
 input.input-error,select.input-error{border-color:var(--danger)!important;background:#fef2f2!important;box-shadow:0 0 0 4px rgba(220,38,38,.12)!important}
-.input-hero{font-size:17px!important;font-weight:800!important;padding:16px!important;min-height:58px!important;background:var(--brand-tint)!important;border-color:#fbd0d8!important}
+.input-hero{font-size:17px!important;font-weight:800!important;padding:16px!important;min-height:58px!important;background:#fff!important;border-color:#d9dee6!important}
+.input-hero:focus{border-color:var(--brand)!important}
 .check-row{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--r-md);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink-2);line-height:1.4}
 .check-row input[type=checkbox]{width:22px;height:22px;min-width:22px;accent-color:var(--brand);margin-top:1px}
 .check-row.checked{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
@@ -285,9 +305,13 @@ body[data-view="fila"] .floating-clear{display:flex}
 .list-item-actions button:active{transform:scale(.92)}
 .btn-remove{background:#fef2f2!important;color:#b91c1c!important}
 .btn-save-queue{background:#ecfdf5!important;color:#047857!important}
+.btn-edit-queue{background:#fff7ed!important;color:#c2410c!important}
 .btn-dup{background:#eff6ff!important;color:#1d4ed8!important}
 .btn-load{background:#ecfdf5!important;color:#047857!important}
-.copies-input{width:64px;height:42px;padding:0 6px;font-size:16px;font-weight:800;text-align:center;border-radius:var(--r-sm);background:#fff;border:1.5px solid var(--line)}
+.copies-stepper{display:inline-flex;align-items:center;gap:4px;margin-right:auto}
+.copies-btn{width:38px;height:40px;min-width:38px;border-radius:var(--r-sm);background:var(--surface-3);color:var(--ink);font-size:18px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.copies-btn:active{transform:scale(.93)}
+.copies-input{width:56px;height:40px;padding:0 4px;font-size:16px;font-weight:800;text-align:center;border-radius:var(--r-sm);background:#fff;border:1.5px solid var(--line)}
 .empty-msg{text-align:center;color:var(--ink-3);font-size:13px;padding:24px 12px;line-height:1.5}
 .chip-mini{display:inline-block;background:var(--brand-soft);border-radius:6px;padding:2px 7px;font-size:10px;font-weight:800;color:var(--brand);text-transform:uppercase;vertical-align:middle;line-height:1.2;white-space:nowrap}
 .bc-badge{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:var(--r-pill);margin-left:6px}
@@ -298,7 +322,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 .queue-item .list-item-info{width:100%}
 .queue-item .list-item-info strong{font-size:14px;font-weight:700}
 .queue-item .list-item-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;width:100%;padding-top:0;flex-wrap:nowrap}
-@media (max-width:520px){.queue-item .list-item-actions{gap:5px}.queue-item .copies-input{flex:1 1 auto;min-width:64px;width:auto;max-width:none}}
+@media (max-width:520px){.queue-item .list-item-actions{gap:5px}}
 .confirm-overlay,.name-modal,.email-modal,.install-modal,.preview-modal,.modal,.pro-print-overlay,.choice-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;z-index:99990}
 .confirm-overlay.show,.name-modal.show,.email-modal.show,.install-modal.show,.preview-modal.show,.modal.show,.pro-print-overlay.show,.choice-modal.show{display:flex}
 .confirm-overlay{background:rgba(15,23,42,.55);z-index:100001;backdrop-filter:blur(8px)}
@@ -434,7 +458,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 .sync-toggle.active svg{stroke:#fff}
 .sync-toggle.active .sync-label-full{color:#fff}
 .sync-toggle:active{transform:scale(.96)}
-@media (max-width:480px){.sync-toggle{padding:0 10px;gap:4px;min-width:58px;font-size:11px}.sync-toggle .sync-label-full{display:none}}
+@media (max-width:480px){.sync-toggle{padding:0 10px;gap:5px;min-width:66px;font-size:11px}}
 
 .price-iva-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,170px);gap:10px;align-items:start;width:100%;min-width:0}
 .price-iva-wrap > input[type=text]{min-width:0;width:100%}
@@ -516,7 +540,13 @@ body[data-view="fila"] .floating-clear{display:flex}
 }
 .db-tool:hover:not(:disabled){background:var(--surface-2);border-color:var(--line-2)}
 .db-tool:active:not(:disabled){transform:scale(.96)}
-.db-tool:disabled{opacity:.45;cursor:not-allowed}
+.db-tool:disabled{opacity:.65;cursor:not-allowed;background:var(--surface-3)!important;color:var(--ink-2)!important;box-shadow:none!important;border-color:var(--line)!important}
+.db-maintenance{margin-top:4px;border:1px dashed var(--line-2);border-radius:var(--r-md);padding:8px 10px;background:var(--surface-2)}
+.db-maintenance > summary{cursor:pointer;font-size:11.5px;font-weight:800;color:var(--ink-2);list-style:none;display:flex;align-items:center;justify-content:space-between;user-select:none}
+.db-maintenance > summary::-webkit-details-marker{display:none}
+.db-maintenance > summary::after{content:"▾";font-size:12px;color:var(--ink-3);transition:transform .16s}
+.db-maintenance[open] > summary::after{transform:rotate(180deg)}
+.db-maintenance-body{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}
 .db-tool.add{background:linear-gradient(135deg,#10b981,#059669);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(16,185,129,.22);font-weight:900}
 .db-tool.add:hover:not(:disabled){box-shadow:0 4px 14px rgba(16,185,129,.32)}
 .db-tool.danger{border-color:#fecaca;color:#b91c1c}
@@ -582,10 +612,8 @@ body[data-view="fila"] .floating-clear{display:flex}
       <div class="auth-card" id="authCard">
         <div class="auth-icon" id="authIcon">🔒</div>
         <div class="auth-txt"><strong id="authTitle">Sessão</strong><span id="authSub">Entrar</span></div>
-        <div class="auth-btn" data-gsi>
-          <div id="g_id_onload" data-client_id="268940510478-ko2qq87rmqsa1vn9qq8uci5aq50ofvvi.apps.googleusercontent.com" data-callback="handleCredentialResponse" data-auto_prompt="false" data-cancel_on_tap_outside="false" data-context="signin" data-itp_support="true"></div>
-          <div class="g_id_signin" data-type="standard" data-theme="outline" data-size="large" data-text="continue_with" data-shape="pill" data-logo_alignment="left" data-locale="pt-PT"></div>
-        </div>
+        <div class="auth-btn" id="gsiBtnWrap"></div>
+        <button type="button" class="auth-retry" id="authRetryBtn">🔑 Entrar</button>
         <button type="button" class="auth-logout" id="authLogoutBtn">Sair</button>
       </div>
     </div>
@@ -817,11 +845,17 @@ body[data-view="fila"] .floating-clear{display:flex}
             <button type="button" class="db-tool select-all" id="dbSelectAllBtn" data-tip="Selecionar / desselecionar todas as etiquetas visíveis">☑️ Selecionar todas</button>
             <button type="button" class="db-tool add" id="dbAddSelectedBtn" disabled data-tip="Adicionar as etiquetas marcadas à fila">➕ Adicionar selecionadas</button>
             <button type="button" class="db-tool" id="syncBancoBtn" data-tip="Sincronizar banco de imagens">🔄 Banco</button>
-            <button type="button" class="db-tool" id="repararPartilhasBtn" data-tip="Reparar permissões das imagens do Drive" style="border-color:#fde68a;color:#92400e;background:#fffbeb">🔧 Reparar</button>
-            <button type="button" class="db-tool" id="optimizarImagensBtn" data-tip="Comprimir imagens do banco">📉 Otimizar</button>
-            <button type="button" class="db-tool danger" id="apagarTudoBtn" data-tip="Apagar TODAS as etiquetas do Drive">🗑️ Apagar todas</button>
-            <button type="button" class="db-tool ghost-red" id="hardResetBtn" data-tip="Limpar cache local e ressincronizar">🔥 Reset</button>
           </div>
+
+          <details class="db-maintenance">
+            <summary>⚙️ Manutenção avançada (Drive &amp; Cache)</summary>
+            <div class="db-maintenance-body">
+              <button type="button" class="db-tool" id="repararPartilhasBtn" data-tip="Reparar permissões das imagens do Drive" style="border-color:#fde68a;color:#92400e;background:#fffbeb">🔧 Reparar</button>
+              <button type="button" class="db-tool" id="optimizarImagensBtn" data-tip="Comprimir imagens do banco">📉 Otimizar</button>
+              <button type="button" class="db-tool danger" id="apagarTudoBtn" data-tip="Apagar TODAS as etiquetas do Drive">🗑️ Apagar todas</button>
+              <button type="button" class="db-tool ghost-red" id="hardResetBtn" data-tip="Limpar cache local e ressincronizar">🔥 Reset</button>
+            </div>
+          </details>
 
           <div id="dbListContainer"><div class="empty-msg">A carregar…</div></div>
         </div>
@@ -896,10 +930,10 @@ body[data-view="fila"] .floating-clear{display:flex}
 </main>
 
 <nav class="bnav">
-  <button type="button" data-view="editor" class="active" data-tip="Editor"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Editor</button>
-  <button type="button" data-view="fila" data-tip="Fila de Impressão"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Fila<span class="n-badge" id="bnQueueBadge"></span></button>
-  <button type="button" data-view="drive" data-tip="Etiquetas Guardadas"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Drive</button>
-  <button type="button" data-view="mais" data-tip="Mais opções"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>Mais</button>
+  <button type="button" data-view="editor" class="active"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Editor</button>
+  <button type="button" data-view="fila"><svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Fila<span class="n-badge" id="bnQueueBadge"></span></button>
+  <button type="button" data-view="drive"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Drive</button>
+  <button type="button" data-view="mais"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>Mais</button>
 </nav>
 
 <button type="button" class="floating-preview" id="floatingPreviewBtn" data-tip="Ver pré-visualização"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -1095,7 +1129,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 /* 2. CONSTANTES */
 const API_URL = 'https://balcao-api.rh-gasparnovo.workers.dev/';
 const GOOGLE_CLIENT_ID = '268940510478-ko2qq87rmqsa1vn9qq8uci5aq50ofvvi.apps.googleusercontent.com';
-const AUTH_KEY_JWT='balcao_jwt', AUTH_KEY_EXP='balcao_jwt_exp', AUTH_KEY_USER='balcao_jwt_user';
+const AUTH_KEY_JWT='balcao_jwt', AUTH_KEY_EXP='balcao_jwt_exp', AUTH_KEY_USER='balcao_jwt_user', AUTH_KEY_LOGOUT='balcao_logged_out';
 const SESSION_TTL_SECONDS = 365*24*3600;
 const CACHE_KEY = 'balcao_cache_v251';
 const CACHE_SCHEMA_VERSION = 20;
@@ -1171,16 +1205,36 @@ function sanitizePriceAll(){
   });
 }
 
-let _reauthPromise = null, _currentUser = null;
+let _reauthPromise = null, _currentUser = null, _gsiInitialized = false, _gsiButtonRendered = false;
 function parseJwt(token){ if(!token) return null; try{ var b=String(token).split('.')[1]; if(!b) return null; var s=b.replace(/-/g,'+').replace(/_/g,'/'); var pad=s+'==='.slice((s.length+3)%4); return JSON.parse(decodeURIComponent(atob(pad).split('').map(function(c){ return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2); }).join(''))); }catch(e){ return null; } }
 function getStoredToken(){ try{ var t=localStorage.getItem(AUTH_KEY_JWT); var e=parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10); if(!t||!e) return null; if(e-60<=Math.floor(Date.now()/1000)) return null; return t; }catch(e){ return null; } }
 function clearStoredToken(){ try{ localStorage.removeItem(AUTH_KEY_JWT); localStorage.removeItem(AUTH_KEY_EXP); localStorage.removeItem(AUTH_KEY_USER); }catch(e){} _currentUser=null; }
-function atualizarUICredenciais(){
+function isAuthErrorMsg(msg){ return /Sem credenciais|Sessão inválida|Sessão expirada|Sessão corrompida|Conta revogada|Conta não autorizada/i.test(String(msg||'')); }
+function atualizarUICredenciais(needLogin){
   var card=document.getElementById('authCard'), t=document.getElementById('authTitle'), s=document.getElementById('authSub'), ic=document.getElementById('authIcon');
   if(!card||!t||!s||!ic) return;
   var token=getStoredToken();
-  if(token){ var info=_currentUser||(parseJwt(token)||{}); card.classList.add('logged'); t.textContent='Sessão'; s.textContent=info.email||info.name||'Ativo'; ic.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>'; }
-  else { card.classList.remove('logged'); t.textContent='Sessão'; s.textContent='Entrar'; ic.innerHTML='🔒'; }
+  if(token){
+    var info=_currentUser||(parseJwt(token)||{});
+    card.classList.add('logged');
+    card.classList.remove('need-login');
+    t.textContent='Sessão';
+    s.textContent=info.email||info.name||'Ativo';
+    if(info.picture){
+      ic.innerHTML='<img src="'+escapeAttr(info.picture)+'" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.textContent=\'✓\'">';
+    } else {
+      ic.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>';
+    }
+  } else {
+    card.classList.remove('logged');
+    card.classList.toggle('need-login', !!needLogin);
+    t.textContent='Sessão';
+    s.textContent='Entrar';
+    ic.innerHTML='🔒';
+    if(window.google && google.accounts && google.accounts.id){
+      inicializarBotaoGoogle(false);
+    }
+  }
 }
 window.handleCredentialResponse = async function(response){
   if(!response||!response.credential) return;
@@ -1192,11 +1246,13 @@ window.handleCredentialResponse = async function(response){
     var permToken=j.data.sessionToken, user=j.data.user||{};
     var exp = Math.floor(Date.now()/1000)+SESSION_TTL_SECONDS;
     localStorage.setItem(AUTH_KEY_JWT,permToken); localStorage.setItem(AUTH_KEY_EXP,String(exp)); localStorage.setItem(AUTH_KEY_USER,JSON.stringify(user));
-    _currentUser=user; atualizarUICredenciais(); setStatus("Sessão iniciada","success"); toast('Sessão iniciada!','success'); carregarTudo({manual:true});
+    try{ localStorage.removeItem(AUTH_KEY_LOGOUT); }catch(e){}
+    _currentUser=user; atualizarUICredenciais(false); setStatus("Sessão iniciada","success"); toast('Sessão iniciada!','success'); carregarTudo({manual:true});
   }catch(err){ setStatus("Erro no login","error"); toast('Erro no login: '+err.message,'error'); }
 };
 function fazerLogout(){
   var tk = getStoredToken();
+  try{ localStorage.setItem(AUTH_KEY_LOGOUT, '1'); }catch(e){}
   if(tk){
     try{
       fetch(API_URL, {
@@ -1207,13 +1263,14 @@ function fazerLogout(){
       }).catch(function(){});
     }catch(e){}
   }
-  clearStoredToken(); atualizarUICredenciais();
+  clearStoredToken(); atualizarUICredenciais(false);
   try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){}
   toast('Sessão terminada','info');
-  setTimeout(function(){ location.reload(); },400);
+  setTimeout(function(){ location.reload(); },350);
 }
 
 function tentarReauthSilenciosa(){
+  try{ if(localStorage.getItem(AUTH_KEY_LOGOUT) === '1') return Promise.resolve(false); }catch(e){}
   if(_reauthPromise) return _reauthPromise;
   _reauthPromise = new Promise(function(resolve){
     var done = false;
@@ -1221,41 +1278,96 @@ function tentarReauthSilenciosa(){
     function restaurar(){ try{ window.handleCredentialResponse = _origHCR; }catch(e){} }
     var tid = setTimeout(function(){
       if(!done){ done = true; restaurar(); _reauthPromise = null; resolve(false); }
-    }, 8000);
+    }, 6000);
     window.handleCredentialResponse = async function(r){
       try{ await _origHCR(r); }catch(e){}
-      if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(true); }
+      if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(!!getStoredToken()); }
     };
     try{
       if(!window.google || !google.accounts || !google.accounts.id){
         clearTimeout(tid); restaurar(); _reauthPromise = null; done = true; return resolve(false);
       }
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: window.handleCredentialResponse,
-        auto_select: true,
-        cancel_on_tap_outside: false,
-        itp_support: true,
-        use_fedcm_for_prompt: true
-      });
+      if(!_gsiInitialized){
+        google.accounts.id.initialize({
+          client_id: GOOGLE_CLIENT_ID,
+          callback: function(r){ return window.handleCredentialResponse(r); },
+          auto_select: true,
+          cancel_on_tap_outside: true,
+          itp_support: true,
+          use_fedcm_for_prompt: true
+        });
+        _gsiInitialized = true;
+      }
       google.accounts.id.prompt(function(n){
         try{
-          if(n && n.isNotDisplayed && n.isNotDisplayed()){ if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(false); } }
-          if(n && n.isSkippedMoment && n.isSkippedMoment()){ if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(false); } }
+          if(n && ((n.isNotDisplayed && n.isNotDisplayed()) || (n.isSkippedMoment && n.isSkippedMoment()))){
+            if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(false); }
+          }
         }catch(e){}
       });
     }catch(e){ clearTimeout(tid); restaurar(); _reauthPromise = null; done = true; resolve(false); }
   });
   return _reauthPromise;
 }
-function inicializarBotaoGoogle(){
-  if(!window.google||!google.accounts||!google.accounts.id) return;
+function inicializarBotaoGoogle(forceRender){
+  var wrap = document.getElementById('gsiBtnWrap');
+  var retryBtn = document.getElementById('authRetryBtn');
+  if(!window.google || !google.accounts || !google.accounts.id){
+    if(retryBtn && !getStoredToken()) retryBtn.style.display = 'inline-flex';
+    return false;
+  }
   try{
-    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:window.handleCredentialResponse,auto_select:false,cancel_on_tap_outside:false,itp_support:true,use_fedcm_for_prompt:true});
-    var h=document.querySelector('.g_id_signin');
-    if(h) google.accounts.id.renderButton(h,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'pill',logo_alignment:'left',locale:'pt-PT'});
-  }catch(e){}
+    if(!_gsiInitialized){
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: function(r){ return window.handleCredentialResponse(r); },
+        auto_select: false,
+        cancel_on_tap_outside: true,
+        itp_support: true,
+        use_fedcm_for_prompt: true
+      });
+      _gsiInitialized = true;
+    }
+    if(wrap && (forceRender || !_gsiButtonRendered || !wrap.childElementCount)){
+      wrap.innerHTML = '';
+      var compact = window.innerWidth <= 600;
+      google.accounts.id.renderButton(wrap, {
+        type: 'standard',
+        theme: 'outline',
+        size: compact ? 'medium' : 'medium',
+        text: 'signin_with',
+        shape: 'pill',
+        logo_alignment: 'left',
+        locale: 'pt-PT'
+      });
+      _gsiButtonRendered = true;
+    }
+    if(retryBtn) retryBtn.style.display = 'none';
+    return true;
+  }catch(e){
+    if(retryBtn && !getStoredToken()) retryBtn.style.display = 'inline-flex';
+    return false;
+  }
 }
+function recarregarGsiScript(){
+  return new Promise(function(resolve){
+    if(window.google && google.accounts && google.accounts.id){ resolve(inicializarBotaoGoogle(true)); return; }
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client?hl=pt-PT';
+    s.async = true;
+    s.onload = function(){ resolve(inicializarBotaoGoogle(true)); };
+    s.onerror = function(){ resolve(false); };
+    document.head.appendChild(s);
+  });
+}
+window.addEventListener('storage', function(e){
+  if(e.key === AUTH_KEY_JWT || e.key === AUTH_KEY_USER){
+    try{ var u = localStorage.getItem(AUTH_KEY_USER); _currentUser = u ? JSON.parse(u) : null; }catch(err){ _currentUser = null; }
+    atualizarUICredenciais(false);
+    if(getStoredToken()) carregarTudo({manual:false});
+    else renderDb();
+  }
+});
 
 const _navButtons = [];
 (function(){ document.querySelectorAll('button[data-view]').forEach(function(btn){ _navButtons.push(btn); btn.addEventListener('click', function(){ var v=btn.dataset.view; document.body.dataset.view=v; _navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view===v); }); window.scrollTo({top:0,behavior:'smooth'}); if(v==='editor'){ setTimeout(function(){ try{ updateCardUnsafe(); fitPreviewCard(); }catch(e){} },40); setTimeout(function(){ try{ updateCardUnsafe(); fitPreviewCard(); }catch(e){} },180); } }); }) })();
@@ -1997,7 +2109,19 @@ async function _apiCall(fn, payload, retryCount){
     try{ j = JSON.parse(texto); }
     catch(e){ throw new Error('Resposta inválida do servidor.'); }
 
-    if(!j.ok) throw new Error(j.error || 'Erro no servidor');
+    if(!j.ok){
+      if(j.authError || isAuthErrorMsg(j.error)){
+        clearStoredToken();
+        atualizarUICredenciais(true);
+        renderDb();
+        if(retryCount < 1){
+          var ok3 = await tentarReauthSilenciosa();
+          if(ok3) return _apiCall(fn, payload, retryCount + 1);
+        }
+        throw new Error(j.error || 'Sessão expirada. Inicie sessão com o Google.');
+      }
+      throw new Error(j.error || 'Erro no servidor');
+    }
     return j.data;
 
   }catch(e){
@@ -2030,6 +2154,7 @@ var scanner=null, scanTrack=null, scanTorchOn=false;
 var offsetX=0, offsetY=0, marginLeft=4, marginRight=4;
 var editingId=null, editingCode=null, editingFormato=null;
 var editingOriginal=null, editingFromDrive=false, editingDirty=false;
+var editingQueueIndex=null;
 var currentFormId=null;
 var _printCleanupTimer=null, _restoreQueueAfterPrint=null;
 var _printBackupData=null, _skipAutofitInCard=false;
@@ -2540,9 +2665,14 @@ function renderQueue(){
         '<select class="q-format-select" data-action="format-queue" data-index="' + i + '" aria-label="Alterar formato da etiqueta">' + selOpts + '</select>' +
       '</div>' +
       '<div class="queue-actions-row">' +
-        '<input type="number" class="copies-input" value="' + (item.copies||1) + '" min="1" max="500" data-action="copies" data-index="' + i + '" data-tip="Nº de cópias">' +
-        '<button class="btn-save-queue" data-action="save-queue" data-index="' + i + '" data-tip="' + tipSave + '">' + ic + '</button>' +
-        '<button class="btn-remove" data-action="remove-queue" data-index="' + i + '" data-tip="Remover da fila">✕</button>' +
+        '<div class="copies-stepper">' +
+          '<button type="button" class="copies-btn" data-action="copies-dec" data-index="' + i + '" aria-label="Diminuir cópias">−</button>' +
+          '<input type="number" class="copies-input" value="' + (item.copies||1) + '" min="1" max="500" data-action="copies" data-index="' + i + '" aria-label="Número de cópias">' +
+          '<button type="button" class="copies-btn" data-action="copies-inc" data-index="' + i + '" aria-label="Aumentar cópias">+</button>' +
+        '</div>' +
+        '<button type="button" class="btn-edit-queue" data-action="edit-queue" data-index="' + i + '" data-tip="Editar esta etiqueta no Editor">✏️</button>' +
+        '<button type="button" class="btn-save-queue" data-action="save-queue" data-index="' + i + '" data-tip="' + tipSave + '">' + ic + '</button>' +
+        '<button type="button" class="btn-remove" data-action="remove-queue" data-index="' + i + '" data-tip="Remover da fila">✕</button>' +
       '</div>';
     list.appendChild(div);
   });
@@ -2554,11 +2684,33 @@ function addToQueue(){
   var data = getFormData();
   if(!data.product && !data.price && !data.internalCode){ toast("Preencha os dados.","warning"); return; }
   var fmt = data.presetSizes || 'amanhecer';
-  printQueue.push({ qid: gerarQid(), data: data, copies: 1, addedAt: Date.now() });
-  renderQueue();
-  toast("Adicionado à Fila · " + fmtShort(fmt), "success");
+  if(editingQueueIndex !== null && printQueue[editingQueueIndex]){
+    printQueue[editingQueueIndex].data = data;
+    printQueue[editingQueueIndex]._queueState = undefined;
+    editingQueueIndex = null;
+    updateEditingBanner();
+    renderQueue();
+    toast("Etiqueta atualizada na Fila · " + fmtShort(fmt), "success");
+  } else {
+    printQueue.push({ qid: gerarQid(), data: data, copies: 1, addedAt: Date.now() });
+    renderQueue();
+    toast("Adicionado à Fila · " + fmtShort(fmt), "success");
+  }
   setTimeout(function(){ document.body.dataset.view = 'fila'; _navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view === 'fila'); }); window.scrollTo({top:0,behavior:'smooth'}); },300);
 }
+window.editQueueItem = function(i){
+  var item = printQueue[i]; if(!item || !item.data) return;
+  editingQueueIndex = i;
+  editingId = null; editingCode = null; editingFormato = null;
+  editingOriginal = null; editingFromDrive = false; editingDirty = false;
+  setFormData(normalizarProdutoParaFila(JSON.parse(JSON.stringify(item.data))));
+  updateEditingBanner();
+  document.body.dataset.view = 'editor';
+  _navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view === 'editor'); });
+  window.scrollTo({top:0,behavior:'smooth'});
+  setTimeout(function(){ try{ updateCardUnsafe(); fitPreviewCard(); }catch(e){} },40);
+  toast("✏️ A editar item da fila — clique em Adicionar à Fila para aplicar","info",3800);
+};
 function buildProdutoPayload(d){
   var fmt = d.presetSizes || 'amanhecer';
   var chave = String(d.internalCode || d.product || '').trim().toUpperCase();
@@ -2597,7 +2749,11 @@ function atualizarProdutoLocal(payload){
   if(idx >= 0) savedProducts[idx] = Object.assign({},savedProducts[idx],novo);
   else { if(!novo._id) novo._id = gerarUUID(); savedProducts.push(novo); }
 }
-window.removeFromQueue = function(i){ printQueue.splice(i,1); renderQueue(); };
+window.removeFromQueue = function(i){
+  if(editingQueueIndex === i){ editingQueueIndex = null; updateEditingBanner(); }
+  else if(editingQueueIndex !== null && i < editingQueueIndex){ editingQueueIndex--; }
+  printQueue.splice(i,1); renderQueue();
+};
 window.saveQueueItem = async function(i){
   var item = printQueue[i];
   if(!item){ toast("Item não encontrado.","error"); return; }
@@ -2677,7 +2833,11 @@ function renderDb(){
   var busca = ($("dbBusca") && $("dbBusca").value || '').trim().toUpperCase();
   var filtro = filtroEl ? filtroEl.value : '';
   if(savedProducts.length === 0){
-    c.innerHTML = '<div class="empty-msg">Nenhum produto guardado no Drive.</div>';
+    if(!getStoredToken()){
+      c.innerHTML = '<div class="empty-msg">🔒 Inicie sessão com o Google no topo para ver e sincronizar as etiquetas guardadas.</div>';
+    } else {
+      c.innerHTML = '<div class="empty-msg">Nenhum produto guardado no Drive.</div>';
+    }
     _dbVisibleCache = []; updateDbBulkState(); return;
   }
   var lista = savedProducts.map(function(p,i){ return {p:p,i:i}; });
@@ -3255,7 +3415,7 @@ function updateCardUnsafe(){
     if(isPromo && oldPriceNum !== null && !isFP){
       $("cardPromoTopRow").style.display = "flex";
       setOldPriceText($("cardOldPrice"), oldPriceNum.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €");
-      if(priceNum !== null && oldPriceNum > priceNum){ var d = Math.ceil(((oldPriceNum-priceNum)/oldPriceNum)*100); $("cardPromoTag").textContent = "-"+d+"%"; $("cardPromoTag").style.display = "inline-block"; } else { $("cardPromoTag").style.display = "inline-block"; $("cardPromoTag").textContent = "-0%"; }
+      if(priceNum !== null && oldPriceNum > priceNum){ var d = Math.floor(((oldPriceNum-priceNum)/oldPriceNum)*100); $("cardPromoTag").textContent = "-"+d+"%"; $("cardPromoTag").style.display = "inline-block"; } else { $("cardPromoTag").style.display = "inline-block"; $("cardPromoTag").textContent = "-0%"; }
     } else { $("cardPromoTopRow").style.display = "none"; $("cardOldPrice").textContent = ""; }
     if(priceNum !== null){
       var f = priceNum.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -3324,7 +3484,7 @@ function populateClone(clone, d){
   if(d.isPromoActive && oldPriceNum !== null && !isFP && promoRow && oldPriceEl && promoTag){
     promoRow.style.display = 'flex';
     setOldPriceText(oldPriceEl, oldPriceNum.toLocaleString("pt-PT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €");
-    if(priceNum !== null && oldPriceNum > priceNum){ var dd = Math.ceil(((oldPriceNum - priceNum)/oldPriceNum)*100); promoTag.textContent = "-"+dd+"%"; } else { promoTag.textContent = "-0%"; }
+    if(priceNum !== null && oldPriceNum > priceNum){ var dd = Math.floor(((oldPriceNum - priceNum)/oldPriceNum)*100); promoTag.textContent = "-"+dd+"%"; } else { promoTag.textContent = "-0%"; }
     promoTag.style.display = 'inline-block';
   } else if(promoRow){ promoRow.style.display = 'none'; if(oldPriceEl) oldPriceEl.textContent = ''; }
   if(isFP){
@@ -3794,7 +3954,7 @@ window.variantFromDb = function(i){
   var data = normalizarProdutoParaFila(JSON.parse(JSON.stringify(d)));
   data._id = ''; setFormData(data);
   editingId = null; editingCode = null; editingFormato = null;
-  editingOriginal = null; editingFromDrive = false; editingDirty = false; currentFormId = null;
+  editingOriginal = null; editingFromDrive = false; editingDirty = false; editingQueueIndex = null; currentFormId = null;
   updateEditingBanner(); renderDb();
   document.body.dataset.view = 'editor';
   _navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view === 'editor'); });
@@ -3923,6 +4083,22 @@ function _irParaFila(){ setTimeout(function(){ document.body.dataset.view = 'fil
 
 function updateEditingBanner(){
   var b = $("editingBanner"); if(!b) return;
+  var addBtn = document.getElementById('addToQueueBtn');
+  if(editingQueueIndex !== null && printQueue[editingQueueIndex]){
+    var qItem = printQueue[editingQueueIndex].data || {};
+    b.classList.add('show');
+    b.innerHTML = '<strong>✏️ A editar etiqueta da Fila de Impressão</strong>' + escapeHTML(qItem.product || qItem.internalCode || 'Sem nome') +
+      '<div class="eb-actions">' +
+        '<button type="button" class="eb-save" id="ebQueueApplyBtn">✓ Atualizar na Fila</button>' +
+        '<button type="button" class="eb-cancel" id="ebQueueCancelBtn">✖ Cancelar</button>' +
+      '</div>';
+    if(addBtn) addBtn.textContent = '✓ Atualizar na Fila';
+    var qa = document.getElementById('ebQueueApplyBtn'), qc = document.getElementById('ebQueueCancelBtn');
+    if(qa) qa.onclick = function(){ addToQueue(); };
+    if(qc) qc.onclick = function(){ editingQueueIndex = null; updateEditingBanner(); toast('Edição da fila cancelada','info'); };
+    return;
+  }
+  if(addBtn) addBtn.textContent = '➕ Adicionar à Fila';
   if(editingFromDrive && (editingId || editingDirty)){
     var ref = editingCode || '(sem código)'; var dirty = editingDirty;
     b.classList.add('show');
@@ -3945,6 +4121,13 @@ document.getElementById('saveDbBtn').addEventListener("click", function(){ saveT
 document.getElementById('saveDbAndQueueBtn').addEventListener("click", saveDbAndQueue);
 document.getElementById('emailLabelsBtn').addEventListener("click", function(){ enviarEtiquetasPorEmail(); });
 document.getElementById('authLogoutBtn').addEventListener("click", function(e){ e.preventDefault(); fazerLogout(); });
+document.getElementById('authRetryBtn').addEventListener("click", async function(e){
+  e.preventDefault();
+  setStatus("A carregar login Google…","loading");
+  var ok = await recarregarGsiScript();
+  if(ok){ setStatus("Clique no botão Google para entrar","info"); }
+  else { setStatus("Sem ligação ao Google Login","error"); toast("Verifique a ligação à internet ou bloqueador de anúncios.","warning",4500); }
+});
 document.getElementById('optimizarImagensBtn').addEventListener("click", otimizarImagensDrive);
 
 document.getElementById('repararPartilhasBtn').addEventListener("click", async function(){
@@ -4190,7 +4373,7 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("presetSizes").value = "amanhecer";
   $("customDimensionsRow").style.display = "none";
   editingId = null; editingCode = null; editingFormato = null;
-  editingOriginal = null; editingFromDrive = false; editingDirty = false; currentFormId = null;
+  editingOriginal = null; editingFromDrive = false; editingDirty = false; editingQueueIndex = null; currentFormId = null;
   clearFieldErrors(); setStatus("");
   updateEditingBanner(); renderDb(); updateOrientationVisibility(); updateCard();
   updateAllChipStates();
@@ -4201,6 +4384,9 @@ document.addEventListener("click", function(e){
   if(chip){ setField(chip.dataset.field, chip.dataset.val); return; }
   var btn = e.target.closest("[data-action]"); if(!btn) return;
   var a = btn.dataset.action, i = parseInt(btn.dataset.index,10);
+  if(a === "copies-dec" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.max(1,(parseInt(printQueue[i].copies)||1)-1); renderQueue(); return; }
+  if(a === "copies-inc" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.min(500,(parseInt(printQueue[i].copies)||1)+1); renderQueue(); return; }
+  if(a === "edit-queue" && isFinite(i)) window.editQueueItem(i);
   if(a === "remove-queue" && isFinite(i)) window.removeFromQueue(i);
   if(a === "save-queue" && isFinite(i)) window.saveQueueItem(i);
   if(a === "load-db" && isFinite(i)) window.loadFromDb(i);
@@ -4260,8 +4446,22 @@ document.addEventListener("change", function(e){
       }
     }catch(e){}
     var t = 0;
-    var ag = setInterval(function(){ t++; if(window.google && google.accounts && google.accounts.id){ clearInterval(ag); inicializarBotaoGoogle(); var tk = getStoredToken(); if(!tk) setTimeout(function(){ tentarReauthSilenciosa(); },800); } else if(t>40) clearInterval(ag); },200);
-    updateCard(); renderQueue(); updateEditingBanner();
+    var ag = setInterval(function(){
+      t++;
+      if(window.google && google.accounts && google.accounts.id){
+        clearInterval(ag);
+        inicializarBotaoGoogle(true);
+        var tk = getStoredToken();
+        if(!tk) setTimeout(function(){ tentarReauthSilenciosa(); }, 900);
+      } else if(t > 40){
+        clearInterval(ag);
+        if(!getStoredToken()){
+          var rb = document.getElementById('authRetryBtn');
+          if(rb) rb.style.display = 'inline-flex';
+        }
+      }
+    }, 200);
+    updateCard(); renderQueue(); renderDb(); updateEditingBanner();
     updateAllChipStates();
     if(getStoredToken()) carregarTudo({manual:false});
     setTimeout(fitPreviewCard,200); setTimeout(fitPreviewCard,600);
