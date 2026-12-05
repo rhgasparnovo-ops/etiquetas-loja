@@ -47,19 +47,39 @@
 :root{
   --brand:#c8102e;--brand-d:#9e0b23;--brand-soft:#fff1f4;--brand-tint:#fff5f7;
   --brand-grad:linear-gradient(135deg,#e6193b 0%,#c8102e 100%);
-  --bg:#fbfcfd;--surface:#fff;--surface-2:#f7f8fa;--surface-3:#eef0f4;
-  --ink:#16181d;--ink-2:#4b5057;--ink-3:#8e949c;--line:#eaecf0;--line-2:#d9dee6;
+  --bg:#f8fafc;--surface:#fff;--surface-2:#f4f6f9;--surface-3:#e9edf3;
+  --ink:#0f172a;--ink-2:#475569;--ink-3:#8b95a5;--line:#e5e9f0;--line-2:#d1d8e3;
   --success:#0d9c4c;--warn:#d97706;--danger:#dc2626;--info:#2563eb;
-  --r-sm:10px;--r-md:14px;--r-lg:18px;--r-xl:24px;--r-2xl:32px;--r-pill:999px;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:24px;--r-2xl:32px;--r-pill:999px;
   --sh-1:0 1px 2px rgba(15,23,42,.04);
-  --sh-2:0 2px 10px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.03);
-  --sh-3:0 12px 28px rgba(15,23,42,.09),0 4px 10px rgba(15,23,42,.04);
-  --sh-brand:0 6px 20px rgba(200,16,46,.22);
+  --sh-2:0 4px 16px rgba(15,23,42,.05),0 1px 3px rgba(15,23,42,.03);
+  --sh-3:0 14px 34px rgba(15,23,42,.11),0 4px 12px rgba(15,23,42,.04);
+  --sh-brand:0 6px 20px rgba(200,16,46,.24);
   --ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --ff-mono:ui-monospace,SFMono-Regular,Menlo,monospace;
   --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
   --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px);
   --vh:1vh;
+}
+body[data-theme="emerald"]{
+  --brand:#059669;--brand-d:#047857;--brand-soft:#ecfdf5;--brand-tint:#f0fdf4;
+  --brand-grad:linear-gradient(135deg,#10b981 0%,#059669 100%);
+  --sh-brand:0 6px 20px rgba(5,150,105,.24);
+}
+body[data-theme="ocean"]{
+  --brand:#2563eb;--brand-d:#1d4ed8;--brand-soft:#eff6ff;--brand-tint:#f5f9ff;
+  --brand-grad:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);
+  --sh-brand:0 6px 20px rgba(37,99,235,.24);
+}
+body[data-theme="amber"]{
+  --brand:#ea580c;--brand-d:#c2410c;--brand-soft:#fff7ed;--brand-tint:#fffaf5;
+  --brand-grad:linear-gradient(135deg,#f97316 0%,#ea580c 100%);
+  --sh-brand:0 6px 20px rgba(234,88,12,.24);
+}
+body[data-theme="slate"]{
+  --brand:#1e293b;--brand-d:#0f172a;--brand-soft:#f1f5f9;--brand-tint:#f8fafc;
+  --brand-grad:linear-gradient(135deg,#334155 0%,#0f172a 100%);
+  --sh-brand:0 6px 20px rgba(15,23,42,.24);
 }
 html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
 @supports (overflow-x:clip){html,body{overflow-x:clip}}
@@ -79,9 +99,9 @@ button,.chip-btn,.bnav button,.list-item-actions button,.tipo-selector button,in
 .app-header::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--brand-grad)}
 .hdr-inner{max-width:1500px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:0}
 .hdr-left{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
-.hdr-logos{display:flex;align-items:center;gap:8px;align-self:flex-start;background:#fff;padding:5px 10px;border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 4px rgba(15,23,42,.04)}
-.hdr-logos img{height:26px;width:auto;max-width:64px;object-fit:contain}
-.hdr-logos .divider{width:1px;height:20px;background:var(--line)}
+.hdr-logos{display:flex;align-items:center;gap:12px;align-self:flex-start;background:#fff;padding:6px 14px;border-radius:14px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,23,42,.06)}
+.hdr-logos img{height:36px;width:auto;max-width:124px;object-fit:contain;image-rendering:-webkit-optimize-contrast}
+.hdr-logos .divider{width:1px;height:26px;background:var(--line-2)}
 .hdr-txt strong{font-size:19px;font-weight:800;letter-spacing:-.02em}
 .hdr-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .auth-card{display:flex;align-items:center;gap:6px;min-height:42px;padding:3px 6px 3px 4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill);overflow:visible;box-shadow:var(--sh-1);max-width:100%}
@@ -108,8 +128,9 @@ button,.chip-btn,.bnav button,.list-item-actions button,.tipo-selector button,in
   .app-header{padding:10px 12px;padding-top:calc(10px + var(--safe-t));padding-left:calc(12px + var(--safe-l));padding-right:calc(12px + var(--safe-r))}
   .hdr-inner{flex-wrap:wrap;gap:8px;align-items:center}
   .hdr-left{flex-direction:row;align-items:center;gap:10px;flex:1 1 auto}
-  .hdr-logos{padding:4px 8px}
-  .hdr-logos img{height:22px;max-width:52px}
+  .hdr-logos{padding:5px 10px;gap:8px}
+  .hdr-logos img{height:30px;max-width:96px}
+  .hdr-logos .divider{height:22px}
   .hdr-txt strong{font-size:16px}
   .hdr-actions{width:100%;justify-content:flex-end}
   .auth-card{width:100%;justify-content:space-between;padding:4px 8px}
@@ -598,6 +619,89 @@ body[data-view="fila"] .floating-clear{display:flex}
 }
 
 @media (max-width:520px){.row.stack-mobile{grid-template-columns:minmax(0,1fr)}}
+
+/* === DESIGN PROFISSIONAL RENOVADO === */
+.hdr-themes{display:flex;align-items:center;gap:5px;padding:4px 8px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-pill)}
+.theme-dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(15,23,42,.15);cursor:pointer;transition:transform .15s,box-shadow .15s;padding:0;flex-shrink:0}
+.theme-dot:hover{transform:scale(1.15)}
+.theme-dot.active{transform:scale(1.18);box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:600px){.hdr-themes{margin-left:auto}}
+
+.quick-search-card{background:linear-gradient(135deg,var(--brand-tint) 0%,#fff 100%);border:1.5px solid var(--line)}
+.quick-search-wrap{position:relative;width:100%}
+.quick-search-wrap input{padding-left:40px!important;background:#fff!important}
+.quick-search-ic{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;pointer-events:none;opacity:.75}
+.qs-results{display:none;flex-direction:column;gap:5px;margin-top:8px;max-height:240px;overflow:auto}
+.qs-results.show{display:flex}
+.qs-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer;text-align:left;transition:all .14s;width:100%}
+.qs-item:hover{border-color:var(--brand);background:var(--brand-tint);transform:translateY(-1px)}
+.qs-item strong{font-size:13px;font-weight:800;color:var(--ink);display:block;line-height:1.25}
+.qs-item small{font-size:11px;color:var(--ink-3);font-weight:600}
+.qs-item .qs-price{font-size:14px;font-weight:900;color:var(--brand);white-space:nowrap}
+
+.fmt-cat-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.fmt-cat-btn{padding:6px 12px;border-radius:var(--r-pill);font-size:11.5px;font-weight:800;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line);transition:all .15s}
+.fmt-cat-btn.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--sh-brand)}
+.fmt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.fmt-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 11px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:var(--r-md);text-align:left;transition:all .16s;cursor:pointer;position:relative}
+.fmt-card:hover{background:#fff;border-color:var(--line-2);transform:translateY(-1px)}
+.fmt-card.active{background:var(--brand-tint);border-color:var(--brand);box-shadow:0 0 0 3px rgba(200,16,46,.1)}
+body[data-theme="emerald"] .fmt-card.active{box-shadow:0 0 0 3px rgba(5,150,105,.14)}
+body[data-theme="ocean"] .fmt-card.active{box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+body[data-theme="amber"] .fmt-card.active{box-shadow:0 0 0 3px rgba(234,88,12,.14)}
+body[data-theme="slate"] .fmt-card.active{box-shadow:0 0 0 3px rgba(15,23,42,.12)}
+.fmt-card .fc-top{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:15px}
+.fmt-card .fc-new{font-size:9px;font-weight:900;background:var(--brand-grad);color:#fff;padding:2px 6px;border-radius:var(--r-pill);text-transform:uppercase;letter-spacing:.04em}
+.fmt-card .fc-name{font-size:12px;font-weight:800;color:var(--ink);line-height:1.2}
+.fmt-card .fc-dim{font-size:10.5px;font-weight:700;color:var(--ink-3)}
+.fmt-card.active .fc-name{color:var(--brand)}
+@media (max-width:480px){.fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.seg-group{display:flex;flex-wrap:wrap;gap:6px}
+.seg-btn{flex:1 1 auto;min-height:40px;padding:8px 12px;border-radius:var(--r-md);background:var(--surface-2);border:1.5px solid var(--line);font-size:12.5px;font-weight:800;color:var(--ink-2);transition:all .15s;text-align:center;white-space:nowrap}
+.seg-btn:hover{background:#fff;border-color:var(--line-2)}
+.seg-btn.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--sh-brand)}
+.seg-btn.iva-pill.active{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 12px rgba(16,185,129,.28)}
+
+.color-swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.c-swatch{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:var(--r-pill);background:var(--surface-2);border:1.5px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;transition:all .15s}
+.c-swatch:hover{background:#fff;border-color:var(--line-2)}
+.c-swatch.active{background:#fff;border-color:var(--ink);color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.12)}
+.c-swatch .c-ball{width:14px;height:14px;border-radius:50%;border:1px solid rgba(15,23,42,.2);flex-shrink:0}
+.c-custom-wrap{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-pill);background:var(--surface-2);border:1.5px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer}
+.c-custom-wrap input[type=color]{width:22px;height:22px;border:none;background:none;padding:0;cursor:pointer;border-radius:50%}
+
+/* Temas de cor personalizados NA ETIQUETA (sem alterar dimensões!) */
+.label-card[data-label-theme="promo-yellow"]{background:#fef08a!important;border-color:#eab308!important}
+.label-card[data-label-theme="promo-yellow"] .header{border-bottom-color:#eab308!important}
+.label-card[data-label-theme="promo-yellow"] .price{color:#000!important}
+.label-card[data-label-theme="promo-yellow"] .promo-tag{background:linear-gradient(135deg,#dc2626,#991b1b)!important;color:#fff!important}
+.label-card[data-label-theme="promo-yellow"] .fp-box.fp-promo{background:#dc2626!important;border-color:#dc2626!important}
+.label-card[data-label-theme="promo-yellow"] .footer-container{border-top-color:#ca8a04!important}
+.label-card[data-label-theme="fresh-green"]{--accent:#059669!important;border-color:#a7f3d0!important}
+.label-card[data-label-theme="fresh-green"] .promo-tag{background:linear-gradient(135deg,#10b981,#059669)!important}
+.label-card[data-label-theme="fresh-green"] .fp-box.fp-promo{background:#059669!important;border-color:#059669!important}
+.label-card[data-label-theme="fresh-green"] .fruit-full-bar{color:#065f46!important}
+.label-card[data-label-theme="ocean-blue"]{--accent:#1d4ed8!important;border-color:#bfdbfe!important}
+.label-card[data-label-theme="ocean-blue"] .promo-tag{background:linear-gradient(135deg,#2563eb,#1d4ed8)!important}
+.label-card[data-label-theme="ocean-blue"] .fp-box.fp-promo{background:#1d4ed8!important;border-color:#1d4ed8!important}
+.label-card[data-label-theme="warm-orange"]{--accent:#ea580c!important;border-color:#fed7aa!important}
+.label-card[data-label-theme="warm-orange"] .promo-tag{background:linear-gradient(135deg,#f97316,#ea580c)!important}
+.label-card[data-label-theme="warm-orange"] .fp-box.fp-promo{background:#ea580c!important;border-color:#ea580c!important}
+.label-card[data-label-theme="gourmet-dark"]{--accent:#b45309!important;background:#fffbeb!important;border-color:#d97706!important}
+.label-card[data-label-theme="gourmet-dark"] .promo-tag{background:linear-gradient(135deg,#1f2937,#0f172a)!important;color:#fcd34d!important}
+.label-card[data-label-theme="gourmet-dark"] .fp-box.fp-promo{background:#111827!important;border-color:#111827!important;color:#fde68a!important}
+.label-card[data-label-theme="custom"] .promo-tag{background:var(--accent)!important}
+.label-card[data-label-theme="custom"] .fp-box.fp-promo{background:var(--accent)!important;border-color:var(--accent)!important}
+@media print{
+  #printZone .label-card[data-label-theme="promo-yellow"]{background:#fef08a!important}
+  #printZone .label-card[data-label-theme="gourmet-dark"]{background:#fffbeb!important}
+}
+
+.queue-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.queue-toolbar .btn{flex:1 1 140px;min-height:44px;font-size:13.5px;padding:10px 14px}
+.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cal-hint{font-size:12px;color:var(--ink-2);line-height:1.45;margin:0}
 </style>
 </head>
 <body data-view="editor" data-format="normal">
@@ -605,13 +709,20 @@ body[data-view="fila"] .floating-clear{display:flex}
   <div class="hdr-inner">
     <div class="hdr-left">
       <div class="hdr-logos">
-        <img src="https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w400" alt="" loading="eager" decoding="async" onerror="this.style.display='none'">
+        <img src="https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800" alt="Balcão Agrícola" loading="eager" decoding="async" onerror="this.style.display='none'">
         <div class="divider"></div>
-        <img src="https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w400" alt="" loading="eager" decoding="async" onerror="this.style.display='none'">
+        <img src="https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800" alt="Amanhecer" loading="eager" decoding="async" onerror="this.style.display='none'">
       </div>
       <div class="hdr-txt"><strong>Etiquetas</strong></div>
     </div>
     <div class="hdr-actions">
+      <div class="hdr-themes" id="appThemePicker" aria-label="Tema de cores da aplicação">
+        <button type="button" class="theme-dot active" data-app-theme="default" style="background:#c8102e" data-tip="Tema Vermelho Amanhecer" aria-label="Tema Vermelho"></button>
+        <button type="button" class="theme-dot" data-app-theme="emerald" style="background:#059669" data-tip="Tema Verde Frescos" aria-label="Tema Verde"></button>
+        <button type="button" class="theme-dot" data-app-theme="ocean" style="background:#2563eb" data-tip="Tema Azul Profissional" aria-label="Tema Azul"></button>
+        <button type="button" class="theme-dot" data-app-theme="amber" style="background:#ea580c" data-tip="Tema Laranja Energia" aria-label="Tema Laranja"></button>
+        <button type="button" class="theme-dot" data-app-theme="slate" style="background:#1e293b" data-tip="Tema Grafite Elegante" aria-label="Tema Grafite"></button>
+      </div>
       <div class="auth-card" id="authCard">
         <div class="auth-icon" id="authIcon">🔒</div>
         <div class="auth-txt"><strong id="authTitle">Sessão</strong><span id="authSub">Entrar</span></div>
@@ -633,17 +744,62 @@ body[data-view="fila"] .floating-clear{display:flex}
   <div class="grid-main">
     <div class="col-form">
       <section class="view view-editor">
+        <div class="card quick-search-card">
+          <div class="card-h"><div class="ic">⚡</div><h3>Carregamento Rápido</h3><span class="badge" id="qsBadge">Drive</span></div>
+          <div class="quick-search-wrap">
+            <span class="quick-search-ic">🔍</span>
+            <input id="editorQuickSearch" type="search" placeholder="Procurar produto guardado por nome, código ou EAN…" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          </div>
+          <div class="qs-results" id="editorQuickResults"></div>
+        </div>
+
         <div class="card">
-          <div class="card-h"><div class="ic">📝</div><h3>Produto</h3></div>
+          <div class="card-h"><div class="ic">📝</div><h3>Produto &amp; Formato</h3></div>
 
           <div class="fld"><label for="presetSizes">Formato da etiqueta *</label>
-            <select id="presetSizes">
-              <optgroup label="⭐ Amanhecer"><option value="amanhecer" selected>⭐ Amanhecer · 70×38/40</option></optgroup>
-              <optgroup label="🆕 Destaque"><option value="80x60">🆕 6×8 · 80×60</option></optgroup>
-              <optgroup label="🍎 Fruta e Legumes"><option value="125x80">🍎 Suporte · 125×80</option><option value="frutaPromo125x80">💡 Suporte Leve 2+ · 125×80</option></optgroup>
-              <optgroup label="📄 Tabuletas"><option value="A6">📄 A6 · 148×105</option><option value="frutaPromoA6">💡 A6 Leve 2+ · 148×105</option><option value="A5">📄 A5 · 210×148</option><option value="100x70">🏷️ Cartaz · 100×70</option></optgroup>
+            <div class="fmt-cat-tabs" id="fmtCatTabs">
+              <button type="button" class="fmt-cat-btn active" data-fcat="all">Todos</button>
+              <button type="button" class="fmt-cat-btn" data-fcat="prateleira">Prateleira</button>
+              <button type="button" class="fmt-cat-btn" data-fcat="fruta">Fruta &amp; Frescos</button>
+              <button type="button" class="fmt-cat-btn" data-fcat="cartaz">Tabuletas &amp; Cartazes</button>
+            </div>
+            <div class="fmt-grid" id="fmtVisualGrid">
+              <button type="button" class="fmt-card active" data-fmt="amanhecer" data-fcat="prateleira"><div class="fc-top"><span>⭐</span></div><span class="fc-name">Amanhecer</span><span class="fc-dim">70×38/40 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="50x30" data-fcat="prateleira"><div class="fc-top"><span>🏷️</span><span class="fc-new">Novo</span></div><span class="fc-name">Mini Prateleira</span><span class="fc-dim">50×30 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="80x60" data-fcat="prateleira"><div class="fc-top"><span>🆕</span></div><span class="fc-name">Destaque 6×8</span><span class="fc-dim">80×60 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="90x45" data-fcat="fruta"><div class="fc-top"><span>🥩</span><span class="fc-new">Novo</span></div><span class="fc-name">Talho / Padaria</span><span class="fc-dim">90×45 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="125x80" data-fcat="fruta"><div class="fc-top"><span>🍎</span></div><span class="fc-name">Suporte Fruta</span><span class="fc-dim">125×80 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromo125x80" data-fcat="fruta"><div class="fc-top"><span>💡</span></div><span class="fc-name">Suporte Leve 2+</span><span class="fc-dim">125×80 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="100x70" data-fcat="cartaz"><div class="fc-top"><span>🏷️</span></div><span class="fc-name">Cartaz Médio</span><span class="fc-dim">100×70 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A6" data-fcat="cartaz"><div class="fc-top"><span>📄</span></div><span class="fc-name">Tabuleta A6</span><span class="fc-dim">148×105 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromoA6" data-fcat="fruta"><div class="fc-top"><span>💡</span></div><span class="fc-name">A6 Leve 2+</span><span class="fc-dim">148×105 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A5" data-fcat="cartaz"><div class="fc-top"><span>📄</span></div><span class="fc-name">Cartaz A5</span><span class="fc-dim">210×148 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromoA5" data-fcat="cartaz"><div class="fc-top"><span>💡</span><span class="fc-new">Novo</span></div><span class="fc-name">A5 Leve 2+</span><span class="fc-dim">210×148 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A4" data-fcat="cartaz"><div class="fc-top"><span>📢</span><span class="fc-new">Novo</span></div><span class="fc-name">Cartaz A4</span><span class="fc-dim">210×297 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="custom" data-fcat="cartaz"><div class="fc-top"><span>⚙️</span></div><span class="fc-name">Personalizado</span><span class="fc-dim">À medida</span></button>
+            </div>
+            <select id="presetSizes" style="margin-top:4px">
+              <optgroup label="⭐ Prateleira"><option value="amanhecer" selected>⭐ Amanhecer · 70×38/40</option><option value="50x30">🏷️ Mini Prateleira · 50×30</option><option value="80x60">🆕 6×8 · 80×60</option></optgroup>
+              <optgroup label="🍎 Fruta, Talho e Frescos"><option value="90x45">🥩 Talho / Padaria · 90×45</option><option value="125x80">🍎 Suporte · 125×80</option><option value="frutaPromo125x80">💡 Suporte Leve 2+ · 125×80</option></optgroup>
+              <optgroup label="📄 Tabuletas e Cartazes"><option value="100x70">🏷️ Cartaz · 100×70</option><option value="A6">📄 A6 · 148×105</option><option value="frutaPromoA6">💡 A6 Leve 2+ · 148×105</option><option value="A5">📄 A5 · 210×148</option><option value="frutaPromoA5">💡 A5 Leve 2+ · 210×148</option><option value="A4">📢 Cartaz A4 · 210×297</option></optgroup>
               <optgroup label="⚙️ Outro"><option value="custom">⚙️ Personalizado…</option></optgroup>
             </select>
+          </div>
+
+          <div class="fld">
+            <label>Cor / Estilo da Etiqueta</label>
+            <div class="color-swatches" id="labelColorSwatches">
+              <button type="button" class="c-swatch active" data-ltheme="classic"><span class="c-ball" style="background:#c8102e"></span>Clássico</button>
+              <button type="button" class="c-swatch" data-ltheme="promo-yellow"><span class="c-ball" style="background:#facc15"></span>Promo Amarelo</button>
+              <button type="button" class="c-swatch" data-ltheme="fresh-green"><span class="c-ball" style="background:#059669"></span>Frescos Verde</button>
+              <button type="button" class="c-swatch" data-ltheme="ocean-blue"><span class="c-ball" style="background:#1d4ed8"></span>Destaque Azul</button>
+              <button type="button" class="c-swatch" data-ltheme="warm-orange"><span class="c-ball" style="background:#ea580c"></span>Laranja</button>
+              <button type="button" class="c-swatch" data-ltheme="gourmet-dark"><span class="c-ball" style="background:#111827"></span>Premium</button>
+              <label class="c-custom-wrap" data-tip="Escolher cor personalizada para a etiqueta">
+                <input type="color" id="labelCustomColor" value="#c8102e">
+                <span>Cor livre</span>
+              </label>
+            </div>
           </div>
 
           <div id="customDimensionsRow" class="row" style="display:none">
@@ -671,9 +827,14 @@ body[data-view="fila"] .floating-clear{display:flex}
           <div class="fld">
             <label for="price">Preço de venda (€) + Taxa de IVA *</label>
             <div class="price-iva-wrap">
-              <input id="price" type="text" inputmode="decimal" autocomplete="off">
+              <input id="price" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex: 1,99">
               <div class="iva-select-wrap">
-                <select id="ivaSelect" aria-label="Taxa de IVA" class="iva-vazio">
+                <div class="seg-group" id="ivaQuickPills">
+                  <button type="button" class="seg-btn iva-pill" data-iva="6">6%</button>
+                  <button type="button" class="seg-btn iva-pill" data-iva="13">13%</button>
+                  <button type="button" class="seg-btn iva-pill" data-iva="23">23%</button>
+                </div>
+                <select id="ivaSelect" aria-label="Taxa de IVA" class="iva-vazio" style="display:none">
                   <option value="" selected>— IVA —</option>
                   <option value="6">IVA 6%</option>
                   <option value="13">IVA 13%</option>
@@ -684,17 +845,32 @@ body[data-view="fila"] .floating-clear{display:flex}
             </div>
           </div>
 
-          <div class="row stack-mobile">
-            <div class="fld"><label for="capacityUnit">Unidade</label>
-              <select id="capacityUnit">
-                <optgroup label="⚖️ Peso"><option value="peso" selected>Quilos (KG)</option><option value="g">Gramas (g)</option></optgroup>
-                <optgroup label="🥤 Volume"><option value="lt">Litros (LT)</option><option value="cl">Centilitros (cl)</option><option value="ml">Mililitros (ml)</option></optgroup>
-                <optgroup label="🔢 Contagem"><option value="un">Unidade (UN)</option><option value="dz">Dúzia</option><option value="meia_dz">Meia Dúzia</option><option value="dose">Dose</option></optgroup>
-              </select>
+          <div class="fld">
+            <label>Loja</label>
+            <div class="seg-group" id="storeQuickPills">
+              <button type="button" class="seg-btn active" data-store="GARCIA/PATAIAS">GARCIA | PATAIAS</button>
+              <button type="button" class="seg-btn" data-store="GARCIA">GARCIA</button>
+              <button type="button" class="seg-btn" data-store="PATAIAS">PATAIAS</button>
             </div>
-            <div class="fld"><label for="store">Loja</label>
-              <select id="store"><option value="GARCIA/PATAIAS" selected>GARCIA | PATAIAS</option><option value="GARCIA">GARCIA</option><option value="PATAIAS">PATAIAS</option></select>
+            <select id="store" style="display:none"><option value="GARCIA/PATAIAS" selected>GARCIA | PATAIAS</option><option value="GARCIA">GARCIA</option><option value="PATAIAS">PATAIAS</option></select>
+          </div>
+
+          <div class="fld">
+            <label for="capacityUnit">Unidade</label>
+            <div class="seg-group" id="unitQuickPills">
+              <button type="button" class="seg-btn active" data-unit="peso">KG</button>
+              <button type="button" class="seg-btn" data-unit="un">UN</button>
+              <button type="button" class="seg-btn" data-unit="lt">LT</button>
+              <button type="button" class="seg-btn" data-unit="g">g</button>
+              <button type="button" class="seg-btn" data-unit="cl">cl</button>
+              <button type="button" class="seg-btn" data-unit="ml">ml</button>
+              <button type="button" class="seg-btn" data-unit="dz">DZ</button>
             </div>
+            <select id="capacityUnit" style="margin-top:4px">
+              <optgroup label="⚖️ Peso"><option value="peso" selected>Quilos (KG)</option><option value="g">Gramas (g)</option></optgroup>
+              <optgroup label="🥤 Volume"><option value="lt">Litros (LT)</option><option value="cl">Centilitros (cl)</option><option value="ml">Mililitros (ml)</option></optgroup>
+              <optgroup label="🔢 Contagem"><option value="un">Unidade (UN)</option><option value="dz">Dúzia</option><option value="meia_dz">Meia Dúzia</option><option value="dose">Dose</option></optgroup>
+            </select>
           </div>
         </div>
 
@@ -822,6 +998,10 @@ body[data-view="fila"] .floating-clear{display:flex}
       <section class="view view-fila">
         <div class="card">
           <div class="card-h"><div class="ic">🖨️</div><h3>Fila de Impressão</h3><span class="badge" id="queueBadge">0</span></div>
+          <div class="queue-toolbar">
+            <button type="button" class="btn btn-primary" id="queuePrintTopBtn">🖨️ Imprimir Fila</button>
+            <button type="button" class="btn btn-success" id="queuePdfTopBtn">📥 Descarregar PDF</button>
+          </div>
           <div id="queueListContainer"><div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div></div>
         </div>
       </section>
@@ -867,6 +1047,15 @@ body[data-view="fila"] .floating-clear{display:flex}
       </section>
 
       <section class="view view-mais">
+        <div class="card accent-violet">
+          <div class="card-h"><div class="ic">📐</div><h3>Calibração da Impressora (PDF)</h3></div>
+          <p class="cal-hint">Ajusta milimetricamente a posição das etiquetas na folha A4 (sem alterar o tamanho das etiquetas). Útil para folhas pré-cortadas.</p>
+          <div class="cal-grid">
+            <div class="fld"><label for="calOffsetX">Desvio Horizontal X (mm)</label><input id="calOffsetX" type="number" step="0.5" min="-15" max="15" value="0"></div>
+            <div class="fld"><label for="calOffsetY">Desvio Vertical Y (mm)</label><input id="calOffsetY" type="number" step="0.5" min="-15" max="15" value="0"></div>
+          </div>
+          <button class="btn btn-soft btn-sm" id="calResetBtn" type="button">↺ Repor margens a 0 mm</button>
+        </div>
         <div class="card">
           <div class="card-h"><div class="ic">🩺</div><h3>Diagnóstico</h3></div>
           <button class="btn btn-ghost btn-block" id="diagnosticoBtn" type="button" data-tip="Testar ligação ao servidor">🩺 Testar ligação</button>
@@ -887,8 +1076,8 @@ body[data-view="fila"] .floating-clear{display:flex}
             <div class="preview-scaler" id="previewScaler">
               <div class="label-card size-small" id="mainLabelCard" style="width:380px;height:214px">
                 <div class="header">
-                  <div class="logo-wrapper-1"><img class="brand-logo logo-1" src="https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w400" loading="eager" decoding="async" onerror="this.style.opacity=.3" alt=""></div>
-                  <div class="logo-wrapper-2"><img class="brand-logo logo-2" src="https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w400" loading="eager" decoding="async" onerror="this.style.opacity=.3" alt=""></div>
+                  <div class="logo-wrapper-1"><img class="brand-logo logo-1" src="https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800" loading="eager" decoding="async" onerror="this.style.opacity=.3" alt="Balcão Agrícola"></div>
+                  <div class="logo-wrapper-2"><img class="brand-logo logo-2" src="https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800" loading="eager" decoding="async" onerror="this.style.opacity=.3" alt="Amanhecer"></div>
                   <div class="header-store-container"><div class="store-text" id="cardStore">GARCIA | PATAIAS</div></div>
                 </div>
                 <div class="main-content">
@@ -1166,16 +1355,16 @@ const TIMEOUT_HEAVY = 90000;
 const WRITE_FNS = ['guardarProduto','apagarProduto','apagarTodosProdutos','apagarProdutosLote','guardarProdutosLote','uploadFoto','uploadBancoFruta','substituirFotoBanco','sincronizarBancoFruta','sincronizarBancoIncremental','apagarDuplicados','enviarEtiquetasEmail','repararPartilhas','terminarSessao'];
 const HEAVY_FNS = ['repararPartilhas','otimizarBancoFruta','sincronizarBancoFruta'];
 
-const FORMATOS_CONHECIDOS = ['amanhecer','80x60','125x80','frutaPromo125x80','A6','frutaPromoA6','A5','100x70','custom'];
+const FORMATOS_CONHECIDOS = ['amanhecer','50x30','80x60','90x45','125x80','frutaPromo125x80','100x70','A6','frutaPromoA6','A5','frutaPromoA5','A4','custom'];
 
-const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer','80x60':'🆕 6×8','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5','100x70':'🏷️ Cartaz 100×70',custom:'⚙️ Personalizado'};
+const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer','50x30':'🏷️ Mini 50×30','80x60':'🆕 6×8','90x45':'🥩 Talho/Padaria 90×45','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80','100x70':'🏷️ Cartaz 100×70',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5',frutaPromoA5:'💡 A5 Leve 2+',A4:'📢 Cartaz A4',custom:'⚙️ Personalizado'};
 function fmtLabel(v){ return FORMAT_LABELS[v]||v||'—'; }
-function fmtShort(v){ if(!v) return 'Amanhecer'; if(v==='amanhecer') return 'Amanhecer'; if(v==='80x60') return '6×8'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; return v; }
-function fmtClass(v){ if(v==='frutaPromo125x80'||v==='frutaPromoA6') return 'fruit'; if(['80x60','A6','A5','100x70','125x80'].indexOf(v)>-1) return 'large'; return ''; }
+function fmtShort(v){ if(!v) return 'Amanhecer'; if(v==='amanhecer') return 'Amanhecer'; if(v==='50x30') return 'Mini 50×30'; if(v==='80x60') return '6×8'; if(v==='90x45') return 'Talho 90×45'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; if(v==='frutaPromoA5') return 'Leve2+ A5'; if(v==='A4') return 'Cartaz A4'; return v; }
+function fmtClass(v){ if(v==='frutaPromo125x80'||v==='frutaPromoA6'||v==='frutaPromoA5') return 'fruit'; if(['80x60','90x45','A6','A5','A4','100x70','125x80'].indexOf(v)>-1) return 'large'; return ''; }
 function fmtPillClass(v){
-  if(v==='frutaPromo125x80' || v==='frutaPromoA6') return 'pill-fruit';
+  if(v==='frutaPromo125x80' || v==='frutaPromoA6' || v==='frutaPromoA5') return 'pill-fruit';
   if(v==='amanhecer') return 'pill-amanhecer';
-  if(['80x60','A6','A5','100x70','125x80'].indexOf(v)>-1) return 'pill-large';
+  if(['80x60','90x45','A6','A5','A4','100x70','125x80'].indexOf(v)>-1) return 'pill-large';
   return '';
 }
 function gerarQid(){ return 'q_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8); }
@@ -1187,10 +1376,28 @@ function updateIvaVisual(){
   var sel=document.getElementById("ivaSelect"), hint=document.getElementById("ivaHint");
   if(sel) sel.classList.toggle('iva-vazio', !sel.value);
   var v=getIvaValue();
+  document.querySelectorAll('#ivaQuickPills .iva-pill').forEach(function(b){ b.classList.toggle('active', b.dataset.iva === v); });
   if(hint){
     if(!v){ hint.textContent = "⚠️ Selecione a taxa de IVA"; hint.className = "price-iva-hint iva-empty"; }
     else { hint.textContent = "✓ IVA " + v + "% aplicado"; hint.className = "price-iva-hint iva-ok"; }
   }
+}
+function syncVisualControls(){
+  var fmt = $("presetSizes") ? $("presetSizes").value : "amanhecer";
+  document.querySelectorAll('#fmtVisualGrid .fmt-card').forEach(function(c){ c.classList.toggle('active', c.dataset.fmt === fmt); });
+  var st = $("store") ? $("store").value : "GARCIA/PATAIAS";
+  document.querySelectorAll('#storeQuickPills .seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.store === st); });
+  var un = $("capacityUnit") ? $("capacityUnit").value : "peso";
+  document.querySelectorAll('#unitQuickPills .seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unit === un); });
+  document.querySelectorAll('#labelColorSwatches .c-swatch').forEach(function(b){ b.classList.toggle('active', b.dataset.ltheme === currentLabelTheme); });
+  var cc = $("labelCustomColor"); if(cc && currentLabelCustomColor) cc.value = currentLabelCustomColor;
+}
+function applyLabelTheme(cardEl, theme, customColor){
+  if(!cardEl) return;
+  var t = theme || 'classic';
+  if(t === 'classic'){ cardEl.removeAttribute('data-label-theme'); cardEl.style.removeProperty('--accent'); }
+  else if(t === 'custom'){ cardEl.setAttribute('data-label-theme', 'custom'); cardEl.style.setProperty('--accent', customColor || '#c8102e'); }
+  else { cardEl.setAttribute('data-label-theme', t); cardEl.style.removeProperty('--accent'); }
 }
 
 function sanitizePrice(v){
@@ -2160,6 +2367,7 @@ var editingId=null, editingCode=null, editingFormato=null;
 var editingOriginal=null, editingFromDrive=false, editingDirty=false;
 var editingQueueIndex=null;
 var currentFormId=null;
+var currentLabelTheme='classic', currentLabelCustomColor='#c8102e';
 var _printCleanupTimer=null, _restoreQueueAfterPrint=null;
 var _printBackupData=null, _skipAutofitInCard=false;
 var _syncErrorShown = false;
@@ -2335,7 +2543,8 @@ function getFormData(){
     ean: $("ean").value.trim().toUpperCase(), autoRemoveBg: $("autoRemoveBg").checked, useAI: $("useAI").checked,
     originalPhoto: globalOriginalPhoto, processedPhoto: globalProcessedPhoto,
     promoMinQty: sanitizePrice($("promoMinQty").value), promoUnit: $("promoUnit").value, promoPrice: sanitizePrice($("promoPrice").value),
-    syncCodeToEan: $("syncCodeToEan").checked, fotoId: '', fotoUrl: ''
+    syncCodeToEan: $("syncCodeToEan").checked, fotoId: '', fotoUrl: '',
+    labelTheme: currentLabelTheme || 'classic', labelCustomColor: currentLabelCustomColor || '#c8102e'
   };
 }
 function setFormData(d){
@@ -2404,8 +2613,11 @@ function setFormData(d){
   var sw = $("syncToggleWrap"); if(sw) sw.classList.toggle("active",syn);
   globalOriginalPhoto = d.originalPhoto||d.fotoUrl||"";
   globalProcessedPhoto = d.processedPhoto||d.fotoUrl||"";
+  currentLabelTheme = d.labelTheme || 'classic';
+  currentLabelCustomColor = d.labelCustomColor || '#c8102e';
   $("photo").value = "";
   $("customDimensionsRow").style.display = ($("presetSizes").value==="custom")?"grid":"none";
+  syncVisualControls();
   updateOrientationVisibility(); updateCardUnsafe(); setValidationState(); updateEanBadge(); updateCapacityHint();
   updateAllChipStates();
 }
@@ -2447,10 +2659,10 @@ function setValidationState(){
   if(errors.length) setStatus(errors[0],"error"); else setStatus("");
 }
 
-function isLargeFormat(v){ return ["80x60","125x80","A6","A5","100x70","frutaPromo125x80","frutaPromoA6"].indexOf(v)>-1; }
-function isFruitPromoFormat(v){ return v==="frutaPromo125x80"||v==="frutaPromoA6"; }
+function isLargeFormat(v){ return ["80x60","90x45","125x80","A6","A5","A4","100x70","frutaPromo125x80","frutaPromoA6","frutaPromoA5"].indexOf(v)>-1; }
+function isFruitPromoFormat(v){ return v==="frutaPromo125x80"||v==="frutaPromoA6"||v==="frutaPromoA5"; }
 function getDimensionsFor(fv,cw,ch){
-  var m={amanhecer:[70,38],"80x60":[80,60],"125x80":[125,80],A6:[148,105],A5:[210,148],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105]};
+  var m={amanhecer:[70,38],"50x30":[50,30],"80x60":[80,60],"90x45":[90,45],"125x80":[125,80],A6:[148,105],A5:[210,148],A4:[210,297],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105],frutaPromoA5:[210,148]};
   var w,h;
   if(fv==="custom"){ w=parseFloat(cw)||70; h=parseFloat(ch)||38; }
   else { w=(m[fv]&&m[fv][0])||70; h=(m[fv]&&m[fv][1])||38; }
@@ -2656,7 +2868,7 @@ function renderQueue(){
     var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA ' + escapeHTML(ivaShow) + '%</span>') : '';
     var formatPill = '<span class="q-format-pill ' + fmtPillClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span>';
 
-    var opcoes = [['amanhecer','⭐ Amanhecer · 70×38'],['80x60','🆕 6×8 · 80×60'],['125x80','🍎 Suporte · 125×80'],['frutaPromo125x80','💡 Leve 2+ · 125×80'],['A6','📄 A6 · 148×105'],['frutaPromoA6','💡 Leve 2+ · A6'],['A5','📄 A5 · 210×148'],['100x70','🏷️ Cartaz · 100×70'],['custom','⚙️ Personalizado']];
+    var opcoes = [['amanhecer','⭐ Amanhecer · 70×38'],['50x30','🏷️ Mini · 50×30'],['80x60','🆕 6×8 · 80×60'],['90x45','🥩 Talho/Padaria · 90×45'],['125x80','🍎 Suporte · 125×80'],['frutaPromo125x80','💡 Leve 2+ · 125×80'],['100x70','🏷️ Cartaz · 100×70'],['A6','📄 A6 · 148×105'],['frutaPromoA6','💡 Leve 2+ · A6'],['A5','📄 A5 · 210×148'],['frutaPromoA5','💡 Leve 2+ · A5'],['A4','📢 Cartaz A4 · 210×297'],['custom','⚙️ Personalizado']];
     var selOpts = opcoes.map(function(o){ var s=(o[0]===fr)?' selected':''; return '<option value="'+o[0]+'"'+s+'>'+o[1]+'</option>'; }).join('');
 
     div.innerHTML =
@@ -3409,6 +3621,7 @@ function updateCardUnsafe(){
     var capNum = parseFloat($("capacity").value)||0;
     var card = $("mainLabelCard");
     card.style.removeProperty("transform");
+    applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor);
     if(isFP) card.classList.add("layout-fruit-promo"); else card.classList.remove("layout-fruit-promo");
     if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
@@ -3468,6 +3681,7 @@ function updateCardUnsafe(){
 function populateClone(clone, d){
   var frItem = d.presetSizes || d.formato || 'amanhecer';
   var isFPitem = isFruitPromoFormat(frItem);
+  applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e');
   if(isFPitem) clone.classList.add('layout-fruit-promo'); else clone.classList.remove('layout-fruit-promo');
   var st = clone.querySelector('.store-text'); if(st) st.textContent = displayStore(d.store || "GARCIA/PATAIAS");
   var prod = clone.querySelector('.product'); if(prod) setProductText(prod, String(d.product||'').toUpperCase() || 'NOME DO PRODUTO');
@@ -3563,8 +3777,11 @@ function computeLayout(w,h){
   return {cols:cols,rows:rows,perPage:cols*rows,gutter:G};
 }
 function getPrintDimensions(format,baseDims){
+  if(format==="50x30") return {width:48,height:28};
   if(format==="80x60") return {width:76,height:56};
-  if(format==="A5") return {width:196,height:140};
+  if(format==="90x45") return {width:88,height:43};
+  if(format==="A4") return {width:196,height:275};
+  if(format==="A5"||format==="frutaPromoA5") return {width:196,height:140};
   if(format==="A6"||format==="frutaPromoA6") return {width:138,height:98};
   if(format==="125x80"||format==="frutaPromo125x80") return {width:120,height:76};
   if(format==="100x70") return {width:96,height:68};
@@ -4229,6 +4446,31 @@ document.getElementById('hardResetBtn').addEventListener("click", async function
   }catch(e){ toast("Erro: "+e.message,"error"); }
 });
 
+async function descarregarPDF(){
+  if(printQueue.length === 0){ toast("A fila está vazia. Adicione etiquetas primeiro.","warning"); return; }
+  var btn = $("queuePdfTopBtn"), orig = btn ? btn.textContent : '';
+  if(btn){ btn.disabled = true; btn.textContent = "⏳ A gerar PDF…"; }
+  setGlobalStatus("A gerar PDF das etiquetas…","loading");
+  try{
+    var blob = await gerarPDFBlob();
+    if(!blob || blob.size < 500) throw new Error("PDF vazio.");
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = "etiquetas_" + new Date().toISOString().slice(0,10) + ".pdf";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ try{ URL.revokeObjectURL(url); }catch(e){} }, 5000);
+    setGlobalStatus("PDF descarregado ✓","success",{duration:3000});
+    toast("📥 PDF descarregado com sucesso!","success");
+  }catch(e){
+    setGlobalStatus("Erro ao gerar PDF","error");
+    toast("Erro ao gerar PDF: " + e.message, "error", 5000);
+  } finally {
+    if(btn){ btn.disabled = false; btn.textContent = orig || "📥 Descarregar PDF"; }
+  }
+}
+document.getElementById('queuePrintTopBtn').addEventListener("click", function(){ window.triggerPrint(); });
+document.getElementById('queuePdfTopBtn').addEventListener("click", function(){ descarregarPDF(); });
 document.getElementById('floatingPrintBtn').addEventListener("click", function(){ window.triggerPrint(); });
 document.getElementById('floatingClearBtn').addEventListener("click", async function(){
   if(printQueue.length === 0){ toast("A fila já está vazia.","info"); return; }
@@ -4309,6 +4551,8 @@ document.getElementById('diagnosticoBtn').addEventListener("click", async functi
 });
 document.addEventListener("keydown", function(ev){
   if(ev.key === "F9"){ ev.preventDefault(); window.triggerPrint(); }
+  if((ev.ctrlKey || ev.metaKey) && ev.key === "Enter" && document.body.dataset.view === "editor"){ ev.preventDefault(); addToQueue(); }
+  if((ev.ctrlKey || ev.metaKey) && (ev.key === "s" || ev.key === "S") && document.body.dataset.view === "editor"){ ev.preventDefault(); saveToDb(); }
   if(ev.key === "Escape"){
     if(_confirmCloseFn){ _confirmCloseFn(); return; }
     if(_choiceCloseFn){ _choiceCloseFn(); return; }
@@ -4322,10 +4566,11 @@ document.addEventListener("keydown", function(ev){
 ["store","isPromoActive","depositFeeSelect","promoStart","promoEnd","promoUnit","autoRemoveBg"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("change", updateCard); });
 document.getElementById('ivaSelect').addEventListener("change", function(){ updateIvaVisual(); updateCard(); });
 document.getElementById('infoExtraTipo').addEventListener("change", function(){ updateInfoExtraVisibility(); updateCard(); });
-document.getElementById('presetSizes').addEventListener("change", function(){ var v = this.value; $("customDimensionsRow").style.display = (v === "custom") ? "grid" : "none"; updateOrientationVisibility(); updateCard(); });
+document.getElementById('presetSizes').addEventListener("change", function(){ var v = this.value; $("customDimensionsRow").style.display = (v === "custom") ? "grid" : "none"; syncVisualControls(); updateOrientationVisibility(); updateCard(); });
+document.getElementById('store').addEventListener("change", function(){ syncVisualControls(); });
 document.getElementById('isPromoActive').addEventListener("change", function(){ var l = this.closest("label"); if(l) l.classList.toggle("checked", this.checked); updateCard(); });
 document.getElementById('depositFeeSelect').addEventListener("change", function(){ var cf = $("customDepositField"); if(cf){ cf.style.display = (this.value === "custom") ? "flex" : "none"; } updateCard(); });
-document.getElementById('capacityUnit').addEventListener("change", function(){ var c = $("capacity"); var d = DEFAULTS_UNIDADE[this.value]; c.value = (d !== undefined) ? d : ""; updateCard(); });
+document.getElementById('capacityUnit').addEventListener("change", function(){ var c = $("capacity"); var d = DEFAULTS_UNIDADE[this.value]; c.value = (d !== undefined) ? d : ""; syncVisualControls(); updateCard(); });
 
 document.getElementById('photo').addEventListener("change", async function(e){
   var f = e.target.files[0]; globalOriginalPhoto = ""; globalProcessedPhoto = "";
@@ -4370,9 +4615,11 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("customWidth").value = "70"; $("customHeight").value = "38";
   $("presetSizes").value = "amanhecer";
   $("customDimensionsRow").style.display = "none";
+  currentLabelTheme = 'classic'; currentLabelCustomColor = '#c8102e';
   editingId = null; editingCode = null; editingFormato = null;
   editingOriginal = null; editingFromDrive = false; editingDirty = false; editingQueueIndex = null; currentFormId = null;
   clearFieldErrors(); setStatus("");
+  syncVisualControls();
   updateEditingBanner(); renderDb(); updateOrientationVisibility(); updateCard();
   updateAllChipStates();
   toast("Editor limpo","info");
@@ -4426,6 +4673,149 @@ document.addEventListener("change", function(e){
   }
 });
 (function(){ var el = $("oldPrice"); if(!el) return; el.addEventListener("input", function(){ var tv = !!String(this.value||"").trim(); $("isPromoActive").checked = tv; var l = $("isPromoActive").closest("label"); if(l) l.classList.toggle("checked", tv); }); })();
+
+/* === EVENTOS DO DESIGN RENOVADO (TEMAS, FORMATOS VISUAIS, PILLS, PESQUISA, CALIBRAÇÃO) === */
+(function(){
+  var picker = document.getElementById('appThemePicker');
+  function aplicarTemaApp(t){
+    t = t || 'default';
+    if(t === 'default') document.body.removeAttribute('data-theme');
+    else document.body.setAttribute('data-theme', t);
+    try{ localStorage.setItem('balcao_app_theme', t); }catch(e){}
+    if(picker) picker.querySelectorAll('.theme-dot').forEach(function(d){ d.classList.toggle('active', d.dataset.appTheme === t); });
+  }
+  try{ aplicarTemaApp(localStorage.getItem('balcao_app_theme') || 'default'); }catch(e){}
+  if(picker){
+    picker.addEventListener('click', function(e){
+      var d = e.target.closest('.theme-dot'); if(!d) return;
+      aplicarTemaApp(d.dataset.appTheme);
+    });
+  }
+
+  var catTabs = document.getElementById('fmtCatTabs');
+  var fmtGrid = document.getElementById('fmtVisualGrid');
+  if(catTabs && fmtGrid){
+    catTabs.addEventListener('click', function(e){
+      var b = e.target.closest('.fmt-cat-btn'); if(!b) return;
+      var cat = b.dataset.fcat || 'all';
+      catTabs.querySelectorAll('.fmt-cat-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
+      fmtGrid.querySelectorAll('.fmt-card').forEach(function(c){
+        c.style.display = (cat === 'all' || c.dataset.fcat === cat) ? '' : 'none';
+      });
+    });
+    fmtGrid.addEventListener('click', function(e){
+      var c = e.target.closest('.fmt-card'); if(!c) return;
+      var sel = $("presetSizes"); if(!sel) return;
+      sel.value = c.dataset.fmt;
+      sel.dispatchEvent(new Event('change'));
+    });
+  }
+
+  var lSwatches = document.getElementById('labelColorSwatches');
+  var lCustom = document.getElementById('labelCustomColor');
+  if(lSwatches){
+    lSwatches.addEventListener('click', function(e){
+      var b = e.target.closest('.c-swatch'); if(!b) return;
+      currentLabelTheme = b.dataset.ltheme || 'classic';
+      syncVisualControls(); updateCard();
+    });
+  }
+  if(lCustom){
+    lCustom.addEventListener('input', function(){
+      currentLabelTheme = 'custom';
+      currentLabelCustomColor = this.value || '#c8102e';
+      syncVisualControls(); updateCard();
+    });
+  }
+
+  var ivaPills = document.getElementById('ivaQuickPills');
+  if(ivaPills){
+    ivaPills.addEventListener('click', function(e){
+      var b = e.target.closest('.iva-pill'); if(!b) return;
+      var sel = $("ivaSelect"); if(!sel) return;
+      sel.value = b.dataset.iva;
+      updateIvaVisual(); updateCard();
+    });
+  }
+  var storePills = document.getElementById('storeQuickPills');
+  if(storePills){
+    storePills.addEventListener('click', function(e){
+      var b = e.target.closest('.seg-btn'); if(!b) return;
+      var sel = $("store"); if(!sel) return;
+      sel.value = b.dataset.store;
+      syncVisualControls(); updateCard();
+    });
+  }
+  var unitPills = document.getElementById('unitQuickPills');
+  if(unitPills){
+    unitPills.addEventListener('click', function(e){
+      var b = e.target.closest('.seg-btn'); if(!b) return;
+      var sel = $("capacityUnit"); if(!sel) return;
+      sel.value = b.dataset.unit;
+      sel.dispatchEvent(new Event('change'));
+    });
+  }
+
+  var qsInp = document.getElementById('editorQuickSearch');
+  var qsRes = document.getElementById('editorQuickResults');
+  if(qsInp && qsRes){
+    var qsTimer = null;
+    function renderQuickSearch(){
+      var q = (qsInp.value || '').trim().toUpperCase();
+      if(q.length < 2){ qsRes.innerHTML = ''; qsRes.classList.remove('show'); return; }
+      if(!savedProducts.length){
+        qsRes.innerHTML = '<div class="empty-msg" style="padding:10px">' + (getStoredToken() ? 'Sem produtos guardados no Drive.' : 'Inicie sessão com o Google para pesquisar produtos do Drive.') + '</div>';
+        qsRes.classList.add('show'); return;
+      }
+      var matches = [];
+      for(var i = 0; i < savedProducts.length; i++){
+        var p = savedProducts[i];
+        var nm = String(p.nome||'').toUpperCase(), cd = String(p.codigo||'').toUpperCase(), ea = String(p.ean||'').toUpperCase();
+        if(nm.indexOf(q) > -1 || cd.indexOf(q) > -1 || ea.indexOf(q) > -1){
+          matches.push({p:p, i:i});
+          if(matches.length >= 6) break;
+        }
+      }
+      if(!matches.length){
+        qsRes.innerHTML = '<div class="empty-msg" style="padding:10px">Nenhum produto encontrado para "' + escapeHTML(q) + '".</div>';
+        qsRes.classList.add('show'); return;
+      }
+      qsRes.innerHTML = matches.map(function(m){
+        var p = m.p;
+        var pr = (p.preco !== undefined && p.preco !== '') ? (escapeHTML(sanitizePrice(p.preco)) + ' €') : '—';
+        return '<button type="button" class="qs-item" data-qs-idx="' + m.i + '"><div><strong>' + escapeHTML(p.nome || 'Sem nome') + '</strong><small>' + (p.codigo ? 'Ref ' + escapeHTML(p.codigo) + ' · ' : '') + escapeHTML(fmtShort(p.formato || 'amanhecer')) + '</small></div><span class="qs-price">' + pr + '</span></button>';
+      }).join('');
+      qsRes.classList.add('show');
+    }
+    qsInp.addEventListener('input', function(){ if(qsTimer) clearTimeout(qsTimer); qsTimer = setTimeout(renderQuickSearch, 120); });
+    qsRes.addEventListener('click', function(e){
+      var item = e.target.closest('.qs-item'); if(!item) return;
+      var idx = parseInt(item.dataset.qsIdx, 10);
+      if(isFinite(idx)){
+        window.loadFromDb(idx);
+        qsInp.value = ''; qsRes.innerHTML = ''; qsRes.classList.remove('show');
+      }
+    });
+  }
+
+  var ox = document.getElementById('calOffsetX'), oy = document.getElementById('calOffsetY'), rBtn = document.getElementById('calResetBtn');
+  try{
+    var sx = parseFloat(localStorage.getItem('balcao_offset_x') || '0');
+    var sy = parseFloat(localStorage.getItem('balcao_offset_y') || '0');
+    if(isFinite(sx)){ offsetX = sx; if(ox) ox.value = String(sx); }
+    if(isFinite(sy)){ offsetY = sy; if(oy) oy.value = String(sy); }
+  }catch(e){}
+  function saveCal(){
+    offsetX = Math.max(-15, Math.min(15, parseFloat(ox && ox.value) || 0));
+    offsetY = Math.max(-15, Math.min(15, parseFloat(oy && oy.value) || 0));
+    try{ localStorage.setItem('balcao_offset_x', String(offsetX)); localStorage.setItem('balcao_offset_y', String(offsetY)); }catch(e){}
+  }
+  if(ox) ox.addEventListener('change', saveCal);
+  if(oy) oy.addEventListener('change', saveCal);
+  if(rBtn) rBtn.addEventListener('click', function(){
+    if(ox) ox.value = '0'; if(oy) oy.value = '0'; saveCal(); toast('Margens repostas a 0 mm','info');
+  });
+})();
 
 (async function boot(){
   try{
