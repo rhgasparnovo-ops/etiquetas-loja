@@ -96,11 +96,14 @@ button,.chip-btn,.bnav button,.list-item-actions button,.tipo-selector button,in
 .auth-txt strong{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
 .auth-txt span{font-size:11px;color:var(--ink-3);max-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth-card.logged .auth-txt span{color:#14532d;font-weight:600}
-.auth-btn{display:flex;align-items:center;flex-shrink:0;min-height:34px}
-.auth-retry{display:none;align-items:center;justify-content:center;gap:5px;padding:6px 12px;background:var(--brand-grad);color:#fff;border-radius:var(--r-pill);font-size:12px;font-weight:800;white-space:nowrap}
+.auth-google-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;background:#fff;color:#1f2937;border:1px solid #dadce0;border-radius:var(--r-pill);font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 1px 2px rgba(15,23,42,.06);transition:background .15s,box-shadow .15s}
+.auth-google-btn:hover:not(:disabled){background:#f8fafc;box-shadow:0 2px 6px rgba(15,23,42,.1)}
+.auth-google-btn:active:not(:disabled){transform:scale(.97)}
+.auth-google-btn:disabled{opacity:.6;cursor:wait}
+.auth-google-btn svg{width:18px;height:18px;flex-shrink:0}
 .auth-logout{display:none;align-items:center;justify-content:center;padding:6px 14px;background:#fff;color:#b91c1c;border:1px solid #fecaca;border-radius:var(--r-pill);font-size:11.5px;font-weight:800;white-space:nowrap}
 .auth-card.logged .auth-logout{display:inline-flex}
-.auth-card.logged .auth-btn,.auth-card.logged .auth-retry{display:none}
+.auth-card.logged .auth-google-btn{display:none}
 @media (max-width:600px){
   .app-header{padding:10px 12px;padding-top:calc(10px + var(--safe-t));padding-left:calc(12px + var(--safe-l));padding-right:calc(12px + var(--safe-r))}
   .hdr-inner{flex-wrap:wrap;gap:8px;align-items:center}
@@ -612,8 +615,10 @@ body[data-view="fila"] .floating-clear{display:flex}
       <div class="auth-card" id="authCard">
         <div class="auth-icon" id="authIcon">🔒</div>
         <div class="auth-txt"><strong id="authTitle">Sessão</strong><span id="authSub">Entrar</span></div>
-        <div class="auth-btn" id="gsiBtnWrap"></div>
-        <button type="button" class="auth-retry" id="authRetryBtn">🔑 Entrar</button>
+        <button type="button" class="auth-google-btn" id="googleLoginBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Entrar com Google</span>
+        </button>
         <button type="button" class="auth-logout" id="authLogoutBtn">Sair</button>
       </div>
     </div>
@@ -1205,7 +1210,7 @@ function sanitizePriceAll(){
   });
 }
 
-let _reauthPromise = null, _currentUser = null, _gsiInitialized = false, _gsiButtonRendered = false;
+let _reauthPromise = null, _currentUser = null, _oauthTokenClient = null, _loginInFlight = false;
 function parseJwt(token){ if(!token) return null; try{ var b=String(token).split('.')[1]; if(!b) return null; var s=b.replace(/-/g,'+').replace(/_/g,'/'); var pad=s+'==='.slice((s.length+3)%4); return JSON.parse(decodeURIComponent(atob(pad).split('').map(function(c){ return '%'+('00'+c.charCodeAt(0).toString(16)).slice(-2); }).join(''))); }catch(e){ return null; } }
 function getStoredToken(){ try{ var t=localStorage.getItem(AUTH_KEY_JWT); var e=parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10); if(!t||!e) return null; if(e-60<=Math.floor(Date.now()/1000)) return null; return t; }catch(e){ return null; } }
 function clearStoredToken(){ try{ localStorage.removeItem(AUTH_KEY_JWT); localStorage.removeItem(AUTH_KEY_EXP); localStorage.removeItem(AUTH_KEY_USER); }catch(e){} _currentUser=null; }
@@ -1231,25 +1236,113 @@ function atualizarUICredenciais(needLogin){
     t.textContent='Sessão';
     s.textContent='Entrar';
     ic.innerHTML='🔒';
-    if(window.google && google.accounts && google.accounts.id){
-      inicializarBotaoGoogle(false);
-    }
   }
 }
-window.handleCredentialResponse = async function(response){
-  if(!response||!response.credential) return;
-  setStatus("A iniciar sessão...","loading");
+async function _concluirLoginGoogle(payload){
+  if(_loginInFlight) return;
+  _loginInFlight = true;
+  var btn = document.getElementById('googleLoginBtn');
+  if(btn) btn.disabled = true;
+  setStatus("A validar conta Google…","loading");
   try{
-    var resp = await fetch(API_URL, {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fn:'trocarLoginGoogle',payload:{credential:response.credential}})});
+    var resp = await fetch(API_URL, {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({fn:'trocarLoginGoogle',payload:payload})
+    });
     var j = await resp.json();
     if(!j.ok) throw new Error(j.error||'Erro no servidor');
     var permToken=j.data.sessionToken, user=j.data.user||{};
     var exp = Math.floor(Date.now()/1000)+SESSION_TTL_SECONDS;
-    localStorage.setItem(AUTH_KEY_JWT,permToken); localStorage.setItem(AUTH_KEY_EXP,String(exp)); localStorage.setItem(AUTH_KEY_USER,JSON.stringify(user));
+    localStorage.setItem(AUTH_KEY_JWT,permToken);
+    localStorage.setItem(AUTH_KEY_EXP,String(exp));
+    localStorage.setItem(AUTH_KEY_USER,JSON.stringify(user));
     try{ localStorage.removeItem(AUTH_KEY_LOGOUT); }catch(e){}
-    _currentUser=user; atualizarUICredenciais(false); setStatus("Sessão iniciada","success"); toast('Sessão iniciada!','success'); carregarTudo({manual:true});
-  }catch(err){ setStatus("Erro no login","error"); toast('Erro no login: '+err.message,'error'); }
+    _currentUser=user;
+    atualizarUICredenciais(false);
+    setStatus("Sessão iniciada","success");
+    toast('Sessão iniciada como '+(user.email||user.name||'Google')+'!','success');
+    carregarTudo({manual:true});
+  }catch(err){
+    setStatus("Erro no login","error");
+    toast('Erro no login Google: '+err.message,'error',5500);
+  } finally {
+    _loginInFlight = false;
+    if(btn) btn.disabled = false;
+  }
+}
+window.handleCredentialResponse = async function(response){
+  if(!response||!response.credential) return;
+  return _concluirLoginGoogle({credential:response.credential});
 };
+function _garantirOAuthClient(){
+  if(!window.google || !google.accounts || !google.accounts.oauth2) return null;
+  if(!_oauthTokenClient){
+    _oauthTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GOOGLE_CLIENT_ID,
+      scope: 'openid email profile',
+      callback: function(tokenResp){
+        if(!tokenResp || tokenResp.error){
+          if(tokenResp && tokenResp.error !== 'access_denied'){
+            toast('Login Google cancelado ou indisponível: '+(tokenResp.error_description||tokenResp.error),'warning');
+          }
+          setStatus("");
+          return;
+        }
+        if(tokenResp.access_token){
+          _concluirLoginGoogle({accessToken: tokenResp.access_token});
+        }
+      },
+      error_callback: function(err){
+        setStatus("");
+        if(err && err.type === 'popup_closed') return;
+        if(err && err.type === 'popup_failed_to_open'){
+          toast('O browser bloqueou a janela do Google. Permita pop-ups para este site.','warning',5500);
+        }
+      }
+    });
+  }
+  return _oauthTokenClient;
+}
+function recarregarGsiScript(){
+  return new Promise(function(resolve){
+    if(window.google && google.accounts && google.accounts.oauth2){ resolve(true); return; }
+    var s = document.createElement('script');
+    s.src = 'https://accounts.google.com/gsi/client?hl=pt-PT';
+    s.async = true;
+    s.onload = function(){ resolve(!!(window.google && google.accounts && google.accounts.oauth2)); };
+    s.onerror = function(){ resolve(false); };
+    document.head.appendChild(s);
+  });
+}
+async function iniciarLoginGoogleReal(){
+  if(location.protocol === 'file:'){
+    toast('O Login Google só funciona no site HTTPS (https://rhgasparnovo-ops.github.io/etiquetas-loja/).','warning',6500);
+    return;
+  }
+  var btn = document.getElementById('googleLoginBtn');
+  if(btn) btn.disabled = true;
+  try{
+    if(!(window.google && google.accounts && google.accounts.oauth2)){
+      setStatus("A carregar Google OAuth…","loading");
+      var ok = await recarregarGsiScript();
+      if(!ok){
+        setStatus("Sem ligação ao Google","error");
+        toast('Não foi possível carregar o login da Google. Verifique a internet ou bloqueador de anúncios.','error',5500);
+        return;
+      }
+    }
+    var client = _garantirOAuthClient();
+    if(!client){
+      toast('Serviço Google OAuth indisponível.','error');
+      return;
+    }
+    setStatus("A abrir janela da Google…","loading");
+    client.requestAccessToken({ prompt: 'select_account' });
+  } finally {
+    if(btn && !_loginInFlight) btn.disabled = false;
+  }
+}
 function fazerLogout(){
   var tk = getStoredToken();
   try{ localStorage.setItem(AUTH_KEY_LOGOUT, '1'); }catch(e){}
@@ -1268,97 +1361,8 @@ function fazerLogout(){
   toast('Sessão terminada','info');
   setTimeout(function(){ location.reload(); },350);
 }
-
 function tentarReauthSilenciosa(){
-  try{ if(localStorage.getItem(AUTH_KEY_LOGOUT) === '1') return Promise.resolve(false); }catch(e){}
-  if(_reauthPromise) return _reauthPromise;
-  _reauthPromise = new Promise(function(resolve){
-    var done = false;
-    var _origHCR = window.handleCredentialResponse;
-    function restaurar(){ try{ window.handleCredentialResponse = _origHCR; }catch(e){} }
-    var tid = setTimeout(function(){
-      if(!done){ done = true; restaurar(); _reauthPromise = null; resolve(false); }
-    }, 6000);
-    window.handleCredentialResponse = async function(r){
-      try{ await _origHCR(r); }catch(e){}
-      if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(!!getStoredToken()); }
-    };
-    try{
-      if(!window.google || !google.accounts || !google.accounts.id){
-        clearTimeout(tid); restaurar(); _reauthPromise = null; done = true; return resolve(false);
-      }
-      if(!_gsiInitialized){
-        google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: function(r){ return window.handleCredentialResponse(r); },
-          auto_select: true,
-          cancel_on_tap_outside: true,
-          itp_support: true,
-          use_fedcm_for_prompt: true
-        });
-        _gsiInitialized = true;
-      }
-      google.accounts.id.prompt(function(n){
-        try{
-          if(n && ((n.isNotDisplayed && n.isNotDisplayed()) || (n.isSkippedMoment && n.isSkippedMoment()))){
-            if(!done){ done = true; clearTimeout(tid); restaurar(); _reauthPromise = null; resolve(false); }
-          }
-        }catch(e){}
-      });
-    }catch(e){ clearTimeout(tid); restaurar(); _reauthPromise = null; done = true; resolve(false); }
-  });
-  return _reauthPromise;
-}
-function inicializarBotaoGoogle(forceRender){
-  var wrap = document.getElementById('gsiBtnWrap');
-  var retryBtn = document.getElementById('authRetryBtn');
-  if(!window.google || !google.accounts || !google.accounts.id){
-    if(retryBtn && !getStoredToken()) retryBtn.style.display = 'inline-flex';
-    return false;
-  }
-  try{
-    if(!_gsiInitialized){
-      google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: function(r){ return window.handleCredentialResponse(r); },
-        auto_select: false,
-        cancel_on_tap_outside: true,
-        itp_support: true,
-        use_fedcm_for_prompt: true
-      });
-      _gsiInitialized = true;
-    }
-    if(wrap && (forceRender || !_gsiButtonRendered || !wrap.childElementCount)){
-      wrap.innerHTML = '';
-      var compact = window.innerWidth <= 600;
-      google.accounts.id.renderButton(wrap, {
-        type: 'standard',
-        theme: 'outline',
-        size: compact ? 'medium' : 'medium',
-        text: 'signin_with',
-        shape: 'pill',
-        logo_alignment: 'left',
-        locale: 'pt-PT'
-      });
-      _gsiButtonRendered = true;
-    }
-    if(retryBtn) retryBtn.style.display = 'none';
-    return true;
-  }catch(e){
-    if(retryBtn && !getStoredToken()) retryBtn.style.display = 'inline-flex';
-    return false;
-  }
-}
-function recarregarGsiScript(){
-  return new Promise(function(resolve){
-    if(window.google && google.accounts && google.accounts.id){ resolve(inicializarBotaoGoogle(true)); return; }
-    var s = document.createElement('script');
-    s.src = 'https://accounts.google.com/gsi/client?hl=pt-PT';
-    s.async = true;
-    s.onload = function(){ resolve(inicializarBotaoGoogle(true)); };
-    s.onerror = function(){ resolve(false); };
-    document.head.appendChild(s);
-  });
+  return Promise.resolve(false);
 }
 window.addEventListener('storage', function(e){
   if(e.key === AUTH_KEY_JWT || e.key === AUTH_KEY_USER){
@@ -2834,7 +2838,7 @@ function renderDb(){
   var filtro = filtroEl ? filtroEl.value : '';
   if(savedProducts.length === 0){
     if(!getStoredToken()){
-      c.innerHTML = '<div class="empty-msg">🔒 Inicie sessão com o Google no topo para ver e sincronizar as etiquetas guardadas.</div>';
+      c.innerHTML = '<div class="empty-msg">🔒 Inicie sessão com a sua conta Google para ver e sincronizar as etiquetas guardadas.<div style="margin-top:12px"><button type="button" class="auth-google-btn" data-action="login-google">Entrar com Google</button></div></div>';
     } else {
       c.innerHTML = '<div class="empty-msg">Nenhum produto guardado no Drive.</div>';
     }
@@ -4121,13 +4125,7 @@ document.getElementById('saveDbBtn').addEventListener("click", function(){ saveT
 document.getElementById('saveDbAndQueueBtn').addEventListener("click", saveDbAndQueue);
 document.getElementById('emailLabelsBtn').addEventListener("click", function(){ enviarEtiquetasPorEmail(); });
 document.getElementById('authLogoutBtn').addEventListener("click", function(e){ e.preventDefault(); fazerLogout(); });
-document.getElementById('authRetryBtn').addEventListener("click", async function(e){
-  e.preventDefault();
-  setStatus("A carregar login Google…","loading");
-  var ok = await recarregarGsiScript();
-  if(ok){ setStatus("Clique no botão Google para entrar","info"); }
-  else { setStatus("Sem ligação ao Google Login","error"); toast("Verifique a ligação à internet ou bloqueador de anúncios.","warning",4500); }
-});
+document.getElementById('googleLoginBtn').addEventListener("click", function(e){ e.preventDefault(); iniciarLoginGoogleReal(); });
 document.getElementById('optimizarImagensBtn').addEventListener("click", otimizarImagensDrive);
 
 document.getElementById('repararPartilhasBtn').addEventListener("click", async function(){
@@ -4384,6 +4382,7 @@ document.addEventListener("click", function(e){
   if(chip){ setField(chip.dataset.field, chip.dataset.val); return; }
   var btn = e.target.closest("[data-action]"); if(!btn) return;
   var a = btn.dataset.action, i = parseInt(btn.dataset.index,10);
+  if(a === "login-google"){ iniciarLoginGoogleReal(); return; }
   if(a === "copies-dec" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.max(1,(parseInt(printQueue[i].copies)||1)-1); renderQueue(); return; }
   if(a === "copies-inc" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.min(500,(parseInt(printQueue[i].copies)||1)+1); renderQueue(); return; }
   if(a === "edit-queue" && isFinite(i)) window.editQueueItem(i);
@@ -4448,17 +4447,11 @@ document.addEventListener("change", function(e){
     var t = 0;
     var ag = setInterval(function(){
       t++;
-      if(window.google && google.accounts && google.accounts.id){
+      if(window.google && google.accounts && google.accounts.oauth2){
         clearInterval(ag);
-        inicializarBotaoGoogle(true);
-        var tk = getStoredToken();
-        if(!tk) setTimeout(function(){ tentarReauthSilenciosa(); }, 900);
+        _garantirOAuthClient();
       } else if(t > 40){
         clearInterval(ag);
-        if(!getStoredToken()){
-          var rb = document.getElementById('authRetryBtn');
-          if(rb) rb.style.display = 'inline-flex';
-        }
       }
     }, 200);
     updateCard(); renderQueue(); renderDb(); updateEditingBanner();
