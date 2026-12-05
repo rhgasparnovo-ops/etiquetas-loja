@@ -36,7 +36,7 @@
       });
     }).catch(function(){});
   }
-  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v1'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
+  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v2'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
@@ -303,6 +303,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 .confirm-overlay.show,.name-modal.show,.email-modal.show,.install-modal.show,.preview-modal.show,.modal.show,.pro-print-overlay.show,.choice-modal.show{display:flex}
 .confirm-overlay{background:rgba(15,23,42,.55);z-index:100001;backdrop-filter:blur(8px)}
 .confirm-box{background:#fff;border-radius:var(--r-xl);padding:26px;max-width:420px;width:100%;box-shadow:var(--sh-3)}
+.confirm-box h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--ink)}
 .confirm-box p{margin:0 0 20px;font-size:14px;font-weight:600;line-height:1.5;color:var(--ink-2);white-space:pre-line}
 .confirm-box .confirm-actions{display:flex;gap:10px}
 .confirm-box button{flex:1;min-height:50px;padding:12px;font-size:15px;font-weight:800;border-radius:var(--r-pill);border:none}
@@ -927,6 +928,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 
 <div class="confirm-overlay" id="confirmOverlay">
   <div class="confirm-box">
+    <h3 id="confirmTitle" style="display:none"></h3>
     <p id="confirmMsg"></p>
     <div class="confirm-actions">
       <button type="button" class="confirm-no" id="confirmNo">Cancelar</button>
@@ -1111,7 +1113,7 @@ const IMG_B64_FALLBACK_LIMIT = 2 * 1024 * 1024;
 const IMG_LABEL_CANVAS = 1000;
 
 const PRINT_SCALE = 4, PDF_QUALITY = 0.98;
-const NO_RETRY_FNS = ['enviarEtiquetasEmail','otimizarBancoFruta'];
+const NO_RETRY_FNS = ['enviarEtiquetasEmail','otimizarBancoFruta','apagarTodosProdutos'];
 const FILA_BACKUP_KEY = 'balcao_fila_backup_v1';
 const SYNC_EAN_KEY = 'balcao_sync_ean';
 const THUMB_CACHE_LF_KEY = 'balcao_thumb_cache_v4';
@@ -1122,7 +1124,7 @@ const TIMEOUT_WRITE_COLD = 45000;
 const TIMEOUT_WRITE_WARM = 25000;
 const TIMEOUT_HEAVY = 90000;
 
-const WRITE_FNS = ['guardarProduto','apagarProduto','apagarTodosProdutos','apagarProdutosLote','guardarProdutosLote','uploadFoto','uploadBancoFruta','substituirFotoBanco','sincronizarBancoFruta','sincronizarBancoIncremental','apagarDuplicados','enviarEtiquetasEmail','repararPartilhas'];
+const WRITE_FNS = ['guardarProduto','apagarProduto','apagarTodosProdutos','apagarProdutosLote','guardarProdutosLote','uploadFoto','uploadBancoFruta','substituirFotoBanco','sincronizarBancoFruta','sincronizarBancoIncremental','apagarDuplicados','enviarEtiquetasEmail','repararPartilhas','terminarSessao'];
 const HEAVY_FNS = ['repararPartilhas','otimizarBancoFruta','sincronizarBancoFruta'];
 
 const FORMATOS_CONHECIDOS = ['amanhecer','80x60','125x80','frutaPromo125x80','A6','frutaPromoA6','A5','100x70','custom'];
@@ -1193,7 +1195,23 @@ window.handleCredentialResponse = async function(response){
     _currentUser=user; atualizarUICredenciais(); setStatus("Sessão iniciada","success"); toast('Sessão iniciada!','success'); carregarTudo({manual:true});
   }catch(err){ setStatus("Erro no login","error"); toast('Erro no login: '+err.message,'error'); }
 };
-function fazerLogout(){ clearStoredToken(); atualizarUICredenciais(); try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){} toast('Sessão terminada','info'); setTimeout(function(){ location.reload(); },400); }
+function fazerLogout(){
+  var tk = getStoredToken();
+  if(tk){
+    try{
+      fetch(API_URL, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({fn:'terminarSessao',payload:{},sessionToken:tk}),
+        keepalive:true
+      }).catch(function(){});
+    }catch(e){}
+  }
+  clearStoredToken(); atualizarUICredenciais();
+  try{ if(window.google&&google.accounts&&google.accounts.id) google.accounts.id.disableAutoSelect(); }catch(e){}
+  toast('Sessão terminada','info');
+  setTimeout(function(){ location.reload(); },400);
+}
 
 function tentarReauthSilenciosa(){
   if(_reauthPromise) return _reauthPromise;
@@ -1524,24 +1542,48 @@ function setStatus(msg,type,opts){
     setGlobalStatus("","");
   } else { if(el){ el.textContent=""; el.classList.remove("show"); } setGlobalStatus(msg,type,opts); }
 }
-function confirmDialog(msg){
+var _confirmCloseFn = null;
+function confirmDialog(msg, title){
   return new Promise(function(resolve){
     var ov=document.getElementById('confirmOverlay');
+    var tEl=document.getElementById('confirmTitle');
+    if(tEl){
+      if(title){ tEl.textContent=title; tEl.style.display='block'; }
+      else { tEl.textContent=''; tEl.style.display='none'; }
+    }
     document.getElementById('confirmMsg').textContent=msg;
     ov.classList.add('show');
-    function c(r){ ov.classList.remove('show'); document.getElementById('confirmYes').onclick=null; document.getElementById('confirmNo').onclick=null; ov.onclick=null; resolve(r); }
+    function c(r){
+      ov.classList.remove('show');
+      document.getElementById('confirmYes').onclick=null;
+      document.getElementById('confirmNo').onclick=null;
+      ov.onclick=null;
+      _confirmCloseFn=null;
+      resolve(r);
+    }
+    _confirmCloseFn = function(){ c(false); };
     document.getElementById('confirmYes').onclick=function(){ c(true); };
     document.getElementById('confirmNo').onclick=function(){ c(false); };
     ov.onclick=function(e){ if(e.target===ov) c(false); };
   });
 }
+var _choiceCloseFn = null;
 function choiceDialog(msg,title){
   return new Promise(function(resolve){
     var ov=document.getElementById('choiceModal');
     document.getElementById('choiceMsg').textContent=msg;
     if(title) document.getElementById('choiceTitle').textContent=title;
     ov.classList.add('show');
-    function c(r){ ov.classList.remove('show'); document.getElementById('choiceUpdate').onclick=null; document.getElementById('choiceNew').onclick=null; document.getElementById('choiceCancel').onclick=null; ov.onclick=null; resolve(r); }
+    function c(r){
+      ov.classList.remove('show');
+      document.getElementById('choiceUpdate').onclick=null;
+      document.getElementById('choiceNew').onclick=null;
+      document.getElementById('choiceCancel').onclick=null;
+      ov.onclick=null;
+      _choiceCloseFn=null;
+      resolve(r);
+    }
+    _choiceCloseFn = function(){ c('cancel'); };
     document.getElementById('choiceUpdate').onclick=function(){ c('update'); };
     document.getElementById('choiceNew').onclick=function(){ c('new'); };
     document.getElementById('choiceCancel').onclick=function(){ c('cancel'); };
@@ -1965,8 +2007,9 @@ async function _apiCall(fn, payload, retryCount){
     var is502   = (e && e._status === 502) || /HTTP 50[234]/.test(msg);
 
     var isRetryable = (e && e._retryable) || isAbort || is502;
+    var canRetry = NO_RETRY_FNS.indexOf(fn) === -1;
 
-    if(isRetryable && retryCount < 1){
+    if(canRetry && isRetryable && retryCount < 1){
       try{ await warmUpServer(); }catch(_e){}
       await new Promise(function(r){ setTimeout(r, 800); });
       return _apiCall(fn, payload, retryCount + 1);
@@ -2540,12 +2583,14 @@ function buildProdutoPayload(d){
 }
 function atualizarProdutoLocal(payload){
   var fmt = payload.formato || 'amanhecer';
+  var payCod = String(payload.codigo || '').trim().toUpperCase();
+  var payNom = String(payload.nome || '').trim().toUpperCase();
   var idx = savedProducts.findIndex(function(p){
     if(payload._id && p._id && String(p._id) === String(payload._id)) return true;
     var pFmt = p.formato || 'amanhecer';
     if(pFmt !== fmt) return false;
-    if(!payload._id && payload.codigo && String(payload.codigo||'').trim().toUpperCase() === String(payload.codigo).trim().toUpperCase()) return true;
-    if(!payload._id && !payload.codigo && payload.nome && String(payload.nome||'').trim().toUpperCase() === String(payload.nome).trim().toUpperCase()) return true;
+    if(!payload._id && payCod && String(p.codigo || '').trim().toUpperCase() === payCod) return true;
+    if(!payload._id && !payCod && payNom && String(p.nome || '').trim().toUpperCase() === payNom) return true;
     return false;
   });
   var novo = Object.assign({},payload,{atualizadoEm:new Date().toISOString()});
@@ -2851,6 +2896,9 @@ function _setupBfClick(){
 function renderBancoFruta(filtro){
   filtro = filtro || '';
   var c = $("gradeBancoFruta"); if(!c) return;
+  if(_bfObserver){
+    try{ c.querySelectorAll('img.bf-img').forEach(function(im){ _bfObserver.unobserve(im); }); }catch(e){}
+  }
   bancoFruta = dedupeBancoFruta(bancoFruta);
   var q = filtro.toUpperCase();
   var lista = bancoFruta.filter(function(f){
@@ -3174,7 +3222,7 @@ function autoLayoutCard(card){
   if(!co()) return;
   card.style.setProperty("padding","1px 3px","important");
 }
-  function displayStore(s){
+function displayStore(s){
   var v = String(s||'').trim();
   if(v === 'GARCIA/PATAIAS') return 'GARCIA | PATAIAS';
   return v || 'GARCIA | PATAIAS';
@@ -3334,6 +3382,7 @@ function validateBeforePrint(){
 }
 function cleanupAfterPrint(){
   printInProgress = false;
+  if(_printCleanupTimer){ clearTimeout(_printCleanupTimer); _printCleanupTimer = null; }
   try{
     if(_printImgCacheKeys.length > 60){ _printImgCache = {}; _printImgCacheKeys = []; }
   }catch(e){}
@@ -3476,7 +3525,8 @@ async function triggerPrint(){
     await new Promise(function(r){ setTimeout(r, 200); });
     clearTimeout(safetyTimer);
     try{ window.print(); }catch(e){}
-    setTimeout(function(){ clearTimeout(safetyTimer); cleanupAfterPrint(); }, isMobile() ? 1500 : 1000);
+    if(_printCleanupTimer) clearTimeout(_printCleanupTimer);
+    _printCleanupTimer = setTimeout(function(){ clearTimeout(safetyTimer); cleanupAfterPrint(); }, isMobile() ? 1500 : 1000);
   }catch(err){ clearTimeout(safetyTimer); cleanupAfterPrint(); toast("Erro ao preparar impressão: " + err.message, "error", 6000); }
 }
 window.triggerPrint = triggerPrint;
@@ -3502,86 +3552,89 @@ async function gerarPDFBlob(){
   var rz = document.createElement("div");
   rz.style.cssText = "position:fixed;top:0;left:0;width:260mm;background:#fff;padding:0;margin:0;z-index:-1;opacity:0.01;overflow:visible;pointer-events:none;";
   document.body.appendChild(rz);
-  async function garantirImagensProntas(el){
-    var imgs = el.querySelectorAll("img"); if(!imgs.length) return;
-    await _preloadPrintImages(el);
-    for(var i = 0; i < imgs.length; i++){
-      var im = imgs[i]; var src = im.getAttribute("src") || ""; if(!src) continue;
-      if(!(im.complete && im.naturalWidth > 0)){
-        await new Promise(function(res){ var done = false; function fin(){ if(done) return; done = true; res(); } im.addEventListener('load', fin, {once:true}); im.addEventListener('error', fin, {once:true}); setTimeout(fin, 5000); });
-      }
-      try{ if(typeof im.decode === 'function'){ await im.decode(); } }catch(e){}
-    }
-  }
-  async function rl(el){
-    el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
-    el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
-    el.style.border = "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
-    rz.appendChild(el);
-    try{ await garantirImagensProntas(el); }catch(e){}
-    autoFitExtraUnit(el); autoFitDeposit(el); autoFitDescription(el); autoFitPromoArea(el);
-    autoFitFooterText(el); autoFitFruitBar(el);
-    if(el.classList.contains("has-image")) autoAdaptImage(el);
-    autoFixCardOverflow(el);
-    await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,120); }); });
-    try{ await garantirImagensProntas(el); }catch(e){}
-    await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
-    var w = el.offsetWidth||250, h = el.offsetHeight||144;
-    var cv = await window.html2canvas(el,{ scale:PRINT_SCALE, backgroundColor:'#ffffff', useCORS:true, allowTaint:true, logging:false, imageTimeout:0, width:w, height:h, windowWidth:w, windowHeight:h });
-    var du = cv.toDataURL('image/jpeg',PDF_QUALITY);
-    rz.removeChild(el);
-    return du;
-  }
-  var fp = true; var ARH = [38,40,40,40,40,40,40]; var ACW = 66, OFF = 6;
-  var BL = OFF + (198 - ACW*3)/2, BT = OFF;
-  for(var i=0;i<aq.length;i+=21){
-    var ch = aq.slice(i,i+21);
-    if(!fp) doc.addPage(); fp = false;
-    var y = BT + (offsetY||0);
-    for(var r=0;r<7;r++){
-      var rh = ARH[r], yr = y; y += rh;
-      for(var c=0;c<3;c++){
-        var idx = r*3+c; if(idx>=ch.length) break;
-        var x = BL + c*ACW + (offsetX||0);
-        var data = ch[idx];
-        var el = buildLabelClone(data,{width:66,height:rh},true);
-        el.style.width = "66mm"; el.style.height = rh+"mm";
-        el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
-        var du = await rl(el);
-        doc.addImage(du,'JPEG',x,yr,66,rh);
+  try{
+    async function garantirImagensProntas(el){
+      var imgs = el.querySelectorAll("img"); if(!imgs.length) return;
+      await _preloadPrintImages(el);
+      for(var i = 0; i < imgs.length; i++){
+        var im = imgs[i]; var src = im.getAttribute("src") || ""; if(!src) continue;
+        if(!(im.complete && im.naturalWidth > 0)){
+          await new Promise(function(res){ var done = false; function fin(){ if(done) return; done = true; res(); } im.addEventListener('load', fin, {once:true}); im.addEventListener('error', fin, {once:true}); setTimeout(fin, 5000); });
+        }
+        try{ if(typeof im.decode === 'function'){ await im.decode(); } }catch(e){}
       }
     }
-  }
-  var byDims = {};
-  groups.forEach(function(g){
-    if(g.format === "amanhecer") return;
-    var first = g.items[0];
-    var bd = getDimensionsFor(g.format,first.customWidth,first.customHeight);
-    var dd = getPrintDimensions(g.format,bd);
-    var k = g.format + "|" + dd.width + "x" + dd.height;
-    if(!byDims[k]) byDims[k] = {width:dd.width,height:dd.height,format:g.format,items:[]};
-    g.items.forEach(function(it){ byDims[k].items.push(it); });
-  });
-  for(var k in byDims){
-    var o = byDims[k]; var lay = computeLayout(o.width,o.height), G = lay.gutter;
-    for(var p=0;p<o.items.length;p+=lay.perPage){
-      var ch2 = o.items.slice(p,p+lay.perPage);
+    async function rl(el){
+      el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
+      el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
+      el.style.border = "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
+      rz.appendChild(el);
+      try{ await garantirImagensProntas(el); }catch(e){}
+      autoFitExtraUnit(el); autoFitDeposit(el); autoFitDescription(el); autoFitPromoArea(el);
+      autoFitFooterText(el); autoFitFruitBar(el);
+      if(el.classList.contains("has-image")) autoAdaptImage(el);
+      autoFixCardOverflow(el);
+      await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,120); }); });
+      try{ await garantirImagensProntas(el); }catch(e){}
+      await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
+      var w = el.offsetWidth||250, h = el.offsetHeight||144;
+      var cv = await window.html2canvas(el,{ scale:PRINT_SCALE, backgroundColor:'#ffffff', useCORS:true, allowTaint:true, logging:false, imageTimeout:0, width:w, height:h, windowWidth:w, windowHeight:h });
+      var du = cv.toDataURL('image/jpeg',PDF_QUALITY);
+      rz.removeChild(el);
+      return du;
+    }
+    var fp = true; var ARH = [38,40,40,40,40,40,40]; var ACW = 66, OFF = 6;
+    var BL = OFF + (198 - ACW*3)/2, BT = OFF;
+    for(var i=0;i<aq.length;i+=21){
+      var ch = aq.slice(i,i+21);
       if(!fp) doc.addPage(); fp = false;
-      var tw = lay.cols*o.width + (lay.cols-1)*G;
-      var sx = (210-tw)/2 + (offsetX||0); var sy = 6 + (offsetY||0);
-      for(var idx2=0;idx2<ch2.length;idx2++){
-        var rr = Math.floor(idx2/lay.cols), cc = idx2%lay.cols;
-        var xx = sx + cc*(o.width+G), yy = sy + rr*(o.height+G);
-        var el2 = buildLabelClone(ch2[idx2],{width:o.width,height:o.height},true);
-        el2.style.width = o.width+"mm"; el2.style.height = o.height+"mm";
-        el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
-        var du2 = await rl(el2);
-        doc.addImage(du2,'JPEG',xx,yy,o.width,o.height);
+      var y = BT + (offsetY||0);
+      for(var r=0;r<7;r++){
+        var rh = ARH[r], yr = y; y += rh;
+        for(var c=0;c<3;c++){
+          var idx = r*3+c; if(idx>=ch.length) break;
+          var x = BL + c*ACW + (offsetX||0);
+          var data = ch[idx];
+          var el = buildLabelClone(data,{width:66,height:rh},true);
+          el.style.width = "66mm"; el.style.height = rh+"mm";
+          el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
+          var du = await rl(el);
+          doc.addImage(du,'JPEG',x,yr,66,rh);
+        }
       }
     }
+    var byDims = {};
+    groups.forEach(function(g){
+      if(g.format === "amanhecer") return;
+      var first = g.items[0];
+      var bd = getDimensionsFor(g.format,first.customWidth,first.customHeight);
+      var dd = getPrintDimensions(g.format,bd);
+      var k = g.format + "|" + dd.width + "x" + dd.height;
+      if(!byDims[k]) byDims[k] = {width:dd.width,height:dd.height,format:g.format,items:[]};
+      g.items.forEach(function(it){ byDims[k].items.push(it); });
+    });
+    for(var k in byDims){
+      var o = byDims[k]; var lay = computeLayout(o.width,o.height), G = lay.gutter;
+      for(var p=0;p<o.items.length;p+=lay.perPage){
+        var ch2 = o.items.slice(p,p+lay.perPage);
+        if(!fp) doc.addPage(); fp = false;
+        var tw = lay.cols*o.width + (lay.cols-1)*G;
+        var sx = (210-tw)/2 + (offsetX||0); var sy = 6 + (offsetY||0);
+        for(var idx2=0;idx2<ch2.length;idx2++){
+          var rr = Math.floor(idx2/lay.cols), cc = idx2%lay.cols;
+          var xx = sx + cc*(o.width+G), yy = sy + rr*(o.height+G);
+          var el2 = buildLabelClone(ch2[idx2],{width:o.width,height:o.height},true);
+          el2.style.width = o.width+"mm"; el2.style.height = o.height+"mm";
+          el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
+          var du2 = await rl(el2);
+          doc.addImage(du2,'JPEG',xx,yy,o.width,o.height);
+        }
+      }
+    }
+    return doc.output('blob');
+  } finally {
+    if(rz && rz.parentNode) rz.parentNode.removeChild(rz);
   }
-  document.body.removeChild(rz);
-  return doc.output('blob');
 }
 function blobToBase64(blob){ return new Promise(function(resolve,reject){ var r = new FileReader(); r.onloadend = function(){ resolve(r.result); }; r.onerror = reject; r.readAsDataURL(blob); }); }
 var _emailSending = false;
@@ -4055,27 +4108,34 @@ document.getElementById('bancoFrutaModal').addEventListener("click", function(e)
 document.getElementById('diagnosticoBtn').addEventListener("click", async function(){
   var box = $("diagBox"); box.innerHTML = "🩺 A diagnosticar…"; box.classList.add("show");
   setStatus("A testar API…","loading");
-  var l = ["API_URL: "+API_URL,"Print: "+PRINT_SCALE+"x","PDF: "+PDF_QUALITY,""];
+  var l = ["API_URL: "+escapeHTML(API_URL),"Print: "+PRINT_SCALE+"x","PDF: "+PDF_QUALITY,""];
   var token = getStoredToken();
   if(token){ var e = parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10); l.push("Token: válido ("+Math.max(0,Math.round((e-Date.now()/1000)/60))+" min)"); } else l.push("Token: ausente");
-  try{ var p = await api('ping'); l.push('<span class="ok">✔ ping</span> → '+p); }catch(e){ l.push('<span class="err">✘ ping</span> → '+e.message); box.innerHTML = l.join("\n"); return; }
+  try{ var p = await api('ping'); l.push('<span class="ok">✔ ping</span> → '+escapeHTML(p)); }catch(e){ l.push('<span class="err">✘ ping</span> → '+escapeHTML(e.message)); box.innerHTML = l.join("\n"); return; }
   await new Promise(function(r){ setTimeout(r,400); });
-  try{ var r = await api('listarTudo',{forceRefresh:true}); l.push('<span class="ok">✔ listarTudo</span> → '+(r.produtos?r.produtos.length:0)+" produtos, "+(r.banco?r.banco.length:0)+" imagens"); }catch(e){ l.push('<span class="err">✘ listarTudo</span> → '+e.message); }
+  try{ var r = await api('listarTudo',{forceRefresh:true}); l.push('<span class="ok">✔ listarTudo</span> → '+(r.produtos?r.produtos.length:0)+" produtos, "+(r.banco?r.banco.length:0)+" imagens"); }catch(e){ l.push('<span class="err">✘ listarTudo</span> → '+escapeHTML(e.message)); }
   if(bancoFruta.length > 0 && bancoFruta[0].fotoId){
     try{
       var fid = bancoFruta[0].fotoId;
-      l.push(""); l.push("Teste thumbnail (ID: "+fid.substring(0,8)+"…)");
+      l.push(""); l.push("Teste thumbnail (ID: "+escapeHTML(fid.substring(0,8))+"…)");
       var okLh3 = await _testarUrlImagem('https://lh3.googleusercontent.com/d/'+fid+'=w320', 3500);
       l.push(okLh3 ? '<span class="ok">✔ lh3.googleusercontent.com</span>' : '<span class="err">✘ lh3.googleusercontent.com</span>');
       var okDrive = await _testarUrlImagem('https://drive.google.com/thumbnail?id='+fid+'&sz=w320', 3500);
       l.push(okDrive ? '<span class="ok">✔ drive.google.com/thumbnail</span>' : '<span class="err">✘ drive.google.com/thumbnail</span>');
-    }catch(e){ l.push('<span class="err">✘ teste: '+e.message+'</span>'); }
+    }catch(e){ l.push('<span class="err">✘ teste: '+escapeHTML(e.message)+'</span>'); }
   }
   box.innerHTML = l.join("\n"); setStatus("Diagnóstico concluído","success");
 });
 document.addEventListener("keydown", function(ev){
   if(ev.key === "F9"){ ev.preventDefault(); window.triggerPrint(); }
-  if(ev.key === "Escape"){ closeCamera(); closeScanner(); $("bancoFrutaModal").classList.remove("show"); $("emailModal").classList.remove("show"); fecharPreviewModal(); $("choiceModal").classList.remove("show"); }
+  if(ev.key === "Escape"){
+    if(_confirmCloseFn){ _confirmCloseFn(); return; }
+    if(_choiceCloseFn){ _choiceCloseFn(); return; }
+    closeCamera(); closeScanner();
+    $("bancoFrutaModal").classList.remove("show");
+    $("emailModal").classList.remove("show");
+    fecharPreviewModal();
+  }
 });
 ["product","internalCode","origem","categoria","calibre","price","oldPrice","ean","capacity","customDepositInput","promoPrice","promoMinQty","customWidth","customHeight","infoExtraData"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("input", updateCard); });
 ["store","isPromoActive","depositFeeSelect","promoStart","promoEnd","promoUnit","autoRemoveBg"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("change", updateCard); });
@@ -4131,6 +4191,7 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("customDimensionsRow").style.display = "none";
   editingId = null; editingCode = null; editingFormato = null;
   editingOriginal = null; editingFromDrive = false; editingDirty = false; currentFormId = null;
+  clearFieldErrors(); setStatus("");
   updateEditingBanner(); renderDb(); updateOrientationVisibility(); updateCard();
   updateAllChipStates();
   toast("Editor limpo","info");
@@ -4165,11 +4226,12 @@ document.addEventListener("change", function(e){
     if(printQueue[idx2]){
       var novoFmt = sel.value;
       if(novoFmt === 'custom'){
-        var w = prompt("Largura (mm):", printQueue[idx2].data.customWidth || "70");
-        var h = prompt("Altura (mm):", printQueue[idx2].data.customHeight || "38");
-        if(!w || !h){ renderQueue(); return; }
-        printQueue[idx2].data.customWidth = String(parseFloat(w)||70);
-        printQueue[idx2].data.customHeight = String(parseFloat(h)||38);
+        var w = prompt("Largura (mm) [20–210]:", printQueue[idx2].data.customWidth || "70");
+        var h = prompt("Altura (mm) [20–297]:", printQueue[idx2].data.customHeight || "38");
+        var wn = parseFloat(w), hn = parseFloat(h);
+        if(!w || !h || !isFinite(wn) || !isFinite(hn)){ renderQueue(); return; }
+        printQueue[idx2].data.customWidth = String(Math.max(20, Math.min(210, wn)));
+        printQueue[idx2].data.customHeight = String(Math.max(20, Math.min(297, hn)));
       }
       printQueue[idx2].data.presetSizes = novoFmt;
       printQueue[idx2]._queueState = undefined;
