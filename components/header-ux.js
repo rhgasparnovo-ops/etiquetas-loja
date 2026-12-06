@@ -246,8 +246,7 @@
     });
   });
 
-  var mobilePrintBtn = document.getElementById("mobileQuickPrintBtn");
-  function syncMobilePrintState() {
+  function syncPriceValidState() {
     if (!priceInp) return;
     var raw = priceInp.value.trim();
     var valid = isValidPriceStr(raw);
@@ -256,29 +255,11 @@
     } else if (valid) {
       priceInp.classList.remove("input-error");
     }
-    if (mobilePrintBtn) {
-      mobilePrintBtn.disabled = !valid;
-    }
   }
   if (priceInp) {
-    priceInp.addEventListener("input", syncMobilePrintState);
-    priceInp.addEventListener("change", syncMobilePrintState);
-    priceInp.addEventListener("blur", syncMobilePrintState);
-    setTimeout(syncMobilePrintState, 400);
-  }
-
-  if (mobilePrintBtn) {
-    mobilePrintBtn.addEventListener("click", function () {
-      if (!priceInp || !isValidPriceStr(priceInp.value)) {
-        if (priceInp) { priceInp.classList.add("input-error"); priceInp.focus(); }
-        if (typeof toast === "function") toast("Introduza um preço válido (ex.: 1,99) antes de imprimir.", "error", 4000);
-        return;
-      }
-      vibrate(20);
-      if (typeof addToQueue === "function") {
-        addToQueue();
-        switchToView("fila");
-      }
-    });
+    priceInp.addEventListener("input", syncPriceValidState);
+    priceInp.addEventListener("change", syncPriceValidState);
+    priceInp.addEventListener("blur", syncPriceValidState);
+    setTimeout(syncPriceValidState, 400);
   }
 })();
