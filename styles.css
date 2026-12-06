@@ -1091,9 +1091,9 @@ body.mode-balcao .card-h h3{font-size:18px!important}
 .auth-hdr-pill .auth-icon img{width:100%;height:100%;object-fit:cover;display:block}
 .auth-hdr-pill .auth-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
 .auth-hdr-pill .auth-name-line{display:flex;align-items:center;gap:5px}
-.auth-hdr-pill .auth-name-line strong{font-size:11.5px;font-weight:800;color:#0f172a;max-width:115px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-hdr-pill .auth-name-line strong{font-size:12px;font-weight:800;color:#0f172a;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .auth-hdr-pill .live-dot{width:7px;height:7px;border-radius:50%;background:#16a34a;flex-shrink:0;box-shadow:0 0 0 2px rgba(22,163,74,.2)}
-.auth-hdr-pill .auth-txt span#authSub{font-size:10px;color:#64748b;font-weight:600;max-width:125px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-hdr-pill .auth-txt span#authSub{display:none!important}
 .auth-hdr-pill .auth-logout{min-height:28px!important;height:28px!important;padding:0 9px!important;border-radius:999px!important;background:#fff!important;color:#b91c1c!important;border:1px solid #fecaca!important;font-size:11px!important;font-weight:800!important;cursor:pointer;flex-shrink:0;transition:all .15s}
 .auth-hdr-pill .auth-logout:hover{background:#fef2f2!important;border-color:#fca5a5!important}
 .auth-google-compact{height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:999px!important;background:#fff!important;color:#1f1f1f!important;border:1px solid #dadce0!important;box-shadow:0 1px 3px rgba(15,23,42,.08)!important;display:inline-flex!important;align-items:center!important;gap:7px!important;font-size:12.5px!important;font-weight:700!important;cursor:pointer}
