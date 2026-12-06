@@ -181,8 +181,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .header-store-container{flex:1;text-align:right;overflow:hidden;margin-right:1mm;min-width:0}
 .brand-logo{max-width:100%;max-height:85%;width:auto;height:auto;object-fit:contain;display:block;flex-shrink:0}
 .store-text{font-size:clamp(6px,1.8cqw,10px);font-weight:800;text-transform:uppercase;color:#0f172a;line-height:1;letter-spacing:-.01em}
-.main-content{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.95fr);align-items:center!important;width:100%;flex:1 1 auto;gap:var(--gap-main);overflow:hidden;margin:1px 0;min-height:0}
-.label-card:not(.has-image) .main-content{grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr)!important}
+.main-content{display:grid!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.30fr) minmax(0,.85fr);align-items:center!important;width:100%;flex:1 1 auto;gap:var(--gap-main);overflow:hidden;margin:1px 0;min-height:0}
+.label-card:not(.has-image) .main-content{grid-template-columns:minmax(0,1.05fr) minmax(0,1.35fr)!important}
 .label-card.layout-fruit-promo .main-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .label-card:not(.has-image) .col-image{display:none!important}
 .col-desc{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;height:100%;overflow:hidden;gap:1px;padding-left:1px;overflow-wrap:anywhere;word-break:break-word}
@@ -200,10 +200,10 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .promo-stamp{display:none;align-items:center;justify-content:center;gap:3px;font-size:clamp(8px,2.65cqw,14.5px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2.5px 8px;border-radius:999px;background:var(--accent);color:#fff;line-height:1.1;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px rgba(15,23,42,.18)}
 .promo-stamp.show{display:inline-flex}
 .promo-top-row.stacked{flex-direction:column;gap:1px}
-.old-price{display:inline-block;position:relative;font-size:clamp(11px,3.6cqw,20px);font-weight:900;color:#0f172a;line-height:1.05;white-space:nowrap;padding:2px 6px;font-variant-numeric:tabular-nums}
+.old-price{display:inline-block;position:relative;font-size:clamp(13px,4.4cqw,24px);font-weight:900;color:#0f172a;line-height:1.05;white-space:nowrap;padding:2px 5px;font-variant-numeric:tabular-nums}
 .old-price .op-text{display:inline-block;position:relative;z-index:1}
 .old-price .op-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
-.promo-tag{display:inline-block;font-size:clamp(13px,4.4cqw,25px);font-weight:900;color:#fff;background:linear-gradient(135deg,#e6193b 0%,#c8102e 100%);border-radius:6px;line-height:1;padding:3px 9px;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 1.5px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
+.promo-tag{display:inline-block;font-size:clamp(15px,5.2cqw,28px);font-weight:900;color:#fff;background:linear-gradient(135deg,#e6193b 0%,#c8102e 100%);border-radius:6px;line-height:1;padding:3px 8px;letter-spacing:-.01em;white-space:nowrap;text-shadow:0 1px 1.5px rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
 .price{font-size:clamp(22px,10.2cqw,56px);font-weight:900;color:#000;line-height:.96;letter-spacing:-.03em;white-space:nowrap;display:inline-flex;align-items:baseline;justify-content:center;gap:.06em;font-variant-numeric:tabular-nums}
 .price .unit-inline{font-size:.34em;font-weight:800;color:#334155;letter-spacing:0}
 .deposit-row{display:none;justify-content:center;align-items:center;width:100%;padding:1px 0 0;line-height:1}
@@ -3824,7 +3824,7 @@ function applyPrintSizes(card,dims){
   var escala = Math.min(dims.width/70,dims.height/38) * (card.classList.contains('layout-fruit-promo')?0.8:1);
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
   set('.store-text',2.7); set('.item-code',1.85); set('.product',3.1); set('.unit-price-text',2.1);
-  set('.price',8.6); set('.promo-tag',3.7); set('.old-price',3.3); set('.promo-stamp',2.35);
+  set('.price',8.4); set('.promo-tag',4.4); set('.old-price',4.1); set('.promo-stamp',2.4);
   set('.extra-unit',2.1); set('.fruit-full-bar',2.1); set('.ean-text',1.75);
   set('.promo-text',2.2); set('.print-date',2.2); set('.promo-dates',2.2); set('.iva-text',2.2);
   set('.fp-label', 4.1); set('.fp-box.fp-promo .fp-label', 4.4); set('.fp-price', 5.8); set('.fp-box.fp-promo .fp-price', 7.2); set('.fp-unit', 2.0);
@@ -4017,12 +4017,19 @@ function fitPrintCardClean(card){
         return false;
       };
       var guard = 0;
-      while(guard < 40 && priceOverflows()){
+      while(guard < 42 && priceOverflows()){
         var any = false;
-        if(shrinkEl(priceEl, 0.91, 6.0)) any = true;
-        if(shrinkEl(promoTag, 0.92, 5.0)) any = true;
-        if(shrinkEl(oldPrice, 0.92, 5.0)) any = true;
-        if(shrinkEl(stampEl, 0.92, 4.5)) any = true;
+        if(shrinkEl(priceEl, 0.92, 6.5)) any = true;
+        if(guard >= 6){
+          if(shrinkEl(promoTag, 0.93, 6.5)) any = true;
+          if(shrinkEl(oldPrice, 0.93, 6.5)) any = true;
+          if(shrinkEl(stampEl, 0.92, 5.0)) any = true;
+        }
+        if(!any){
+          if(shrinkEl(promoTag, 0.91, 5.0)) any = true;
+          if(shrinkEl(oldPrice, 0.91, 5.0)) any = true;
+          if(shrinkEl(stampEl, 0.91, 4.5)) any = true;
+        }
         if(!any) break;
         guard++; void pw.offsetHeight;
       }
