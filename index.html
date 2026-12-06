@@ -230,6 +230,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .extra-unit{font-size:clamp(7px,2.1cqw,12px);font-weight:700;line-height:1.15;margin-top:2px;color:#334155;overflow-wrap:anywhere;display:block}
 .price-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:100%}
 .promo-top-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%;line-height:1;margin:0 0 2px 0}
+.promo-stamp{display:none;align-items:center;justify-content:center;gap:3px;font-size:clamp(6px,2cqw,11px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;line-height:1.1;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px rgba(15,23,42,.16)}
+.promo-stamp.show{display:inline-flex}
 .promo-top-row.stacked{flex-direction:column;gap:1px}
 .old-price{display:inline-block;position:relative;font-size:clamp(9px,2.8cqw,15px);font-weight:900;color:#1f2937;line-height:1.05;white-space:nowrap;padding:2px 6px;font-variant-numeric:tabular-nums}
 .old-price .op-text{display:inline-block;position:relative;z-index:1}
@@ -805,6 +807,46 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 .quick-search-wrap input[type=search]{padding-left:42px!important}
 
 .ready-checklist{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+
+/* === 5 MODELOS VISUAIS DE ETIQUETA (MESMAS MEDIDAS, DESIGNS ATRAENTES) === */
+.tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px}
+.tpl-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:11px;text-align:left;cursor:pointer;transition:all .15s}
+.tpl-card:hover{background:#fff;border-color:var(--line-2)}
+.tpl-card.active{background:var(--brand-tint);border-color:var(--brand);box-shadow:0 0 0 2px rgba(200,16,46,.12)}
+.tpl-card .tc-t{font-size:12px;font-weight:800;color:var(--ink);line-height:1.2}
+.tpl-card .tc-d{font-size:10px;font-weight:600;color:var(--ink-3)}
+.tpl-card.active .tc-t{color:var(--brand)}
+
+.stamp-row{display:flex;flex-wrap:wrap;gap:6px}
+.stamp-btn{padding:6px 10px;border-radius:999px;background:var(--surface-2);border:1.5px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;transition:all .14s;white-space:nowrap}
+.stamp-btn:hover{background:#fff;border-color:var(--line-2)}
+.stamp-btn.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--sh-brand)}
+
+/* Modelo 2: Destaque Promo */
+.label-card[data-label-template="spotlight"] .price-wrapper{background:rgba(255,255,255,.78);border:2px dashed var(--accent);border-radius:8px;padding:3px 6px}
+.label-card[data-label-template="spotlight"] .promo-tag{border-radius:999px;transform:rotate(-3deg);box-shadow:0 2px 6px rgba(15,23,42,.22)}
+.label-card[data-label-template="spotlight"] .price{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+
+/* Modelo 3: Faixa Supermercado */
+.label-card[data-label-template="ribbon"] .header{border-bottom:2.5px solid var(--accent)!important;padding-bottom:2px}
+.label-card[data-label-template="ribbon"] .price-wrapper{background:#fff;border:1px solid rgba(15,23,42,.12);border-left:4px solid var(--accent);border-radius:6px;padding:3px 6px;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.label-card[data-label-template="ribbon"] .promo-tag{border-radius:4px}
+
+/* Modelo 4: Mercado Fresco */
+.label-card[data-label-template="fresh"]{box-shadow:inset 0 0 0 2px var(--accent),0 10px 25px rgba(15,23,42,.14)!important;border-radius:6px}
+.label-card[data-label-template="fresh"] .fruit-full-bar{background:rgba(15,23,42,.05);border-radius:4px;padding:1px 4px}
+.label-card[data-label-template="fresh"] .promo-stamp{border-radius:4px}
+
+/* Modelo 5: Cartaz Impacto (bloco de preço sólido na cor do tema) */
+.label-card[data-label-template="bold"] .col-price{background:var(--accent)!important;border-radius:7px;padding:3px 5px!important;height:94%}
+.label-card[data-label-template="bold"] .price,.label-card[data-label-template="bold"] .price .unit-inline{color:#fff!important}
+.label-card[data-label-template="bold"] .old-price{color:rgba(255,255,255,.92)!important}
+.label-card[data-label-template="bold"] .promo-tag{background:#fde047!important;color:#0f172a!important;text-shadow:none!important}
+.label-card[data-label-template="bold"] .promo-stamp{background:#fff!important;color:var(--accent)!important;box-shadow:none}
+@media print{
+  #printZone .label-card[data-label-template="fresh"]{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
+  #printZone .label-card[data-label-template="bold"] .col-price{background:var(--accent)!important}
+}
 .rc-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:transform .12s}
 .rc-pill:active{transform:scale(.95)}
 .rc-pill.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
@@ -930,6 +972,30 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
                 <input type="color" id="labelCustomColor" value="#c8102e">
                 <span>Cor livre</span>
               </label>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label>Modelo / Design da Etiqueta <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(mesmas medidas, visual diferente)</span></label>
+            <div class="tpl-grid" id="labelTemplateGrid">
+              <button type="button" class="tpl-card active" data-ltpl="classic"><span class="tc-t">🏷️ Padrão</span><span class="tc-d">Limpo e clássico</span></button>
+              <button type="button" class="tpl-card" data-ltpl="spotlight"><span class="tc-t">💥 Destaque Promo</span><span class="tc-d">Caixa de oferta</span></button>
+              <button type="button" class="tpl-card" data-ltpl="ribbon"><span class="tc-t">🎀 Faixa Loja</span><span class="tc-d">Cartão elevado</span></button>
+              <button type="button" class="tpl-card" data-ltpl="fresh"><span class="tc-t">🌿 Mercado Fresco</span><span class="tc-d">Moldura dupla</span></button>
+              <button type="button" class="tpl-card" data-ltpl="bold"><span class="tc-t">📢 Cartaz Impacto</span><span class="tc-d">Bloco de cor forte</span></button>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label>Selo Promocional <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(opcional)</span></label>
+            <div class="stamp-row" id="labelStampRow">
+              <button type="button" class="stamp-btn active" data-lstamp="">Sem selo</button>
+              <button type="button" class="stamp-btn" data-lstamp="🔥 PROMO">🔥 PROMO</button>
+              <button type="button" class="stamp-btn" data-lstamp="⭐ OPORTUNIDADE">⭐ OPORTUNIDADE</button>
+              <button type="button" class="stamp-btn" data-lstamp="⚡ SUPER PREÇO">⚡ SUPER PREÇO</button>
+              <button type="button" class="stamp-btn" data-lstamp="💥 BAIXA PREÇO">💥 BAIXA PREÇO</button>
+              <button type="button" class="stamp-btn" data-lstamp="🆕 NOVIDADE">🆕 NOVIDADE</button>
+              <button type="button" class="stamp-btn" data-lstamp="🌿 FRESCO">🌿 FRESCO</button>
             </div>
           </div>
 
@@ -1225,6 +1291,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
                   </div>
                   <div class="col-price">
                     <div class="price-wrapper" id="cardPriceWrapper">
+                      <div class="promo-stamp" id="cardPromoStamp"></div>
                       <div class="promo-top-row" id="cardPromoTopRow" style="display:none">
                         <span class="old-price" id="cardOldPrice"></span>
                         <span class="promo-tag" id="cardPromoTag"></span>
@@ -1552,13 +1619,24 @@ function syncVisualControls(){
   document.querySelectorAll('#unitQuickPills .seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.unit === un); });
   document.querySelectorAll('#labelColorSwatches .c-swatch').forEach(function(b){ b.classList.toggle('active', b.dataset.ltheme === currentLabelTheme); });
   var cc = $("labelCustomColor"); if(cc && currentLabelCustomColor) cc.value = currentLabelCustomColor;
+  document.querySelectorAll('#labelTemplateGrid .tpl-card').forEach(function(b){ b.classList.toggle('active', b.dataset.ltpl === currentLabelTemplate); });
+  document.querySelectorAll('#labelStampRow .stamp-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lstamp === currentLabelStamp); });
 }
-function applyLabelTheme(cardEl, theme, customColor){
+function applyLabelTheme(cardEl, theme, customColor, template, stamp){
   if(!cardEl) return;
   var t = theme || 'classic';
   if(t === 'classic'){ cardEl.removeAttribute('data-label-theme'); cardEl.style.removeProperty('--accent'); }
   else if(t === 'custom'){ cardEl.setAttribute('data-label-theme', 'custom'); cardEl.style.setProperty('--accent', customColor || '#c8102e'); }
   else { cardEl.setAttribute('data-label-theme', t); cardEl.style.removeProperty('--accent'); }
+  var tpl = template || 'classic';
+  if(tpl === 'classic') cardEl.removeAttribute('data-label-template');
+  else cardEl.setAttribute('data-label-template', tpl);
+  var stEl = cardEl.querySelector('.promo-stamp');
+  if(stEl){
+    var sTxt = String(stamp || '').trim();
+    if(sTxt){ stEl.textContent = sTxt; stEl.classList.add('show'); }
+    else { stEl.textContent = ''; stEl.classList.remove('show'); }
+  }
 }
 
 function sanitizePrice(v){
@@ -2136,6 +2214,59 @@ function compressSmart(dataUrl,maxSize,quality){
   });
 }
 
+function stripWhiteBgEdgeFlood_(canvas, ctx, rx, ry, rw, rh){
+  try{
+    var id = ctx.getImageData(rx, ry, rw, rh);
+    var d = id.data;
+    var w = rw, h = rh;
+    // Verifica se os cantos são fundo branco/quase branco (se já for transparente, não mexe)
+    var corners = [0, (w-1)*4, ((h-1)*w)*4, ((h-1)*w+(w-1))*4];
+    var transparentCorners = 0, whiteCorners = 0;
+    for(var ci = 0; ci < corners.length; ci++){
+      var o = corners[ci];
+      if(d[o+3] < 200){ transparentCorners++; continue; }
+      var r = d[o], g = d[o+1], b = d[o+2];
+      var mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+      if(mn >= 220 && (mx - mn) <= 30) whiteCorners++;
+    }
+    if(transparentCorners >= 2 || whiteCorners < 2) return false;
+
+    var tol = 24, soft = 66;
+    var vis = new Uint8Array(w * h);
+    var q = new Int32Array(w * h);
+    var qh = 0, qt = 0;
+    function isBg(idx){
+      var o = idx * 4;
+      if(d[o+3] === 0) return true;
+      var r = d[o], g = d[o+1], b = d[o+2];
+      var mn = Math.min(r, g, b), mx = Math.max(r, g, b);
+      return (255 - mn) < soft && (mx - mn) <= 34;
+    }
+    function enq(x, y){
+      if(x < 0 || y < 0 || x >= w || y >= h) return;
+      var idx = y * w + x;
+      if(!vis[idx] && isBg(idx)){ vis[idx] = 1; q[qt++] = idx; }
+    }
+    for(var x = 0; x < w; x++){ enq(x, 0); enq(x, h - 1); }
+    for(var y = 0; y < h; y++){ enq(0, y); enq(w - 1, y); }
+
+    while(qh < qt){
+      var cur = q[qh++];
+      var cx = cur % w, cy = (cur - cx) / w;
+      var o = cur * 4;
+      var mn = Math.min(d[o], d[o+1], d[o+2]);
+      var dist = 255 - mn;
+      if(dist < tol){ d[o+3] = 0; }
+      else if(dist < soft){ d[o+3] = Math.round(d[o+3] * (dist - tol) / (soft - tol)); }
+      if(dist < soft - 10){
+        enq(cx + 1, cy); enq(cx - 1, cy); enq(cx, cy + 1); enq(cx, cy - 1);
+      }
+    }
+    ctx.putImageData(id, rx, ry);
+    return true;
+  }catch(e){ return false; }
+}
+
 function normalizeImageForLabel(dataUrl){
   if(!dataUrl || String(dataUrl).indexOf('data:image') !== 0) return Promise.resolve(dataUrl);
   return new Promise(function(resolve){
@@ -2152,30 +2283,16 @@ function normalizeImageForLabel(dataUrl){
         var oy = Math.round((size - nh) / 2);
         var c = document.createElement('canvas');
         c.width = size; c.height = size;
-        var ctx = c.getContext('2d');
+        var ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
-        var temAlpha = false;
-        try{
-          var tmp = document.createElement('canvas');
-          tmp.width = Math.min(iw, 60); tmp.height = Math.min(ih, 60);
-          var tc = tmp.getContext('2d');
-          tc.drawImage(img, 0, 0, tmp.width, tmp.height);
-          var px = tc.getImageData(0, 0, tmp.width, tmp.height).data;
-          for(var i = 3; i < px.length; i += 4){ if(px[i] < 250){ temAlpha = true; break; } }
-        }catch(e){}
-        if(temAlpha){
-          ctx.clearRect(0, 0, size, size);
-          ctx.drawImage(img, ox, oy, nw, nh);
-          var outWebp = c.toDataURL('image/webp', 0.92);
-          if(outWebp.indexOf('image/webp') === -1) outWebp = c.toDataURL('image/png');
-          resolve(outWebp);
-        } else {
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, size, size);
-          ctx.drawImage(img, ox, oy, nw, nh);
-          resolve(c.toDataURL('image/jpeg', 0.92));
-        }
+        ctx.clearRect(0, 0, size, size);
+        ctx.drawImage(img, ox, oy, nw, nh);
+        // Remove fundo branco exterior com flood-fill sem perder qualidade nem tocar em brancos interiores
+        stripWhiteBgEdgeFlood_(c, ctx, ox, oy, nw, nh);
+        var outWebp = c.toDataURL('image/webp', 0.96);
+        if(outWebp.indexOf('image/webp') === -1) outWebp = c.toDataURL('image/png');
+        resolve(outWebp);
       }catch(e){ resolve(dataUrl); }
     };
     img.onerror = function(){ resolve(dataUrl); };
@@ -2190,16 +2307,22 @@ async function normalizeUrlForLabel(url){
     var tid = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 12000);
     var resp = await fetch(url, { mode:'cors', cache:'force-cache', signal: ctrl.signal });
     clearTimeout(tid);
-    if(!resp.ok) return url;
-    var blob = await resp.blob();
-    var du = await new Promise(function(res,rej){
-      var r = new FileReader();
-      r.onloadend = function(){ res(r.result); };
-      r.onerror = rej;
-      r.readAsDataURL(blob);
-    });
-    return await normalizeImageForLabel(du);
-  }catch(e){ return url; }
+    if(resp.ok){
+      var blob = await resp.blob();
+      var du = await new Promise(function(res,rej){
+        var r = new FileReader();
+        r.onloadend = function(){ res(r.result); };
+        r.onerror = rej;
+        r.readAsDataURL(blob);
+      });
+      return await normalizeImageForLabel(du);
+    }
+  }catch(e){}
+  try{
+    var b64 = await _fotoViaBackend(url);
+    if(b64 && b64.indexOf('data:image') === 0) return await normalizeImageForLabel(b64);
+  }catch(e2){}
+  return url;
 }
 
 var _photoToken=0;
@@ -2528,7 +2651,7 @@ var editingId=null, editingCode=null, editingFormato=null;
 var editingOriginal=null, editingFromDrive=false, editingDirty=false;
 var editingQueueIndex=null;
 var currentFormId=null;
-var currentLabelTheme='classic', currentLabelCustomColor='#c8102e';
+var currentLabelTheme='classic', currentLabelCustomColor='#c8102e', currentLabelTemplate='classic', currentLabelStamp='';
 var _printCleanupTimer=null, _restoreQueueAfterPrint=null;
 var _printBackupData=null, _skipAutofitInCard=false;
 var _syncErrorShown = false;
@@ -2705,7 +2828,8 @@ function getFormData(){
     originalPhoto: globalOriginalPhoto, processedPhoto: globalProcessedPhoto,
     promoMinQty: sanitizePrice($("promoMinQty").value), promoUnit: $("promoUnit").value, promoPrice: sanitizePrice($("promoPrice").value),
     syncCodeToEan: $("syncCodeToEan").checked, fotoId: '', fotoUrl: '',
-    labelTheme: currentLabelTheme || 'classic', labelCustomColor: currentLabelCustomColor || '#c8102e'
+    labelTheme: currentLabelTheme || 'classic', labelCustomColor: currentLabelCustomColor || '#c8102e',
+    labelTemplate: currentLabelTemplate || 'classic', labelStamp: currentLabelStamp || ''
   };
 }
 function setFormData(d){
@@ -2774,8 +2898,18 @@ function setFormData(d){
   var sw = $("syncToggleWrap"); if(sw) sw.classList.toggle("active",syn);
   globalOriginalPhoto = d.originalPhoto||d.fotoUrl||"";
   globalProcessedPhoto = d.processedPhoto||d.fotoUrl||"";
+  if(globalOriginalPhoto && String(globalOriginalPhoto).indexOf('http') === 0){
+    var _srcToClean = globalOriginalPhoto;
+    normalizeUrlForLabel(_srcToClean).then(function(cleanDu){
+      if(cleanDu && cleanDu.indexOf('data:image') === 0 && globalOriginalPhoto === _srcToClean){
+        globalOriginalPhoto = cleanDu; globalProcessedPhoto = cleanDu; updateCardUnsafe();
+      }
+    }).catch(function(){});
+  }
   currentLabelTheme = d.labelTheme || 'classic';
   currentLabelCustomColor = d.labelCustomColor || '#c8102e';
+  currentLabelTemplate = d.labelTemplate || 'classic';
+  currentLabelStamp = d.labelStamp || '';
   $("photo").value = "";
   $("customDimensionsRow").style.display = ($("presetSizes").value==="custom")?"grid":"none";
   syncVisualControls();
@@ -3633,7 +3767,7 @@ function applyPrintSizes(card,dims){
   var escala = Math.min(dims.width/70,dims.height/38) * (card.classList.contains('layout-fruit-promo')?0.8:1);
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
   set('.store-text',2.8); set('.item-code',1.9); set('.product',3.2); set('.unit-price-text',2.2);
-  set('.price',6.5); set('.price .unit-inline',2.7); set('.promo-tag',3.2); set('.old-price',3.2);
+  set('.price',6.5); set('.price .unit-inline',2.7); set('.promo-tag',3.2); set('.old-price',3.2); set('.promo-stamp',2.1);
   set('.extra-unit',2.2); set('.fruit-full-bar',2.2); set('.ean-text',1.8);
   set('.promo-text',2.4); set('.print-date',2.4); set('.promo-dates',2.4); set('.iva-text',2.4);
   set('.fp-label', 3.3); set('.fp-price', 6.0); set('.fp-box.fp-promo .fp-price', 7.5); set('.fp-unit', 2.1);
@@ -3794,7 +3928,7 @@ function updateCardUnsafe(){
     var capNum = parseFloat($("capacity").value)||0;
     var card = $("mainLabelCard");
     card.style.removeProperty("transform");
-    applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor);
+    applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor, currentLabelTemplate, currentLabelStamp);
     if(isFP) card.classList.add("layout-fruit-promo"); else card.classList.remove("layout-fruit-promo");
     if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
@@ -3855,7 +3989,7 @@ function updateCardUnsafe(){
 function populateClone(clone, d){
   var frItem = d.presetSizes || d.formato || 'amanhecer';
   var isFPitem = isFruitPromoFormat(frItem);
-  applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e');
+  applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e', d.labelTemplate || 'classic', d.labelStamp || '');
   if(isFPitem) clone.classList.add('layout-fruit-promo'); else clone.classList.remove('layout-fruit-promo');
   var st = clone.querySelector('.store-text'); if(st) st.textContent = displayStore(d.store || "GARCIA/PATAIAS");
   var prod = clone.querySelector('.product'); if(prod) setProductText(prod, String(d.product||'').toUpperCase() || 'NOME DO PRODUTO');
@@ -4789,7 +4923,7 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("customWidth").value = "70"; $("customHeight").value = "38";
   $("presetSizes").value = "amanhecer";
   $("customDimensionsRow").style.display = "none";
-  currentLabelTheme = 'classic'; currentLabelCustomColor = '#c8102e';
+  currentLabelTheme = 'classic'; currentLabelCustomColor = '#c8102e'; currentLabelTemplate = 'classic'; currentLabelStamp = '';
   editingId = null; editingCode = null; editingFormato = null;
   editingOriginal = null; editingFromDrive = false; editingDirty = false; editingQueueIndex = null; currentFormId = null;
   clearFieldErrors(); setStatus("");
@@ -4903,6 +5037,22 @@ document.addEventListener("change", function(e){
     lCustom.addEventListener('input', function(){
       currentLabelTheme = 'custom';
       currentLabelCustomColor = this.value || '#c8102e';
+      syncVisualControls(); updateCard();
+    });
+  }
+  var tplGrid = document.getElementById('labelTemplateGrid');
+  if(tplGrid){
+    tplGrid.addEventListener('click', function(e){
+      var b = e.target.closest('.tpl-card'); if(!b) return;
+      currentLabelTemplate = b.dataset.ltpl || 'classic';
+      syncVisualControls(); updateCard();
+    });
+  }
+  var stampRow = document.getElementById('labelStampRow');
+  if(stampRow){
+    stampRow.addEventListener('click', function(e){
+      var b = e.target.closest('.stamp-btn'); if(!b) return;
+      currentLabelStamp = b.dataset.lstamp || '';
       syncVisualControls(); updateCard();
     });
   }
