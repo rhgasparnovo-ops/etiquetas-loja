@@ -186,7 +186,7 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .label-card.layout-fruit-promo .main-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .label-card:not(.has-image) .col-image{display:none!important}
 .col-desc{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;height:100%;overflow:hidden;gap:1px;padding-left:1px;overflow-wrap:anywhere;word-break:break-word}
-.col-price{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;padding:0 1px}
+.col-price{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;height:100%;max-height:100%;padding:0 2px;overflow:hidden;box-sizing:border-box}
 .col-image{display:none;justify-content:center;align-items:center;height:100%;min-width:0;overflow:hidden;padding:var(--img-pad)}
 .col-image.show{display:flex!important}
 .col-image img{width:100%;height:100%;object-fit:contain;object-position:center;display:block;margin:auto}
@@ -195,7 +195,7 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .product .w{display:inline-block;white-space:nowrap;max-width:100%}
 .unit-price-text{font-size:clamp(7px,2.2cqw,12px);color:var(--accent);font-weight:900;line-height:1.05;margin-top:1px;text-transform:uppercase;overflow-wrap:anywhere}
 .extra-unit{font-size:clamp(7px,2.1cqw,12px);font-weight:700;line-height:1.15;margin-top:2px;color:#334155;overflow-wrap:anywhere;display:block}
-.price-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:100%}
+.price-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:100%;max-width:100%;max-height:100%;box-sizing:border-box;overflow:hidden}
 .promo-top-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%;line-height:1;margin:0 0 2px 0}
 .promo-stamp{display:none;align-items:center;justify-content:center;gap:3px;font-size:clamp(6px,2cqw,11px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent);color:#fff;line-height:1.1;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px rgba(15,23,42,.16)}
 .promo-stamp.show{display:inline-flex}
@@ -445,7 +445,7 @@ body[data-view="fila"] .floating-clear{display:flex}
   .app-header,.main,.bnav,.app-footer,.floating-preview,.floating-print,.floating-pdf,.floating-clear,.global-status,.global-tooltip,.toast-container,.pro-print-overlay,.modal,.confirm-overlay,.name-modal,.email-modal,.install-modal,.preview-modal,.choice-modal{display:none!important}
   #printZone{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;background:#fff!important}
   #printZone,#printZone *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
-  #printZone .label-card{transform:none!important;background:#fff!important;border:1px dashed #999!important;margin:0!important;box-sizing:border-box!important;page-break-inside:avoid!important;padding:1.2mm 2mm!important}
+  #printZone .label-card{transform:none!important;background:#fff!important;border:1px dashed #999!important;margin:0!important;box-sizing:border-box!important;page-break-inside:avoid!important;padding:1.2mm 1.8mm!important;overflow:hidden!important}
   .print-page-wrapper{width:198mm!important;margin:0 auto!important;overflow:visible!important;page-break-after:always!important}
   .print-page-wrapper:last-child{page-break-after:auto!important}
   .print-sheet-amanhecer{display:grid!important;grid-template-columns:66mm 66mm 66mm!important;grid-template-rows:38mm 40mm 40mm 40mm 40mm 40mm 40mm!important;width:198mm!important;height:278mm!important;gap:0!important;margin:0 auto!important}
@@ -455,7 +455,7 @@ body[data-view="fila"] .floating-clear{display:flex}
   #printZone .print-sheet-amanhecer .label-card:nth-child(n+4){height:40mm!important}
   .iva-text{color:#000!important}
 }
-@media screen{#printZone{display:none!important}#printZone.measure{display:block!important;position:fixed!important;left:-99999px!important;top:0!important;width:210mm!important;visibility:visible!important;background:#fff!important}#printZone.measure .label-card{background:#fff!important;border:1px dashed #999!important}}
+@media screen{#printZone{display:none!important}#printZone.measure{display:block!important;position:fixed!important;left:-99999px!important;top:0!important;width:210mm!important;visibility:visible!important;background:#fff!important}#printZone.measure .label-card{background:#fff!important;border:1px dashed #999!important;padding:1.2mm 1.8mm!important;box-sizing:border-box!important;overflow:hidden!important}}
 @media (max-width:600px){.card{padding:16px}.card-h{padding-bottom:10px}.btn{font-size:15px;min-height:48px}}
 @media (max-width:480px){.row-3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row>.btn{font-size:13.5px!important;padding:11px 6px!important;min-height:52px!important}}
 
@@ -830,34 +830,34 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 .stamp-btn:hover{background:#fff;border-color:var(--line-2)}
 .stamp-btn.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--sh-brand)}
 
-/* Modelo 2: Bola Destaque (círculo de impacto + bola de desconto) */
+/* Modelo 2: Bola Destaque (pílula/oval de impacto + bola de desconto — à prova de corte) */
 .label-card[data-label-template="circle"] .col-price{justify-content:center;align-items:center}
-.label-card[data-label-template="circle"] .price-wrapper{background:var(--accent)!important;color:#fff!important;border-radius:999px;padding:4px 10px;border:2px solid #fff;box-shadow:0 0 0 2px var(--accent),0 3px 8px rgba(15,23,42,.18)}
+.label-card[data-label-template="circle"] .price-wrapper{background:var(--accent)!important;color:#fff!important;border-radius:14px;padding:3px 7px;border:1.5px solid var(--accent);box-shadow:0 2px 6px rgba(15,23,42,.16)}
 .label-card[data-label-template="circle"] .price,.label-card[data-label-template="circle"] .price .unit-inline{color:#fff!important}
-.label-card[data-label-template="circle"] .old-price{color:rgba(255,255,255,.9)!important}
-.label-card[data-label-template="circle"] .promo-tag{background:#fde047!important;color:#0f172a!important;border-radius:999px!important;padding:3px 7px!important;text-shadow:none!important;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.label-card[data-label-template="circle"] .promo-stamp{background:#fff!important;color:var(--accent)!important}
+.label-card[data-label-template="circle"] .old-price{color:rgba(255,255,255,.92)!important}
+.label-card[data-label-template="circle"] .promo-tag{background:#fde047!important;color:#0f172a!important;border-radius:999px!important;padding:2px 6px!important;text-shadow:none!important;box-shadow:none}
+.label-card[data-label-template="circle"] .promo-stamp{background:#fff!important;color:var(--accent)!important;box-shadow:none}
 
-/* Modelo 3: Estrela Promo (selo explosão starburst no desconto + faixa de preço) */
-.label-card[data-label-template="starburst"] .price-wrapper{background:linear-gradient(180deg,#fffbeb,#fef08a);border:2px solid var(--accent);border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+/* Modelo 3: Estrela Promo (cartaz amarelo supermercado + selo de destaque sem clip-path destrutivo) */
+.label-card[data-label-template="starburst"] .price-wrapper{background:linear-gradient(180deg,#fffbeb,#fef08a);border:2px solid var(--accent);border-radius:9px;padding:2px 5px;box-shadow:0 1px 4px rgba(15,23,42,.1)}
 .label-card[data-label-template="starburst"] .price{color:#0f172a!important}
-.label-card[data-label-template="starburst"] .promo-tag{background:var(--accent)!important;color:#fff!important;padding:6px 10px!important;border-radius:0!important;clip-path:polygon(50% 0%,61% 14%,79% 6%,79% 24%,97% 28%,87% 44%,100% 57%,85% 67%,91% 84%,73% 84%,68% 100%,52% 89%,36% 100%,30% 84%,12% 85%,17% 67%,2% 58%,15% 44%,4% 28%,22% 24%,22% 6%,39% 14%);transform:rotate(-6deg)}
+.label-card[data-label-template="starburst"] .promo-tag{background:var(--accent)!important;color:#fff!important;padding:2px 7px!important;border-radius:999px!important;border:1.5px solid #fde047!important;box-shadow:0 1px 3px rgba(15,23,42,.18)}
 .label-card[data-label-template="starburst"] .promo-stamp{background:#0f172a!important;color:#fde047!important}
 
 /* Modelo 4: Quadrado Impacto (quadrado de cantos vivos + desconto quadrado amarelo) */
-.label-card[data-label-template="square"] .col-price{padding:2px!important}
-.label-card[data-label-template="square"] .price-wrapper{background:#fff;border:2.5px solid var(--accent);border-radius:2px;padding:3px 6px;box-shadow:3px 3px 0 var(--accent)}
-.label-card[data-label-template="square"] .promo-tag{background:#fde047!important;color:#0f172a!important;border:1.5px solid #0f172a;border-radius:2px!important;text-shadow:none!important}
+.label-card[data-label-template="square"] .col-price{padding:1px 2px!important}
+.label-card[data-label-template="square"] .price-wrapper{background:#fff;border:2px solid var(--accent);border-radius:2px;padding:2px 5px;box-shadow:2px 2px 0 var(--accent);width:calc(100% - 3px);margin:0 2px 2px 0}
+.label-card[data-label-template="square"] .promo-tag{background:#fde047!important;color:#0f172a!important;border:1px solid #0f172a;border-radius:2px!important;text-shadow:none!important}
 .label-card[data-label-template="square"] .promo-stamp{border-radius:2px!important;background:#0f172a!important;color:#fff!important}
 
-/* Modelo 5: Moldura Oferta (tracejado + selo inclinado) */
-.label-card[data-label-template="spotlight"] .price-wrapper{background:rgba(255,255,255,.85);border:2px dashed var(--accent);border-radius:8px;padding:3px 6px}
-.label-card[data-label-template="spotlight"] .promo-tag{border-radius:999px;transform:rotate(-4deg);box-shadow:0 2px 6px rgba(15,23,42,.22)}
+/* Modelo 5: Moldura Oferta (tracejado + selo destaque) */
+.label-card[data-label-template="spotlight"] .price-wrapper{background:rgba(255,255,255,.9);border:1.5px dashed var(--accent);border-radius:8px;padding:2px 5px}
+.label-card[data-label-template="spotlight"] .promo-tag{border-radius:999px;box-shadow:0 1px 4px rgba(15,23,42,.18)}
 .label-card[data-label-template="spotlight"] .price{text-shadow:0 1px 0 rgba(255,255,255,.8)}
 
 /* Modelo 6: Faixa Supermercado */
-.label-card[data-label-template="ribbon"] .header{border-bottom:2.5px solid var(--accent)!important;padding-bottom:2px}
-.label-card[data-label-template="ribbon"] .price-wrapper{background:#fff;border:1px solid rgba(15,23,42,.12);border-left:4px solid var(--accent);border-radius:6px;padding:3px 6px;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.label-card[data-label-template="ribbon"] .header{border-bottom:2px solid var(--accent)!important;padding-bottom:1px}
+.label-card[data-label-template="ribbon"] .price-wrapper{background:#fff;border:1px solid rgba(15,23,42,.14);border-left:3.5px solid var(--accent);border-radius:5px;padding:2px 5px;box-shadow:0 1px 4px rgba(15,23,42,.08)}
 .label-card[data-label-template="ribbon"] .promo-tag{border-radius:4px}
 
 /* Modelo 7: Mercado Fresco */
@@ -866,11 +866,26 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 .label-card[data-label-template="fresh"] .promo-stamp{border-radius:4px}
 
 /* Modelo 8: Cartaz Bicolor (bloco sólido na cor do tema) */
-.label-card[data-label-template="bold"] .col-price{background:var(--accent)!important;border-radius:7px;padding:3px 5px!important;height:94%}
+.label-card[data-label-template="bold"] .col-price{background:var(--accent)!important;border-radius:6px;padding:2px 4px!important;height:auto!important;max-height:100%!important;align-self:stretch}
 .label-card[data-label-template="bold"] .price,.label-card[data-label-template="bold"] .price .unit-inline{color:#fff!important}
 .label-card[data-label-template="bold"] .old-price{color:rgba(255,255,255,.92)!important}
 .label-card[data-label-template="bold"] .promo-tag{background:#fde047!important;color:#0f172a!important;text-shadow:none!important}
 .label-card[data-label-template="bold"] .promo-stamp{background:#fff!important;color:var(--accent)!important;box-shadow:none}
+
+/* Compactação segura para impressão & PDF (.print-locked) — zero cortes em qualquer modelo/selo */
+.label-card.print-locked{padding:1.2mm 1.8mm!important;overflow:hidden!important}
+.label-card.print-locked .item-code{margin-bottom:1px!important}
+.label-card.print-locked .promo-top-row{gap:2px!important;margin:0 0 1px 0!important;flex-wrap:nowrap!important}
+.label-card.print-locked .promo-top-row.stacked{flex-direction:column!important;gap:1px!important}
+.label-card.print-locked .promo-tag{padding:1px 4px!important;transform:none!important}
+.label-card.print-locked .old-price{padding:0 3px!important}
+.label-card.print-locked .promo-stamp{padding:1px 4px!important;margin-bottom:1px!important;box-shadow:none!important}
+.label-card.print-locked[data-label-template="circle"] .price-wrapper{padding:2px 5px!important;box-shadow:none!important}
+.label-card.print-locked[data-label-template="starburst"] .price-wrapper{background:#fef08a!important;padding:1.5px 4px!important;box-shadow:none!important}
+.label-card.print-locked[data-label-template="square"] .price-wrapper{border-width:1.5px!important;padding:1.5px 4px!important;box-shadow:1.5px 1.5px 0 var(--accent)!important}
+.label-card.print-locked[data-label-template="spotlight"] .price-wrapper{padding:1.5px 4px!important}
+.label-card.print-locked[data-label-template="ribbon"] .price-wrapper{padding:1.5px 4px!important;box-shadow:none!important}
+.label-card.print-locked[data-label-template="fresh"]{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
 @media print{
   #printZone .label-card[data-label-template="circle"] .price-wrapper{background:var(--accent)!important}
   #printZone .label-card[data-label-template="starburst"] .price-wrapper{background:#fef08a!important}
@@ -3777,11 +3792,11 @@ function applyPrintSizes(card,dims){
   card.classList.add('print-locked');
   var escala = Math.min(dims.width/70,dims.height/38) * (card.classList.contains('layout-fruit-promo')?0.8:1);
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
-  set('.store-text',2.8); set('.item-code',1.9); set('.product',3.2); set('.unit-price-text',2.2);
-  set('.price',9.2); set('.price .unit-inline',3.0); set('.promo-tag',3.3); set('.old-price',3.2); set('.promo-stamp',2.1);
-  set('.extra-unit',2.2); set('.fruit-full-bar',2.2); set('.ean-text',1.8);
-  set('.promo-text',2.4); set('.print-date',2.4); set('.promo-dates',2.4); set('.iva-text',2.4);
-  set('.fp-label', 3.3); set('.fp-price', 6.0); set('.fp-box.fp-promo .fp-price', 7.5); set('.fp-unit', 2.1);
+  set('.store-text',2.7); set('.item-code',1.85); set('.product',3.1); set('.unit-price-text',2.1);
+  set('.price',8.6); set('.promo-tag',2.8); set('.old-price',2.7); set('.promo-stamp',1.8);
+  set('.extra-unit',2.1); set('.fruit-full-bar',2.1); set('.ean-text',1.75);
+  set('.promo-text',2.2); set('.print-date',2.2); set('.promo-dates',2.2); set('.iva-text',2.2);
+  set('.fp-label', 3.1); set('.fp-price', 5.8); set('.fp-box.fp-promo .fp-price', 7.2); set('.fp-unit', 2.0);
 }
 function _vis(el){
   if(!el) return false;
@@ -3910,61 +3925,173 @@ function autoAdaptImage(card){
 function fitPrintCardClean(card){
   if(!card) return;
   try{
-    // 1. Ajustar preço e zona promocional para nunca cortar horizontal ou verticalmente
+    var shrinkEl = function(el, factor, minPx){
+      if(!el || !_vis(el)) return false;
+      var cur = parseFloat(getComputedStyle(el).fontSize) || 0;
+      if(!cur || cur <= minPx) return false;
+      el.style.setProperty('font-size', Math.max(minPx, cur * factor).toFixed(2) + 'px', 'important');
+      return true;
+    };
+    var fitsInsideRect = function(child, parent, tol){
+      if(!child || !parent || !_vis(child)) return true;
+      var cr = child.getBoundingClientRect(), pr = parent.getBoundingClientRect();
+      if(!pr.width || !pr.height || (!cr.width && !cr.height)) return true;
+      var t = tol == null ? 0.6 : tol;
+      return cr.left >= pr.left - t && cr.right <= pr.right + t && cr.top >= pr.top - t && cr.bottom <= pr.bottom + t;
+    };
+
+    // 1. Ajustar zona de preço (.col-price / .price-wrapper / selo / promo / preço) sem NUNCA cortar
     var colPrice = card.querySelector('.col-price');
     var pw = colPrice ? colPrice.querySelector('.price-wrapper') : null;
     var priceEl = pw ? pw.querySelector('.price') : null;
-    if(colPrice && pw && priceEl && _vis(colPrice)){
-      var availW = Math.max(20, colPrice.clientWidth - 4);
-      var availH = Math.max(16, colPrice.clientHeight - 2);
+    var promoRow = pw ? pw.querySelector('.promo-top-row') : null;
+    var promoTag = pw ? pw.querySelector('.promo-tag') : null;
+    var oldPrice = pw ? pw.querySelector('.old-price') : null;
+    var stampEl = pw ? pw.querySelector('.promo-stamp') : null;
+
+    if(colPrice && pw && _vis(colPrice)){
+      // 1a. Selo promocional nunca corta na largura
+      if(stampEl && _vis(stampEl)){
+        var gs = 0;
+        while(gs < 24 && (stampEl.scrollWidth > Math.max(16, pw.clientWidth - 2) || !fitsInsideRect(stampEl, colPrice, 0.5))){
+          if(!shrinkEl(stampEl, 0.90, 4.5)) break;
+          gs++; void pw.offsetHeight;
+        }
+      }
+      // 1b. Linha promocional (-20% + preço antigo)
+      if(promoRow && _vis(promoRow)){
+        promoRow.classList.remove('stacked');
+        var gp = 0;
+        while(gp < 20 && (promoRow.scrollWidth > Math.max(16, pw.clientWidth - 2) || !fitsInsideRect(promoRow, colPrice, 0.5))){
+          var c1 = shrinkEl(promoTag, 0.90, 5.5);
+          var c2 = shrinkEl(oldPrice, 0.90, 5.5);
+          if(!c1 && !c2) break;
+          gp++; void pw.offsetHeight;
+        }
+        if(promoRow.scrollWidth > Math.max(16, pw.clientWidth - 2) || !fitsInsideRect(promoRow, colPrice, 0.5)){
+          promoRow.classList.add('stacked');
+          void pw.offsetHeight;
+        }
+      }
+      // 1c. Bloco completo do preço (horizontal + vertical contra colPrice E contra o cartão)
+      var priceOverflows = function(){
+        var cw = Math.max(16, colPrice.clientWidth);
+        var ch = Math.max(14, colPrice.clientHeight);
+        if(pw.scrollWidth > cw + 0.5 || pw.scrollHeight > ch + 0.5) return true;
+        if(colPrice.scrollWidth > cw + 0.5 || colPrice.scrollHeight > ch + 0.5) return true;
+        if(priceEl && _vis(priceEl) && (priceEl.scrollWidth > Math.max(14, pw.clientWidth) + 0.5 || !fitsInsideRect(priceEl, colPrice, 0.5))) return true;
+        if(!fitsInsideRect(pw, colPrice, 0.5) || !fitsInsideRect(pw, card, 0.5)) return true;
+        if(stampEl && _vis(stampEl) && !fitsInsideRect(stampEl, colPrice, 0.5)) return true;
+        if(promoRow && _vis(promoRow) && !fitsInsideRect(promoRow, colPrice, 0.5)) return true;
+        return false;
+      };
       var guard = 0;
-      while(guard < 30 && (priceEl.scrollWidth > availW || pw.scrollWidth > availW || pw.scrollHeight > availH)){
-        var ps = parseFloat(getComputedStyle(priceEl).fontSize) || 12;
-        if(ps <= 7) break;
-        priceEl.style.setProperty('font-size', (ps * 0.91).toFixed(2) + 'px', 'important');
-        ['.promo-tag','.old-price','.promo-stamp'].forEach(function(sel){
-          var sub = pw.querySelector(sel);
-          if(sub && _vis(sub)){
-            var ss = parseFloat(getComputedStyle(sub).fontSize) || 8;
-            if(ss > 5.5) sub.style.setProperty('font-size', (ss * 0.92).toFixed(2) + 'px', 'important');
-          }
-        });
-        guard++;
-        void pw.offsetHeight;
+      while(guard < 40 && priceOverflows()){
+        var any = false;
+        if(shrinkEl(priceEl, 0.91, 6.0)) any = true;
+        if(shrinkEl(promoTag, 0.92, 5.0)) any = true;
+        if(shrinkEl(oldPrice, 0.92, 5.0)) any = true;
+        if(shrinkEl(stampEl, 0.92, 4.5)) any = true;
+        if(!any) break;
+        guard++; void pw.offsetHeight;
       }
     }
-    // 2. Ajustar nome do produto e descrição para nunca cortar na coluna esquerda
+
+    // 2. Ajustar coluna de descrição (.col-desc) sem apagar o font-size de impressão
     var colDesc = card.querySelector('.col-desc');
     var prodEl = colDesc ? colDesc.querySelector('.product') : null;
-    if(colDesc && prodEl && _vis(colDesc)){
+    var codeEl = colDesc ? colDesc.querySelector('.item-code') : null;
+    var unitEl = colDesc ? colDesc.querySelector('.unit-price-text') : null;
+    var extraEl = colDesc ? colDesc.querySelector('.extra-unit') : null;
+    if(colDesc && _vis(colDesc)){
+      var descOverflows = function(){
+        if(colDesc.scrollHeight > colDesc.clientHeight + 0.8 || colDesc.scrollWidth > colDesc.clientWidth + 0.8) return true;
+        if(_overflow(colDesc) || _overflowX(colDesc)) return true;
+        return false;
+      };
       var g2 = 0;
-      while(g2 < 30 && (_overflow(colDesc) || _overflowX(colDesc) || colDesc.scrollHeight > colDesc.clientHeight + 1)){
-        var fz = parseFloat(getComputedStyle(prodEl).fontSize) || 10;
-        if(fz <= 5.5) break;
-        prodEl.style.setProperty('font-size', (fz * 0.91).toFixed(2) + 'px', 'important');
-        g2++;
-        void colDesc.offsetHeight;
+      while(g2 < 35 && descOverflows()){
+        var anyD = false;
+        if(shrinkEl(prodEl, 0.91, 5.0)) anyD = true;
+        if(shrinkEl(unitEl, 0.91, 4.5)) anyD = true;
+        if(shrinkEl(extraEl, 0.91, 4.5)) anyD = true;
+        if(shrinkEl(codeEl, 0.92, 4.5)) anyD = true;
+        if(!anyD) break;
+        g2++; void colDesc.offsetHeight;
       }
     }
-    // 3. Ajustar caixas Leve 2+ (Fruta Promo) se existirem
+
+    // 3. Ajustar caixas Leve 2+ (Fruta Promo)
     card.querySelectorAll('.fp-box').forEach(function(box){
       if(!_vis(box)) return;
-      var bw = Math.max(20, box.clientWidth - 4);
-      ['.fp-price','.fp-label'].forEach(function(sel){
-        var el = box.querySelector(sel); if(!el) return;
-        var g3 = 0;
-        while(g3 < 20 && el.scrollWidth > bw){
-          var s3 = parseFloat(getComputedStyle(el).fontSize) || 10;
-          if(s3 <= 6) break;
-          el.style.setProperty('font-size', (s3 * 0.91).toFixed(2) + 'px', 'important');
-          g3++; void el.offsetWidth;
-        }
-      });
+      var bw = Math.max(16, box.clientWidth - 2);
+      var bh = Math.max(14, box.clientHeight - 2);
+      var g3 = 0;
+      while(g3 < 28 && (box.scrollWidth > bw + 0.5 || box.scrollHeight > bh + 0.5)){
+        var anyF = false;
+        ['.fp-price','.fp-label','.fp-unit'].forEach(function(sel){
+          if(shrinkEl(box.querySelector(sel), 0.91, 5.0)) anyF = true;
+        });
+        if(!anyF) break;
+        g3++; void box.offsetHeight;
+      }
     });
-    autoFitExtraUnit(card); autoFitDeposit(card); autoFitDescription(card);
-    autoFitPromoArea(card); autoFitFooterText(card); autoFitFruitBar(card);
-    if(card.classList.contains("has-image")) autoAdaptImage(card);
-    autoFixCardOverflow(card);
+
+    // 4. Ajustar faixa de fruta, depósito e rodapé sem restaurar tamanhos grandes de ecrã
+    var fruitBar = card.querySelector('.fruit-full-bar');
+    if(fruitBar && _vis(fruitBar)){
+      var gf = 0;
+      while(gf < 24 && (fruitBar.scrollHeight > fruitBar.clientHeight + 0.8 || fruitBar.scrollWidth > fruitBar.clientWidth + 0.8 || !fitsInsideRect(fruitBar, card, 0.5))){
+        if(!shrinkEl(fruitBar, 0.90, 4.2)) break;
+        gf++; void fruitBar.offsetHeight;
+      }
+    }
+    var depWrap = card.querySelector('.deposit-row'), depBox = depWrap ? depWrap.querySelector('.deposit-box') : null;
+    if(depWrap && depBox && _vis(depWrap)){
+      var gd = 0;
+      while(gd < 24 && (depBox.scrollWidth > depWrap.clientWidth + 0.5 || !fitsInsideRect(depBox, depWrap, 0.5))){
+        if(!shrinkEl(depBox, 0.90, 4.0)) break;
+        gd++; void depWrap.offsetHeight;
+      }
+    }
+    var footer = card.querySelector('.footer-container');
+    if(footer && _vis(footer)){
+      var fEls = [footer.querySelector('.promo-text'), footer.querySelector('.print-date'), footer.querySelector('.promo-dates'), footer.querySelector('.iva-text')].filter(function(el){ return el && _vis(el) && el.textContent && el.textContent.trim(); });
+      var gft = 0;
+      while(gft < 20 && footer.scrollWidth > footer.clientWidth + 0.8){
+        var anyFt = false;
+        fEls.forEach(function(el){ if(shrinkEl(el, 0.90, 4.0)) anyFt = true; });
+        if(!anyFt) break;
+        gft++; void footer.offsetHeight;
+      }
+    }
+
+    // 5. Verificação global do cartão inteiro (garante 0px de corte no fundo/direita)
+    var cardOverflows = function(){
+      var cr = card.getBoundingClientRect();
+      if(!cr.height || !cr.width) return false;
+      if(card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1) return true;
+      for(var i = 0; i < card.children.length; i++){
+        var k = card.children[i];
+        if(!_vis(k)) continue;
+        var kr = k.getBoundingClientRect();
+        if(!kr.height && !kr.width) continue;
+        if(kr.bottom > cr.bottom + 0.8 || kr.right > cr.right + 0.8) return true;
+      }
+      return false;
+    };
+    var gGlobal = 0;
+    while(gGlobal < 20 && cardOverflows()){
+      var anyG = false;
+      if(shrinkEl(priceEl, 0.91, 5.5)) anyG = true;
+      if(shrinkEl(prodEl, 0.91, 4.8)) anyG = true;
+      if(shrinkEl(promoTag, 0.91, 4.8)) anyG = true;
+      if(shrinkEl(oldPrice, 0.91, 4.8)) anyG = true;
+      if(shrinkEl(stampEl, 0.91, 4.2)) anyG = true;
+      if(shrinkEl(fruitBar, 0.91, 4.0)) anyG = true;
+      if(!anyG) break;
+      gGlobal++; void card.offsetHeight;
+    }
   }catch(e){}
 }
 function autoLayoutCard(card){
@@ -4322,11 +4449,13 @@ async function gerarPDFBlob(){
       el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
       el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
       el.style.border = "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
+      el.style.overflow = "hidden"; el.style.setProperty("padding", "1.2mm 1.8mm", "important");
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
       fitPrintCardClean(el);
       await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,120); }); });
       try{ await garantirImagensProntas(el); }catch(e){}
+      fitPrintCardClean(el);
       await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
       var w = el.offsetWidth||250, h = el.offsetHeight||144;
       var cv = await window.html2canvas(el,{ scale:PRINT_SCALE, backgroundColor:'#ffffff', useCORS:true, allowTaint:true, logging:false, imageTimeout:0, width:w, height:h, windowWidth:w, windowHeight:h });
