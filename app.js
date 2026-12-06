@@ -3028,13 +3028,13 @@ function construirPaginasA4(container,groups,amanhecerQueue){
     chunk.forEach(function(data){
       var dims = {width:70,height:40};
       var c = buildLabelClone(data,dims,true);
-      c.style.setProperty("width","66mm","important");
-      c.style.setProperty("height",(idx<3?38:40)+"mm","important");
+      c.style.setProperty("width","70mm","important");
+      c.style.setProperty("height","40mm","important");
       grid.appendChild(c);
     });
     for(var j=chunk.length;j<21;j++){
       var e = document.createElement("div"); e.className = "label-card size-small"; e.style.visibility = "hidden";
-      e.style.setProperty("width","66mm","important"); e.style.setProperty("height",(j<3?38:40)+"mm","important");
+      e.style.setProperty("width","70mm","important"); e.style.setProperty("height","40mm","important");
       grid.appendChild(e);
     }
     wrapper.appendChild(grid); container.appendChild(wrapper);
