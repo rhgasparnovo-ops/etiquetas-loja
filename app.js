@@ -2519,7 +2519,7 @@ function autoFitFooterText(card){
   els.forEach(function(el){ if(!el.textContent || !el.textContent.trim()) el.style.display = "none"; });
   void footer.offsetHeight;
   var fw = footer.clientWidth; if(!fw) return;
-  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += el.scrollWidth; n++; }); t += 2 * Math.max(0, n - 1); return t; }
+  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += el.scrollWidth; n++; }); t += 7 * Math.max(0, n - 1); return t; }
   var needed = totalWidth();
   var targetW = fw * 0.93;
   if(needed <= targetW) return;
