@@ -85,53 +85,11 @@
     }).observe(dbList, { childList: true });
   }
 
-  /* 3. SECÇÃO "USADOS HOJE / RECENTES" */
-  function loadRecents() {
-    try {
-      var arr = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]");
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-  function saveRecent(item) {
-    if (!item || !item.product) return;
-    var arr = loadRecents().filter(function (x) {
-      return String(x.product || "").toUpperCase() !== String(item.product || "").toUpperCase();
-    });
-    arr.unshift({
-      product: String(item.product || "").trim().toUpperCase(),
-      price: String(item.price || "").trim(),
-      presetSizes: item.presetSizes || "amanhecer",
-      data: item,
-      ts: Date.now()
-    });
-    if (arr.length > 6) arr = arr.slice(0, 6);
-    try { localStorage.setItem(RECENT_KEY, JSON.stringify(arr)); } catch (e) {}
-    renderRecents();
-  }
+  /* 3. SECÇÃO "USADOS HOJE / RECENTES" — desativada a pedido da loja */
+  function saveRecent() {}
   function renderRecents() {
     var box = document.getElementById("recentHistoryStrip");
-    if (!box) return;
-    var arr = loadRecents();
-    if (!arr.length) { box.style.display = "none"; return; }
-    box.style.display = "block";
-    box.innerHTML = '<div class="recent-strip-title"><span>🕒 Usados hoje / Recentes</span></div><div class="recent-chips"></div>';
-    var row = box.querySelector(".recent-chips");
-    arr.forEach(function (r) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "recent-chip";
-      var pr = r.price ? '<span class="rc-price">' + String(r.price).replace(/</g, "&lt;") + ' €</span>' : "";
-      b.innerHTML = '<span>' + String(r.product).replace(/</g, "&lt;") + '</span>' + pr;
-      b.addEventListener("click", function () {
-        if (typeof setFormData === "function" && r.data) {
-          setFormData(r.data);
-          if (typeof switchToView === "function") switchToView("editor");
-          vibrate(15);
-          if (typeof toast === "function") toast("Carregado: " + r.product, "info", 2200);
-        }
-      });
-      row.appendChild(b);
-    });
+    if (box) { box.style.display = "none"; box.innerHTML = ""; }
   }
   renderRecents();
 
