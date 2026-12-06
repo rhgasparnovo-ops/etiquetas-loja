@@ -1237,6 +1237,9 @@ body.mode-balcao .card-h h3{font-size:18px!important}
 }
 
 
+/* Ocultar secção Usados hoje / Recentes */
+#recentHistoryStrip{display:none!important}
+
 /* === ECRÃ DE ACESSO FECHADO (LOCK SCREEN) + GESTÃO DE EQUIPA AUTORIZADA === */
 .auth-lock-screen{display:none;position:fixed;inset:0;z-index:98000;background:linear-gradient(160deg,#fff5f6 0%,#f8fafc 55%,#f1f5f9 100%);padding:24px 16px;align-items:center;justify-content:center;overflow:auto}
 body.auth-locked .auth-lock-screen{display:flex!important}

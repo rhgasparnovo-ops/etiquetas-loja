@@ -1377,7 +1377,7 @@ async function carregarTudo(opts){
   setStatus("A sincronizar…", "loading");
 
   try{
-    var result = await api('listarTudo', { forceRefresh: manual });
+    var result = await api('listarTudo', { forceRefresh: manual || bancoFruta.length === 0 });
 
     savedProducts = ensureArray(result && result.produtos);
     bancoFruta    = ensureArray(result && result.banco);
@@ -3703,7 +3703,13 @@ function _abrirBancoFrom(presetTipo){
   bancoTipoFiltro = presetTipo || 'fruta';
   document.getElementById('bfTabs').querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b.dataset.tipo === bancoTipoFiltro); });
   document.getElementById('bancoFrutaModal').classList.add('show');
-  renderBancoFruta($('buscaBancoFruta').value);
+  if(bancoFruta.length === 0 && getStoredToken()){
+    var g = document.getElementById('gradeBancoFruta');
+    if(g) g.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">⏳ A carregar imagens do Banco no Drive…</div>';
+    carregarTudo({ manual: true });
+  } else {
+    renderBancoFruta($('buscaBancoFruta').value);
+  }
 }
 document.getElementById('abrirBancoFrutaBtn').addEventListener("click", function(e){ e.preventDefault(); _abrirBancoFrom('fruta'); });
 (function(){ var b = document.getElementById('bancoEditorBtn'); if(!b) return; b.addEventListener('click', function(e){ e.preventDefault(); _abrirBancoFrom('fruta'); }); })();
