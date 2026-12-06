@@ -501,7 +501,8 @@ body[data-view="fila"] .floating-clear{display:flex}
 .fmt-badge{display:inline-flex;align-items:center;gap:4px;background:#eef2ff;color:#3730a3;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;text-transform:uppercase;border:1px solid #c7d2fe;line-height:1.3}
 .fmt-badge.fruit{background:#fff7ed;color:#9a3412;border-color:#fed7aa}
 .fmt-badge.large{background:#f0fdf4;color:#166534;border-color:#bbf7d0}
-.queue-item .q-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.q-meta,.queue-item .q-meta{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important;margin-top:6px!important;font-size:11.5px;color:var(--ink-3);line-height:1.4}
+.list-item-info .q-meta > span{display:inline-flex!important;width:auto!important;margin-top:0!important;flex:0 0 auto!important}
 .queue-actions-row{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;width:100%}
 
 .drive-filter-row{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap;align-items:center}
@@ -3123,7 +3124,8 @@ function renderQueue(){
     var jg = (state === 'in-drive' || state === 'saved-update');
     var ic = jg ? "✅" : "💾";
     var tipSave = jg ? "Já existe no Drive com este formato" : (state === 'format-changed' ? "Formato mudou — será criada NOVA etiqueta" : "Guardar este produto no Drive");
-    var pr = (d.price!==undefined && d.price!=="" && d.price!==null) ? (escapeHTML(sanitizePrice(d.price)) + " €") : "S/ preço";
+    var prClean = sanitizePrice(d.price).replace(/€\s*$/g, '').trim();
+    var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
     var ref = d.internalCode ? ('<span style="font-weight:700;color:var(--ink-2)">Ref ' + escapeHTML(d.internalCode) + '</span>') : "";
     var ivaShow = normIvaClient(d.iva||"");
     var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA ' + escapeHTML(ivaShow) + '%</span>') : '';
@@ -3355,7 +3357,8 @@ function renderDb(){
       if(isSelected) div.classList.add('selected');
       var isEditingThis = editingId && d._id && String(editingId) === String(d._id);
       if(isEditingThis){ div.classList.add('editing'); }
-      var pr = (d.preco!==undefined && d.preco!=="" && d.preco!==null) ? (escapeHTML(sanitizePrice(d.preco)) + " €") : "S/ preço";
+      var prClean = sanitizePrice(d.preco).replace(/€\s*$/g, '').trim();
+      var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
       var ivaShow = normIvaClient(d.iva||"");
       var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA '+escapeHTML(ivaShow)+'%</span>') : '';
       var novaFlag = (d.novaEtiqueta === true || d.novaEtiqueta === 'true' || d.novaEtiqueta === 'TRUE');
