@@ -36,7 +36,7 @@
       });
     }).catch(function(){});
   }
-  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v4'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
+  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v5'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
@@ -228,11 +228,11 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
   display:none;
   flex-direction:row;
   width:100%;
-  gap:4px;
+  gap:6px;
   padding:2px 0;
   align-items:stretch;
   flex-shrink:0!important;
-  min-height:auto!important;
+  min-height:28%!important;
   overflow:visible!important;
 }
 .label-card.layout-fruit-promo .col-price{display:none!important}
@@ -242,8 +242,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .label-card.layout-fruit-promo .ean-text{font-size:clamp(4px,1.2cqw,7px);line-height:1}
 .fp-box{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:4px 6px;border-radius:6px;text-align:center;line-height:1;
-  min-width:0;overflow:hidden;box-sizing:border-box;
+  padding:5px 8px;border-radius:6px;text-align:center;line-height:1.02;
+  min-width:0;overflow:visible;box-sizing:border-box;
 }
 .fp-box.fp-normal{flex:1;background:#fff;border:2px solid #0f172a;color:#0f172a}
 .fp-box.fp-promo{flex:1.4;background:#c8102e;border:2px solid #c8102e;color:#fff;position:relative}
@@ -3968,7 +3968,7 @@ function applyPrintSizes(card,dims){
   set('.price',8.4); set('.promo-tag',4.2); set('.old-price',3.8); set('.promo-stamp',2.65);
   set('.extra-unit',2.1); set('.fruit-full-bar',2.2); set('.ean-text',1.8);
   set('.promo-text',2.2); set('.print-date',2.2); set('.promo-dates',2.2); set('.iva-text',2.2);
-  set('.fp-label', 3.8); set('.fp-box.fp-promo .fp-label', 4.2); set('.fp-price', 7.4); set('.fp-box.fp-promo .fp-price', 9.2); set('.fp-unit', 2.4);
+  set('.fp-label', 3.8); set('.fp-box.fp-promo .fp-label', 4.2); set('.fp-price', 7.8); set('.fp-box.fp-promo .fp-price', 9.6); set('.fp-unit', 2.5);
 }
 function _vis(el){
   if(!el) return false;
@@ -4206,29 +4206,21 @@ function fitPrintCardClean(card){
       }
     }
 
-    // 3. Ajustar caixas Leve 2+ (Fruta Promo): só reduz se houver overflow REAL (> 1.5px)
+    // 3. Ajustar caixas Leve 2+ (Fruta Promo): só reduz se o texto exceder REALMENTE a largura da caixa (nunca esmaga a altura!)
     card.querySelectorAll('.fp-box').forEach(function(box){
       if(!_vis(box)) return;
       var cs = getComputedStyle(box);
       var padX = (parseFloat(cs.paddingLeft)||0) + (parseFloat(cs.paddingRight)||0);
-      var innerW = Math.max(20, box.clientWidth - padX);
-      ['.fp-label','.fp-price','.fp-unit'].forEach(function(sel){
-        var el = box.querySelector(sel); if(!el || !_vis(el)) return;
+      var innerW = Math.max(40, box.clientWidth - padX);
+      [['.fp-label', 11], ['.fp-price', 16], ['.fp-unit', 9]].forEach(function(pair){
+        var el = box.querySelector(pair[0]), minPx = pair[1];
+        if(!el || !_vis(el)) return;
         var gx = 0;
-        while(gx < 22 && el.scrollWidth > innerW + 1.5){
-          if(!shrinkEl(el, 0.93, 7.0)) break;
+        while(gx < 18 && el.scrollWidth > innerW + 2){
+          if(!shrinkEl(el, 0.93, minPx)) break;
           gx++; void box.offsetHeight;
         }
       });
-      var g3 = 0;
-      while(g3 < 22 && (box.scrollWidth > box.clientWidth + 1.5 || box.scrollHeight > box.clientHeight + 1.5)){
-        var anyF = false;
-        ['.fp-price','.fp-label','.fp-unit'].forEach(function(sel){
-          if(shrinkEl(box.querySelector(sel), 0.93, 7.0)) anyF = true;
-        });
-        if(!anyF) break;
-        g3++; void box.offsetHeight;
-      }
     });
 
     // 4. Ajustar faixa de fruta, depósito e rodapé sem restaurar tamanhos grandes de ecrã
