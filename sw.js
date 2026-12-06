@@ -1,5 +1,5 @@
-const CACHE = 'balcao-v3';
-const URLS = ['./', './index.html', './manifest.json', './logo-balcao.jpg', './logo-amanhecer.png'];
+const CACHE = 'balcao-v4';
+const URLS = ['./', './index.html', './manifest.json', './logo-balcao.png', './logo-amanhecer.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();

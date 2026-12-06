@@ -36,7 +36,7 @@
       });
     }).catch(function(){});
   }
-  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v3'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
+  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v4'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
@@ -770,21 +770,26 @@ details.card-acc .acc-body{padding:0 18px 18px;display:flex;flex-direction:colum
 .queue-toolbar .btn{flex:1 1 140px;min-height:44px;font-size:13.5px;padding:10px 14px}
 .cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cal-hint{font-size:12px;color:var(--ink-2);line-height:1.45;margin:0}
-/* ============ REMODELAÇÃO RADICAL v4 ============ */
-body{background:#eef1f6!important;background-image:none!important}
-.card{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:16px!important;padding:16px!important;gap:14px!important}
+/* ============ REMODELAÇÃO v5 (MENU AO CENTRO + LOGOS TRANSPARENTES + UX INTELIGENTE) ============ */
+body{background:#f1f5f9!important;background-image:radial-gradient(circle at 0% 0%,rgba(200,16,46,.05),transparent 42%),radial-gradient(circle at 100% 0%,rgba(37,99,235,.04),transparent 42%)!important;background-attachment:fixed!important}
+.hdr-logos{background:transparent!important;border:none!important;box-shadow:none!important;padding:0!important;gap:12px!important}
+.hdr-logos img{height:40px!important;max-width:136px!important;background:transparent!important}
+.hdr-logos .divider{height:26px!important;background:var(--line-2)!important}
+.card{border:1px solid var(--line)!important;box-shadow:0 2px 10px rgba(15,23,42,.04)!important;border-radius:18px!important;padding:18px!important;gap:14px!important;background:#fff!important}
 .card::before,details.card-acc::before{display:none!important}
 .card-h{padding-bottom:10px!important}
-.card-h .ic,details.card-acc>summary .ic{width:30px!important;height:30px!important;border-radius:9px!important;font-size:14px!important;background:var(--brand-soft)!important;color:var(--brand)!important}
-.card-h h3,details.card-acc>summary h3{font-size:13.5px!important;letter-spacing:-.01em}
-details.card-acc{border:1px solid var(--line)!important;box-shadow:none!important;border-radius:16px!important}
+.card-h .ic,details.card-acc>summary .ic{width:32px!important;height:32px!important;border-radius:10px!important;font-size:15px!important;background:var(--brand-soft)!important;color:var(--brand)!important}
+.card-h h3,details.card-acc>summary h3{font-size:14px!important;letter-spacing:-.01em}
+details.card-acc{border:1px solid var(--line)!important;box-shadow:0 2px 10px rgba(15,23,42,.04)!important;border-radius:18px!important;background:#fff!important}
 .fld>label{font-size:10.5px!important;color:var(--ink-3)!important}
 input[type=text],input[type=email],input[type=number],input[type=date],input[type=search],select,textarea{padding:11px 13px!important;border-radius:11px!important;background:#fff!important;border:1.5px solid var(--line-2)!important}
 .input-hero{min-height:52px!important;font-size:16px!important}
-.preview-shell{border-radius:16px!important;background:#fff!important;background-image:linear-gradient(45deg,#f1f5f9 25%,transparent 25%,transparent 75%,#f1f5f9 75%),linear-gradient(45deg,#f1f5f9 25%,transparent 25%,transparent 75%,#f1f5f9 75%)!important;background-size:20px 20px!important;background-position:0 0,10px 10px!important;min-height:340px!important;padding:18px 14px!important}
-.fmt-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important;gap:6px!important}
-.fmt-card{padding:8px 9px!important;border-radius:11px!important}
-.seg-btn{min-height:34px!important;padding:6px 10px!important;font-size:12px!important;border-radius:10px!important}
+.preview-shell{border-radius:18px!important;background:#fff!important;background-image:linear-gradient(45deg,#f1f5f9 25%,transparent 25%,transparent 75%,#f1f5f9 75%),linear-gradient(45deg,#f1f5f9 25%,transparent 25%,transparent 75%,#f1f5f9 75%)!important;background-size:20px 20px!important;background-position:0 0,10px 10px!important;min-height:340px!important;padding:18px 14px!important}
+.fmt-cat-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.fmt-cat-btn{padding:8px 10px;border-radius:11px;font-size:12px;font-weight:800;text-align:center}
+.fmt-grid{grid-template-columns:repeat(auto-fill,minmax(124px,1fr))!important;gap:7px!important}
+.fmt-card{padding:9px 10px!important;border-radius:12px!important}
+.seg-btn{min-height:36px!important;padding:7px 10px!important;font-size:12px!important;border-radius:10px!important}
 .queue-item{border-radius:14px!important}
 .list-item.db-item{align-items:center!important;padding:10px!important}
 .db-tool{min-height:34px!important}
@@ -799,32 +804,29 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 .page-note{font-size:12px;color:var(--ink-3);margin:0}
 .quick-search-wrap input[type=search]{padding-left:42px!important}
 
+.ready-checklist{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.rc-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid transparent;cursor:pointer;transition:transform .12s}
+.rc-pill:active{transform:scale(.95)}
+.rc-pill.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.rc-pill.miss{background:#fffbeb;color:#b45309;border-color:#fde68a}
+
 @media (min-width:1000px){
-  .app-header{position:fixed!important;inset:0 auto 0 0;width:264px;padding:18px 14px!important;background:#0f172a!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;overflow-y:auto;z-index:200}
-  .app-header::before{display:none!important}
-  .hdr-inner{flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:20px!important;min-height:100%;max-width:none!important;flex-wrap:nowrap!important}
-  .hdr-left{flex-direction:column!important;align-items:stretch!important;gap:8px!important;flex:0 0 auto!important}
-  .hdr-logos{align-self:stretch!important;justify-content:center;padding:12px!important;gap:14px!important;border-radius:14px!important}
-  .hdr-logos img{height:46px!important;max-width:118px!important}
-  .hdr-txt{text-align:center}
-  .hdr-txt strong{color:#fff!important;font-size:15px!important;letter-spacing:.08em;text-transform:uppercase}
-  .desktop-nav{display:flex!important;flex-direction:column;align-items:stretch;background:transparent!important;border:none!important;padding:0!important;margin:0!important;gap:4px}
-  .desktop-nav button{color:#cbd5e1!important;padding:12px 14px!important;border-radius:12px!important;font-size:14px!important;justify-content:flex-start}
-  .desktop-nav button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
-  .desktop-nav button.active{background:var(--brand-grad)!important;color:#fff!important}
-  .desktop-nav .dn-badge{margin-left:auto;background:rgba(255,255,255,.14);color:#fff}
-  .hdr-actions{margin-top:auto;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:auto!important}
-  .hdr-themes{justify-content:center;background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.12)!important;padding:8px!important;gap:8px!important}
-  .theme-dot{border-color:#0f172a!important}
-  .auth-card{width:100%!important;justify-content:space-between;border-radius:14px!important}
-  .main{margin-left:264px!important;max-width:none!important;padding:24px 32px 48px!important}
-  .grid-main{max-width:1440px;margin:0 auto}
-  .col-preview{align-self:start}
-  body[data-view="editor"] .col-preview .view-preview{top:24px}
-  .global-status{left:calc(50% + 132px)}
+  .app-header{position:sticky!important;top:0;padding:10px 24px!important;background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 2px 16px rgba(15,23,42,.04)!important}
+  .hdr-inner{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;align-items:center!important;gap:14px!important;max-width:1480px!important;margin:0 auto!important}
+  .hdr-left{justify-self:start;flex-direction:row!important;align-items:center!important;gap:10px!important}
+  .desktop-nav{display:flex!important;justify-self:center;background:var(--surface-2);padding:4px;border-radius:999px;border:1px solid var(--line);gap:3px}
+  .desktop-nav button{padding:8px 15px;font-size:13px;font-weight:800;border-radius:999px}
+  .hdr-actions{justify-self:end;display:flex!important;align-items:center!important;gap:8px!important}
+  .main{margin-left:0!important;max-width:1480px!important;margin:0 auto!important;padding:24px 28px 64px!important}
+  body[data-view="editor"] .col-preview{top:90px!important}
+}
+@media (max-width:600px){
+  .hdr-logos img{height:32px!important;max-width:110px!important}
+  .fmt-cat-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fmt-cat-btn{padding:7px 4px;font-size:11px}
 }
 @media (min-width:1000px) and (max-width:1250px){
-  body[data-view="editor"] .grid-main{grid-template-columns:minmax(0,1fr) minmax(0,420px)!important}
+  body[data-view="editor"] .grid-main{grid-template-columns:minmax(0,1fr) minmax(0,440px)!important}
 }
 </style>
 </head>
@@ -833,7 +835,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
   <div class="hdr-inner">
     <div class="hdr-left">
       <div class="hdr-logos">
-        <img src="logo-balcao.jpg" alt="Balcão Agrícola" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'">
+        <img src="logo-balcao.png" alt="Balcão Agrícola" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'">
         <div class="divider"></div>
         <img src="logo-amanhecer.png" alt="Amanhecer" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800'">
       </div>
@@ -886,29 +888,28 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
         <div class="card">
           <div class="card-h"><div class="ic">📝</div><h3>Produto &amp; Formato</h3></div>
 
-          <div class="fld"><label for="presetSizes">Formato da etiqueta *</label>
+          <div class="fld"><label>Formato da etiqueta *</label>
             <div class="fmt-cat-tabs" id="fmtCatTabs">
-              <button type="button" class="fmt-cat-btn active" data-fcat="all">Todos</button>
-              <button type="button" class="fmt-cat-btn" data-fcat="prateleira">Prateleira</button>
-              <button type="button" class="fmt-cat-btn" data-fcat="fruta">Fruta &amp; Frescos</button>
-              <button type="button" class="fmt-cat-btn" data-fcat="cartaz">Tabuletas &amp; Cartazes</button>
+              <button type="button" class="fmt-cat-btn active" data-fcat="prateleira">⭐ Prateleira</button>
+              <button type="button" class="fmt-cat-btn" data-fcat="fruta">🍎 Fruta &amp; Frescos</button>
+              <button type="button" class="fmt-cat-btn" data-fcat="cartaz">📄 Tabuletas &amp; Cartazes</button>
             </div>
             <div class="fmt-grid" id="fmtVisualGrid">
               <button type="button" class="fmt-card active" data-fmt="amanhecer" data-fcat="prateleira"><div class="fc-top"><span>⭐</span></div><span class="fc-name">Amanhecer</span><span class="fc-dim">70×38/40 mm</span></button>
               <button type="button" class="fmt-card" data-fmt="50x30" data-fcat="prateleira"><div class="fc-top"><span>🏷️</span><span class="fc-new">Novo</span></div><span class="fc-name">Mini Prateleira</span><span class="fc-dim">50×30 mm</span></button>
               <button type="button" class="fmt-card" data-fmt="80x60" data-fcat="prateleira"><div class="fc-top"><span>🆕</span></div><span class="fc-name">Destaque 6×8</span><span class="fc-dim">80×60 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="90x45" data-fcat="fruta"><div class="fc-top"><span>🥩</span><span class="fc-new">Novo</span></div><span class="fc-name">Talho / Padaria</span><span class="fc-dim">90×45 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="125x80" data-fcat="fruta"><div class="fc-top"><span>🍎</span></div><span class="fc-name">Suporte Fruta</span><span class="fc-dim">125×80 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="frutaPromo125x80" data-fcat="fruta"><div class="fc-top"><span>💡</span></div><span class="fc-name">Suporte Leve 2+</span><span class="fc-dim">125×80 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="100x70" data-fcat="cartaz"><div class="fc-top"><span>🏷️</span></div><span class="fc-name">Cartaz Médio</span><span class="fc-dim">100×70 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="A6" data-fcat="cartaz"><div class="fc-top"><span>📄</span></div><span class="fc-name">Tabuleta A6</span><span class="fc-dim">148×105 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="frutaPromoA6" data-fcat="fruta"><div class="fc-top"><span>💡</span></div><span class="fc-name">A6 Leve 2+</span><span class="fc-dim">148×105 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="A5" data-fcat="cartaz"><div class="fc-top"><span>📄</span></div><span class="fc-name">Cartaz A5</span><span class="fc-dim">210×148 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="frutaPromoA5" data-fcat="cartaz"><div class="fc-top"><span>💡</span><span class="fc-new">Novo</span></div><span class="fc-name">A5 Leve 2+</span><span class="fc-dim">210×148 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="A4" data-fcat="cartaz"><div class="fc-top"><span>📢</span><span class="fc-new">Novo</span></div><span class="fc-name">Cartaz A4</span><span class="fc-dim">210×297 mm</span></button>
-              <button type="button" class="fmt-card" data-fmt="custom" data-fcat="cartaz"><div class="fc-top"><span>⚙️</span></div><span class="fc-name">Personalizado</span><span class="fc-dim">À medida</span></button>
+              <button type="button" class="fmt-card" data-fmt="90x45" data-fcat="fruta" style="display:none"><div class="fc-top"><span>🥩</span><span class="fc-new">Novo</span></div><span class="fc-name">Talho / Padaria</span><span class="fc-dim">90×45 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="125x80" data-fcat="fruta" style="display:none"><div class="fc-top"><span>🍎</span></div><span class="fc-name">Suporte Fruta</span><span class="fc-dim">125×80 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromo125x80" data-fcat="fruta" style="display:none"><div class="fc-top"><span>💡</span></div><span class="fc-name">Suporte Leve 2+</span><span class="fc-dim">125×80 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="100x70" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>🏷️</span></div><span class="fc-name">Cartaz Médio</span><span class="fc-dim">100×70 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A6" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>📄</span></div><span class="fc-name">Tabuleta A6</span><span class="fc-dim">148×105 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromoA6" data-fcat="fruta" style="display:none"><div class="fc-top"><span>💡</span></div><span class="fc-name">A6 Leve 2+</span><span class="fc-dim">148×105 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A5" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>📄</span></div><span class="fc-name">Cartaz A5</span><span class="fc-dim">210×148 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="frutaPromoA5" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>💡</span><span class="fc-new">Novo</span></div><span class="fc-name">A5 Leve 2+</span><span class="fc-dim">210×148 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="A4" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>📢</span><span class="fc-new">Novo</span></div><span class="fc-name">Cartaz A4</span><span class="fc-dim">210×297 mm</span></button>
+              <button type="button" class="fmt-card" data-fmt="custom" data-fcat="cartaz" style="display:none"><div class="fc-top"><span>⚙️</span></div><span class="fc-name">Personalizado</span><span class="fc-dim">À medida</span></button>
             </div>
-            <select id="presetSizes" style="margin-top:4px">
+            <select id="presetSizes" style="display:none" aria-hidden="true">
               <optgroup label="⭐ Prateleira"><option value="amanhecer" selected>⭐ Amanhecer · 70×38/40</option><option value="50x30">🏷️ Mini Prateleira · 50×30</option><option value="80x60">🆕 6×8 · 80×60</option></optgroup>
               <optgroup label="🍎 Fruta, Talho e Frescos"><option value="90x45">🥩 Talho / Padaria · 90×45</option><option value="125x80">🍎 Suporte · 125×80</option><option value="frutaPromo125x80">💡 Suporte Leve 2+ · 125×80</option></optgroup>
               <optgroup label="📄 Tabuletas e Cartazes"><option value="100x70">🏷️ Cartaz · 100×70</option><option value="A6">📄 A6 · 148×105</option><option value="frutaPromoA6">💡 A6 Leve 2+ · 148×105</option><option value="A5">📄 A5 · 210×148</option><option value="frutaPromoA5">💡 A5 Leve 2+ · 210×148</option><option value="A4">📢 Cartaz A4 · 210×297</option></optgroup>
@@ -1115,6 +1116,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 
         <div class="card">
           <div class="card-h"><div class="ic">🚀</div><h3>Concluir</h3></div>
+          <div class="ready-checklist" id="readyChecklist" aria-live="polite"></div>
           <div id="appStatus" role="status" aria-live="polite"></div>
           <div class="editing-banner" id="editingBanner"></div>
           <div class="quick-actions-row">
@@ -1210,7 +1212,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             <div class="preview-scaler" id="previewScaler">
               <div class="label-card size-small" id="mainLabelCard" style="width:380px;height:214px">
                 <div class="header">
-                  <div class="logo-wrapper-1"><img class="brand-logo logo-1" src="logo-balcao.jpg" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'" alt="Balcão Agrícola"></div>
+                  <div class="logo-wrapper-1"><img class="brand-logo logo-1" src="logo-balcao.png" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'" alt="Balcão Agrícola"></div>
                   <div class="logo-wrapper-2"><img class="brand-logo logo-2" src="logo-amanhecer.png" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800'" alt="Amanhecer"></div>
                   <div class="header-store-container"><div class="store-text" id="cardStore">GARCIA | PATAIAS</div></div>
                 </div>
@@ -1516,9 +1518,34 @@ function updateIvaVisual(){
     else { hint.textContent = "✓ IVA " + v + "% aplicado"; hint.className = "price-iva-hint iva-ok"; }
   }
 }
+function setFmtCategory(cat){
+  cat = cat || 'prateleira';
+  var catTabs = document.getElementById('fmtCatTabs');
+  var fmtGrid = document.getElementById('fmtVisualGrid');
+  if(catTabs) catTabs.querySelectorAll('.fmt-cat-btn').forEach(function(x){ x.classList.toggle('active', x.dataset.fcat === cat); });
+  if(fmtGrid) fmtGrid.querySelectorAll('.fmt-card').forEach(function(c){ c.style.display = (c.dataset.fcat === cat) ? '' : 'none'; });
+}
+function updateReadyChecklist(){
+  var el = document.getElementById('readyChecklist'); if(!el) return;
+  var hasName = !!String(($("product")&&$("product").value)||'').trim();
+  var hasPrice = parsePrice(($("price")&&$("price").value)||'') !== null;
+  var hasIva = !!getIvaValue();
+  var fmt = fmtShort(($("presetSizes")&&$("presetSizes").value)||'amanhecer');
+  el.innerHTML =
+    '<span class="rc-pill ok">✓ ' + escapeHTML(fmt) + '</span>' +
+    '<button type="button" class="rc-pill ' + (hasName?'ok':'miss') + '" data-focus-id="product">' + (hasName?'✓ Nome':'⚠️ Falta nome') + '</button>' +
+    '<button type="button" class="rc-pill ' + (hasPrice?'ok':'miss') + '" data-focus-id="price">' + (hasPrice?'✓ Preço':'⚠️ Falta preço') + '</button>' +
+    '<button type="button" class="rc-pill ' + (hasIva?'ok':'miss') + '" data-focus-id="ivaQuickPills">' + (hasIva?'✓ IVA '+escapeHTML(getIvaValue())+'%':'⚠️ Escolher IVA') + '</button>';
+}
 function syncVisualControls(){
   var fmt = $("presetSizes") ? $("presetSizes").value : "amanhecer";
-  document.querySelectorAll('#fmtVisualGrid .fmt-card').forEach(function(c){ c.classList.toggle('active', c.dataset.fmt === fmt); });
+  var activeCat = null;
+  document.querySelectorAll('#fmtVisualGrid .fmt-card').forEach(function(c){
+    var match = c.dataset.fmt === fmt;
+    c.classList.toggle('active', match);
+    if(match) activeCat = c.dataset.fcat;
+  });
+  if(activeCat) setFmtCategory(activeCat);
   var st = $("store") ? $("store").value : "GARCIA/PATAIAS";
   document.querySelectorAll('#storeQuickPills .seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.store === st); });
   var un = $("capacityUnit") ? $("capacityUnit").value : "peso";
@@ -3772,7 +3799,7 @@ function updateCardUnsafe(){
     if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
     $("cardStore").textContent = displayStore(storeVal);
-    try{ var pmF=$("pmFmt"), pmD=$("pmDim"); if(pmF) pmF.textContent = fmtLabel(fv); if(pmD) pmD.textContent = dims.width + "×" + dims.height + " mm"; }catch(e){}
+    try{ var pmF=$("pmFmt"), pmD=$("pmDim"); if(pmF) pmF.textContent = fmtLabel(fv); if(pmD) pmD.textContent = dims.width + "×" + dims.height + " mm"; updateReadyChecklist(); }catch(e){}
     setProductText($("cardProduct"), productVal || "NOME DO PRODUTO");
     if(codeVal){ $("cardCode").style.display = "block"; $("cardCode").textContent = codeVal; } else { $("cardCode").style.display = "none"; }
     var info = calcUnitInfo(capUnit);
@@ -4844,17 +4871,22 @@ document.addEventListener("change", function(e){
   if(catTabs && fmtGrid){
     catTabs.addEventListener('click', function(e){
       var b = e.target.closest('.fmt-cat-btn'); if(!b) return;
-      var cat = b.dataset.fcat || 'all';
-      catTabs.querySelectorAll('.fmt-cat-btn').forEach(function(x){ x.classList.toggle('active', x === b); });
-      fmtGrid.querySelectorAll('.fmt-card').forEach(function(c){
-        c.style.display = (cat === 'all' || c.dataset.fcat === cat) ? '' : 'none';
-      });
+      setFmtCategory(b.dataset.fcat || 'prateleira');
     });
     fmtGrid.addEventListener('click', function(e){
       var c = e.target.closest('.fmt-card'); if(!c) return;
       var sel = $("presetSizes"); if(!sel) return;
       sel.value = c.dataset.fmt;
       sel.dispatchEvent(new Event('change'));
+    });
+  }
+  var rcEl = document.getElementById('readyChecklist');
+  if(rcEl){
+    rcEl.addEventListener('click', function(e){
+      var p = e.target.closest('[data-focus-id]'); if(!p) return;
+      var target = document.getElementById(p.dataset.focusId); if(!target) return;
+      target.scrollIntoView({behavior:'smooth', block:'center'});
+      if(typeof target.focus === 'function' && target.tagName === 'INPUT') setTimeout(function(){ target.focus(); }, 250);
     });
   }
 
