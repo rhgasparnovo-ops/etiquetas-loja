@@ -4057,10 +4057,17 @@ function fitPrintCardClean(card){
     var footer = card.querySelector('.footer-container');
     if(footer && _vis(footer)){
       var fEls = [footer.querySelector('.promo-text'), footer.querySelector('.print-date'), footer.querySelector('.promo-dates'), footer.querySelector('.iva-text')].filter(function(el){ return el && _vis(el) && el.textContent && el.textContent.trim(); });
+      var footerOverflows = function(){
+        if(footer.scrollWidth > footer.clientWidth + 0.5) return true;
+        for(var fi = 0; fi < fEls.length; fi++){
+          if(fEls[fi].scrollWidth > fEls[fi].clientWidth + 0.5) return true;
+        }
+        return false;
+      };
       var gft = 0;
-      while(gft < 20 && footer.scrollWidth > footer.clientWidth + 0.8){
+      while(gft < 30 && footerOverflows()){
         var anyFt = false;
-        fEls.forEach(function(el){ if(shrinkEl(el, 0.90, 4.0)) anyFt = true; });
+        fEls.forEach(function(el){ if(shrinkEl(el, 0.90, 3.0)) anyFt = true; });
         if(!anyFt) break;
         gft++; void footer.offsetHeight;
       }
