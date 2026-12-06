@@ -3236,7 +3236,7 @@ async function gerarPDFBlob(){
     async function rl(el, isAmanhecer){
       el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
       el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
-      el.style.border = isAmanhecer ? "none" : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
+      el.style.border = isAmanhecer ? "1px dashed #94a3b8" : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
       el.style.overflow = "hidden"; el.style.setProperty("padding", isAmanhecer ? "2.2mm 3.2mm" : "1.2mm 1.8mm", "important");
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
