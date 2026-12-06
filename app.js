@@ -617,7 +617,19 @@ function getInfoExtraText(){
   if(tipo==="expirada"){ var d3=document.getElementById("infoExtraData").value; return "VALIDADE EXPIRADA — CONSUMIR DE PREFERÊNCIA ANTES DE "+(d3?formatDatePT(d3):"__/__/____"); }
   return "";
 }
-function updateInfoExtraVisibility(){ var el=document.getElementById("infoExtraTipo"); if(!el) return; var t=el.value; var df=document.getElementById("infoExtraDataField"); var nd=(t==="consumir"||t==="validade"||t==="expirada"); if(df) df.style.display=nd?"flex":"none"; }
+function infoExtraRequerData(t){ return t==="consumir"||t==="validade"||t==="expirada"; }
+function updateInfoExtraVisibility(){
+  var el=document.getElementById("infoExtraTipo"); if(!el) return;
+  var t=el.value;
+  var df=document.getElementById("infoExtraDataField");
+  var inp=document.getElementById("infoExtraData");
+  var nd=infoExtraRequerData(t);
+  if(df) df.style.display=nd?"flex":"none";
+  if(inp){
+    inp.required = nd;
+    if(!nd) inp.classList.remove("input-error");
+  }
+}
 function normalizarProdutoParaFila(p){
   if(!p) return p;
   var o = Object.assign({},p);
@@ -1562,6 +1574,9 @@ function setValidationState(){
     if(price!==null && promoPrice!==null && promoPrice>=price){ errors.push("Preço especial deve ser inferior."); markFieldError("promoPrice",true); }
   }
   if(ean){ var valid=(/^\d{13}$/.test(ean)&&isValidEAN13(ean))||(/^\d{14}$/.test(ean)&&isValidEAN14(ean))||/^[\x20-\x7E]+$/.test(ean); if(!valid){ errors.push("Código de barras inválido."); markFieldError("ean",true); } }
+  var ieTipo = $("infoExtraTipo") ? $("infoExtraTipo").value : "";
+  var ieData = $("infoExtraData") ? String($("infoExtraData").value||"").trim() : "";
+  if(infoExtraRequerData(ieTipo) && !ieData){ errors.push("Preencha a Data a incluir na Informação extra."); markFieldError("infoExtraData",true); }
   if(errors.length) setStatus(errors[0],"error"); else setStatus("");
 }
 
@@ -1828,6 +1843,13 @@ function renderQueue(){
 }
 function addToQueue(){
   setValidationState();
+  var ieTipoQ = $("infoExtraTipo") ? $("infoExtraTipo").value : "";
+  var ieDataQ = $("infoExtraData") ? String($("infoExtraData").value||"").trim() : "";
+  if(infoExtraRequerData(ieTipoQ) && !ieDataQ){
+    toast("📅 Preencha a Data a incluir na Informação extra.","error",4200);
+    if($("infoExtraData")){ $("infoExtraData").scrollIntoView({behavior:"smooth",block:"center"}); $("infoExtraData").focus(); }
+    return;
+  }
   if($("appStatus").dataset.type === "error"){ toast("Corrija os erros.","error"); return; }
   var data = getFormData();
   if(!data.product && !data.price && !data.internalCode){ toast("Preencha os dados.","warning"); return; }
@@ -2097,6 +2119,12 @@ async function saveToDb(options){
   sanitizePriceAll();
   var data = getFormData();
   if(!data.product && !data.internalCode){ toast("Preencha um nome ou código.","warning"); return {ok:false}; }
+  if(infoExtraRequerData(data.infoExtraTipo) && !String(data.infoExtraData||"").trim()){
+    setValidationState();
+    toast("📅 Preencha a Data a incluir na Informação extra antes de guardar.","error",4500);
+    if($("infoExtraData")){ $("infoExtraData").scrollIntoView({behavior:"smooth",block:"center"}); $("infoExtraData").focus(); }
+    return {ok:false};
+  }
   var fmt = data.presetSizes || 'amanhecer';
   var cod = String(data.internalCode||'').trim().toUpperCase();
   var nom = String(data.product||'').trim().toUpperCase();
@@ -3792,7 +3820,8 @@ document.addEventListener("keydown", function(ev){
 ["product","internalCode","origem","categoria","calibre","price","oldPrice","ean","capacity","customDepositInput","promoPrice","promoMinQty","customWidth","customHeight","infoExtraData"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("input", updateCard); });
 ["store","isPromoActive","depositFeeSelect","promoStart","promoEnd","promoUnit","autoRemoveBg"].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener("change", updateCard); });
 document.getElementById('ivaSelect').addEventListener("change", function(){ updateIvaVisual(); updateCard(); });
-document.getElementById('infoExtraTipo').addEventListener("change", function(){ updateInfoExtraVisibility(); updateCard(); });
+document.getElementById('infoExtraTipo').addEventListener("change", function(){ updateInfoExtraVisibility(); updateCard(); setValidationState(); });
+if(document.getElementById('infoExtraData')) document.getElementById('infoExtraData').addEventListener("change", function(){ updateCard(); setValidationState(); });
 document.getElementById('presetSizes').addEventListener("change", function(){ var v = this.value; $("customDimensionsRow").style.display = (v === "custom") ? "grid" : "none"; syncVisualControls(); updateOrientationVisibility(); updateCard(); });
 document.getElementById('store').addEventListener("change", function(){ syncVisualControls(); });
 document.getElementById('isPromoActive').addEventListener("change", function(){ var l = this.closest("label"); if(l) l.classList.toggle("checked", this.checked); updateCard(); });
