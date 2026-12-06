@@ -1788,35 +1788,38 @@ function renderQueue(){
     var tipSave = jg ? "Já existe no Drive com este formato" : (state === 'format-changed' ? "Formato mudou — será criada NOVA etiqueta" : "Guardar este produto no Drive");
     var prClean = sanitizePrice(d.price).replace(/€\s*$/g, '').trim();
     var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
-    var ref = d.internalCode ? ('<span style="font-weight:700;color:var(--ink-2)">REF ' + escapeHTML(String(d.internalCode).trim().toUpperCase()) + '</span>') : "";
+    var ref = d.internalCode ? ('<span class="db-ref-pill">' + escapeHTML(String(d.internalCode).trim().toUpperCase()) + '</span>') : "";
     var ivaShow = normIvaClient(d.iva||"");
     var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA ' + escapeHTML(ivaShow) + '%</span>') : '';
     var thumbSrc = d.processedPhoto || d.originalPhoto || (d.fotoId ? thumbUrl(d.fotoId, 120) : '');
-    var thumbHtml = thumbSrc ? '<img class="db-thumb" loading="lazy" alt="" src="' + escapeAttr(thumbSrc) + '" onerror="this.style.display=\'none\'">' : '<div class="db-thumb-empty">🏷️</div>';
-
-    var opcoes = [['amanhecer','⭐ Amanhecer · 70×38'],['50x30','🏷️ Mini · 50×30'],['80x60','🆕 6×8 · 80×60'],['90x45','🥩 Talho/Padaria · 90×45'],['125x80','🍎 Suporte · 125×80'],['frutaPromo125x80','💡 Leve 2+ · 125×80'],['100x70','🏷️ Cartaz · 100×70'],['A6','📄 A6 · 148×105'],['frutaPromoA6','💡 Leve 2+ · A6'],['A5','📄 A5 · 210×148'],['frutaPromoA5','💡 Leve 2+ · A5'],['A4','📢 Cartaz A4 · 210×297'],['custom','⚙️ Personalizado']];
-    var selOpts = opcoes.map(function(o){ var s=(o[0]===fr)?' selected':''; return '<option value="'+o[0]+'"'+s+'>'+o[1]+'</option>'; }).join('');
+    var thumbHtml = thumbSrc ? '<img class="db-thumb" loading="lazy" alt="" src="' + escapeAttr(thumbSrc) + '" onerror="this.outerHTML=\'<div class=db-thumb-empty>🏷️</div>\'">' : '<div class="db-thumb-empty">🏷️</div>';
 
     div.innerHTML =
-      '<div class="q-head">' +
-        '<input type="checkbox" class="q-sel-cb" data-action="select-queue" data-index="' + i + '" aria-label="Selecionar para imprimir"' + (isSel ? ' checked' : '') + '>' +
+      '<div class="q-card-top">' +
+        '<label class="db-check"><input type="checkbox" class="q-sel-cb" data-action="select-queue" data-index="' + i + '" aria-label="Selecionar para imprimir"' + (isSel ? ' checked' : '') + '></label>' +
         thumbHtml +
-        '<div class="q-head-body">' +
-          '<div class="q-title-line"><strong>' + escapeHTML(d.product || "Sem Nome") + '</strong><span class="db-price-pill">' + pr + '</span></div>' +
-          '<div class="q-meta"><span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' + ref + ' ' + ivaBadge + ' ' + stateBadge + '</div>' +
+        '<div class="list-item-info">' +
+          '<div class="db-title-row"><span class="db-name">' + escapeHTML(d.product || "Sem Nome") + '</span></div>' +
+          '<div class="q-meta">' +
+            '<span class="db-price-pill">' + pr + '</span> ' +
+            '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
+            ref + ' ' + ivaBadge + ' ' + stateBadge +
+          '</div>' +
         '</div>' +
       '</div>' +
-      '<div class="q-controls-bar">' +
-        '<div class="q-fmt-inline"><select data-action="format-queue" data-index="' + i + '" aria-label="Formato">' + selOpts + '</select></div>' +
-        '<div class="copies-stepper" style="margin-right:0">' +
-          '<button type="button" class="copies-btn" data-action="copies-dec" data-index="' + i + '" aria-label="Diminuir cópias">−</button>' +
-          '<input type="number" class="copies-input" value="' + (item.copies||1) + '" min="1" max="500" data-action="copies" data-index="' + i + '" aria-label="Número de cópias">' +
-          '<button type="button" class="copies-btn" data-action="copies-inc" data-index="' + i + '" aria-label="Aumentar cópias">+</button>' +
+      '<div class="q-card-footer">' +
+        '<div class="q-copies-row">' +
+          '<span class="q-copies-label">Cópias</span>' +
+          '<div class="copies-stepper" style="margin-right:0">' +
+            '<button type="button" class="copies-btn" data-action="copies-dec" data-index="' + i + '" aria-label="Diminuir cópias">−</button>' +
+            '<input type="number" class="copies-input" value="' + (item.copies||1) + '" min="1" max="500" data-action="copies" data-index="' + i + '" aria-label="Número de cópias">' +
+            '<button type="button" class="copies-btn" data-action="copies-inc" data-index="' + i + '" aria-label="Aumentar cópias">+</button>' +
+          '</div>' +
         '</div>' +
-        '<div class="q-btn-group">' +
-          '<button type="button" class="btn-edit-queue" data-action="edit-queue" data-index="' + i + '" title="Editar">✏️ Editar</button>' +
-          '<button type="button" class="btn-save-queue" data-action="save-queue" data-index="' + i + '" title="' + tipSave + '">' + ic + '</button>' +
-          '<button type="button" class="btn-remove" data-action="remove-queue" data-index="' + i + '" title="Remover">🗑️</button>' +
+        '<div class="q-card-actions">' +
+          '<button type="button" class="db-act-btn db-act-edit" data-action="edit-queue" data-index="' + i + '" title="Editar etiqueta">✏️ Editar</button>' +
+          '<button type="button" class="db-act-btn db-act-save' + (jg ? ' is-saved' : '') + '" data-action="save-queue" data-index="' + i + '" title="' + tipSave + '">' + ic + ' Drive</button>' +
+          '<button type="button" class="db-act-btn db-act-del" data-action="remove-queue" data-index="' + i + '" title="Remover da fila">🗑️ Remover</button>' +
         '</div>' +
       '</div>';
     list.appendChild(div);
@@ -2046,7 +2049,7 @@ function renderDb(){
             '<div class="q-meta">' +
               '<span class="db-price-pill">' + pr + '</span> ' +
               '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
-              (d.codigo ? '<span class="db-ref-pill">REF ' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
+              (d.codigo ? '<span class="db-ref-pill">' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
               ivaBadge +
               (dataCriacao ? '<span class="db-date-pill">' + escapeHTML(dataCriacao) + '</span>' : '') +
               stateBadges +
@@ -3503,7 +3506,7 @@ function updateEditingBanner(){
   if(editingFromDrive && (editingId || editingDirty)){
     var ref = editingCode || '(sem código)'; var dirty = editingDirty;
     b.classList.add('show');
-    b.innerHTML = '<strong>' + (dirty ? '🔴 ESTA ETIQUETA FOI ALTERADA — ainda não foi guardada' : '✏️ A editar etiqueta do Drive (sem alterações)') + '</strong>' + 'Ref: ' + escapeHTML(ref) + ' · Formato: ' + escapeHTML(fmtShort(editingFormato || 'amanhecer')) +
+    b.innerHTML = '<strong>' + (dirty ? '🔴 ESTA ETIQUETA FOI ALTERADA — ainda não foi guardada' : '✏️ A editar etiqueta do Drive (sem alterações)') + '</strong>' + escapeHTML(ref) + ' · Formato: ' + escapeHTML(fmtShort(editingFormato || 'amanhecer')) +
       '<div class="eb-actions">' +
         '<button type="button" class="eb-save" id="ebSaveBtn">💾 Guardar</button>' +
         '<button type="button" class="eb-new" id="ebNewBtn">🆕 Guardar como nova</button>' +
@@ -4035,7 +4038,7 @@ document.addEventListener("change", function(e){
       qsRes.innerHTML = matches.map(function(m){
         var p = m.p;
         var pr = (p.preco !== undefined && p.preco !== '') ? (escapeHTML(sanitizePrice(p.preco)) + ' €') : '—';
-        return '<button type="button" class="qs-item" data-qs-idx="' + m.i + '"><div><strong>' + escapeHTML(p.nome || 'Sem nome') + '</strong><small>' + (p.codigo ? 'Ref ' + escapeHTML(p.codigo) + ' · ' : '') + escapeHTML(fmtShort(p.formato || 'amanhecer')) + '</small></div><span class="qs-price">' + pr + '</span></button>';
+        return '<button type="button" class="qs-item" data-qs-idx="' + m.i + '"><div><strong>' + escapeHTML(p.nome || 'Sem nome') + '</strong><small>' + (p.codigo ? escapeHTML(p.codigo) + ' · ' : '') + escapeHTML(fmtShort(p.formato || 'amanhecer')) + '</small></div><span class="qs-price">' + pr + '</span></button>';
       }).join('');
       qsRes.classList.add('show');
     }

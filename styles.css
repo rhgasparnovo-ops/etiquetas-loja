@@ -960,10 +960,10 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 /* ============================================================================
    MOBILE-FIRST RETAIL PWA REDESIGN + LOGIN OFICIAL GOOGLE + MODO BALCÃO + ESCURO
    ============================================================================ */
-html,body{overflow-x:hidden;max-width:100vw}
+html,body{overflow-x:clip;max-width:100%}
 
-/* Header compacto e fixo com os 2 logos */
-.app-header{position:sticky;top:0;z-index:8400;padding:8px 12px!important}
+/* Header compacto e sempre fixo no topo ao fazer scroll */
+.app-header{position:sticky!important;top:0!important;z-index:8400!important;padding:8px 12px!important}
 .hdr-inner{max-width:1180px;margin:0 auto;gap:8px}
 .hdr-logos img{max-height:32px;width:auto;object-fit:contain}
 .hdr-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
@@ -1186,6 +1186,54 @@ body.mode-balcao .card-h h3{font-size:18px!important}
   .drive-filter-row{grid-template-columns:1.8fr 1fr 1fr 1fr auto!important}
   .drive-filter-row .search-input-wrap{grid-column:auto}
   .db-card-actions{max-width:420px}
+}
+
+
+/* Cartões de Fila de Impressão (.queue-item): mesma clareza dos Guardados no Drive, sem seletor de formato */
+.queue-item.list-item{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:10px!important;padding:12px 13px!important;border-radius:14px!important;
+  background:#fff!important;border:1.5px solid #e2e8f0!important;border-left:4px solid var(--brand)!important;
+  box-shadow:0 2px 8px rgba(15,23,42,.05)!important;margin-bottom:10px!important;overflow:visible!important
+}
+.queue-item.stripe-fruit{border-left-color:#10b981!important}
+.queue-item.stripe-promo{border-left-color:#f59e0b!important}
+.queue-item.stripe-cartaz{border-left-color:#3b82f6!important}
+.queue-item.unselected{opacity:.58;border-style:dashed!important}
+.q-card-top{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0}
+.q-card-top .db-check{margin-top:4px;flex-shrink:0}
+.q-card-top .db-thumb,.q-card-top .db-thumb-empty{
+  width:56px!important;height:56px!important;min-width:56px!important;
+  border-radius:11px!important;object-fit:contain;background:#fff;border:1px solid #e2e8f0;padding:3px;flex-shrink:0
+}
+.q-card-top .list-item-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.q-card-top .db-title-row{display:block!important;width:100%}
+.q-card-top .db-name{
+  display:block!important;font-size:14.5px!important;font-weight:800!important;color:#0f172a!important;
+  line-height:1.28!important;white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;word-break:break-word!important;overflow-wrap:anywhere!important
+}
+.q-card-top .q-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px 6px!important;margin:0!important}
+
+.q-card-footer{
+  display:flex;flex-direction:column;gap:9px;width:100%;
+  padding-top:9px;border-top:1px dashed #e2e8f0
+}
+.q-copies-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:#f8fafc;border:1px solid #e2e8f0;border-radius:11px;padding:5px 10px
+}
+.q-copies-label{font-size:12px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.03em}
+.q-card-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}
+.db-act-save{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.db-act-save:hover{background:#dbeafe}
+.db-act-save.is-saved{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.db-act-save.is-saved:hover{background:#d1fae5}
+
+@media (min-width:768px){
+  .q-card-footer{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+  .q-copies-row{flex:0 0 auto;padding:4px 10px;gap:10px}
+  .q-card-actions{flex:1 1 auto;max-width:420px}
 }
 
 
