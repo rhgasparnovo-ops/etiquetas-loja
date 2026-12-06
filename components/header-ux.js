@@ -17,20 +17,18 @@
     try { if (navigator.vibrate) navigator.vibrate(ms || 18); } catch (e) {}
   }
 
-  /* 1. MODO BALCÃO (+30%) & MODO ESCURO */
+  /* 1. MODO BALCÃO (+30%) */
   var balcaoBtn = document.getElementById("balcaoModeBtn");
-  var darkBtn = document.getElementById("darkModeBtn");
 
   function applyModes() {
-    var isBalcao = false, isDark = false;
+    var isBalcao = false;
     try {
+      localStorage.removeItem(DARK_KEY);
       isBalcao = localStorage.getItem(BALCAO_KEY) === "1";
-      isDark = localStorage.getItem(DARK_KEY) === "1";
     } catch (e) {}
+    document.body.classList.remove("mode-dark");
     document.body.classList.toggle("mode-balcao", isBalcao);
-    document.body.classList.toggle("mode-dark", isDark);
     if (balcaoBtn) balcaoBtn.classList.toggle("active", isBalcao);
-    if (darkBtn) darkBtn.classList.toggle("active", isDark);
   }
   applyModes();
 
@@ -41,15 +39,6 @@
       applyModes();
       vibrate(15);
       if (typeof toast === "function") toast(next ? "Modo Balcão ativado (+30%)" : "Modo Balcão desativado", "info", 2200);
-    });
-  }
-  if (darkBtn) {
-    darkBtn.addEventListener("click", function () {
-      var next = !document.body.classList.contains("mode-dark");
-      try { localStorage.setItem(DARK_KEY, next ? "1" : "0"); } catch (e) {}
-      applyModes();
-      vibrate(15);
-      if (typeof toast === "function") toast(next ? "Modo Escuro ativado" : "Modo Claro ativado", "info", 2200);
     });
   }
 
