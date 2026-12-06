@@ -1124,3 +1124,66 @@ body.mode-balcao .card-h h3{font-size:18px!important}
 .btn-soft{background:#f1f5f9!important;color:#334155!important;border:1.5px solid #e2e8f0!important}
 .btn-soft:hover:not(:disabled){background:#e2e8f0!important;color:#0f172a!important}
 @media print{.auth-expired-banner-bar{display:none!important}}
+
+
+/* === REDESIGN RESPONSIVO SMARTPHONE & TABLET — ETIQUETAS GUARDADAS SEM CORTES === */
+.mobile-sticky-print-bar{display:none!important}
+@media (max-width:767px){
+  body[data-view="editor"] .floating-preview{bottom:calc(88px + var(--safe-b))!important}
+  body[data-view="editor"] .main{padding-bottom:calc(104px + var(--safe-b))!important}
+}
+
+/* Cartões de Etiquetas Guardadas (.db-item): 2 blocos limpos, nome 100% visível, ações organizadas */
+.db-item{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:10px!important;padding:12px 13px!important;border-radius:14px!important;
+  background:#fff!important;border:1.5px solid #e2e8f0!important;box-shadow:0 2px 8px rgba(15,23,42,.05)!important;
+  overflow:visible!important
+}
+.db-item.selected{border-color:var(--brand)!important;background:#fff5f6!important}
+.db-card-top{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0}
+.db-card-top .db-check{margin-top:4px;flex-shrink:0}
+.db-card-top .db-thumb,.db-card-top .db-thumb-empty{
+  width:56px!important;height:56px!important;min-width:56px!important;
+  border-radius:11px!important;object-fit:contain;background:#fff;border:1px solid #e2e8f0;padding:3px;flex-shrink:0
+}
+.db-card-top .list-item-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
+.db-card-top .db-title-row{display:block!important;width:100%}
+.db-card-top .db-name{
+  display:block!important;font-size:14.5px!important;font-weight:800!important;color:#0f172a!important;
+  line-height:1.28!important;white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;word-break:break-word!important;overflow-wrap:anywhere!important
+}
+.db-card-top .q-meta{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px 6px!important;margin:0!important}
+.db-ref-pill{display:inline-flex!important;align-items:center;padding:3px 7px;border-radius:7px;background:#f1f5f9;color:#334155;font-size:11px;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.db-date-pill{display:inline-flex!important;align-items:center;font-size:11px;font-weight:700;color:#64748b;white-space:nowrap}
+
+/* Barra de 3 ações por artigo: Editar | Fila | Apagar (nunca cortam nem se sobrepõem) */
+.db-card-actions{
+  display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;width:100%;
+  padding-top:8px;border-top:1px dashed #e2e8f0
+}
+.db-act-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:44px;padding:0 8px;border-radius:11px;font-size:12.5px;font-weight:800;
+  cursor:pointer;transition:transform .12s,filter .15s,background .15s;white-space:nowrap;border:1.5px solid transparent
+}
+.db-act-btn:active{transform:scale(.97)}
+.db-act-edit{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.db-act-edit:hover{background:#ffedd5}
+.db-act-queue{background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 3px 10px rgba(16,185,129,.22)}
+.db-act-queue:hover{filter:brightness(1.04)}
+.db-act-del{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.db-act-del:hover{background:#fee2e2}
+
+/* Filtros & barra de ações em lote super organizados em Smartphone & Tablet */
+.drive-filter-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}
+.drive-filter-row .search-input-wrap{grid-column:1 / -1}
+.drive-filter-row select,.drive-filter-row .db-tool{width:100%!important;min-height:44px!important;height:44px!important;border-radius:11px!important;font-size:12.5px!important;margin:0!important}
+.db-tools-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+.db-tools-row .db-tool{width:100%!important;min-height:44px!important;padding:6px 6px!important;font-size:11.5px!important;text-align:center;justify-content:center;white-space:normal;line-height:1.15}
+@media (min-width:768px){
+  .drive-filter-row{grid-template-columns:1.8fr 1fr 1fr 1fr auto!important}
+  .drive-filter-row .search-input-wrap{grid-column:auto}
+  .db-card-actions{max-width:420px}
+}

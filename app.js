@@ -1301,7 +1301,7 @@ document.getElementById('previewModal').addEventListener('click',function(e){ if
 document.getElementById('zoomInBtn').addEventListener('click',function(){ var b=(_previewZoom===0)?_previewScale:_previewZoom; setPreviewZoom(b*1.25); });
 document.getElementById('zoomOutBtn').addEventListener('click',function(){ var b=(_previewZoom===0)?_previewScale:_previewZoom; setPreviewZoom(b*0.8); });
 document.getElementById('zoomFitBtn').addEventListener('click',function(){ _previewZoom=0; _previewPanX=0; _previewPanY=0; applyPreviewZoom(); });
-document.getElementById('zoomResetBtn').addEventListener('click',function(){ _previewPanX=0; _previewPanY=0; setPreviewZoom(1); });
+var _zrb = document.getElementById('zoomResetBtn'); if(_zrb) _zrb.addEventListener('click',function(){ _previewPanX=0; _previewPanY=0; setPreviewZoom(1); });
 (function(){
   var stage=document.getElementById('previewModalStage'); if(!stage) return;
   stage.addEventListener('pointerdown',function(e){
@@ -2000,24 +2000,27 @@ function renderDb(){
       var dataCriacao = formatDatePT(d.atualizadoEm || '');
       var thumb = d.fotoId ? '<img class="db-thumb" loading="lazy" decoding="async" alt="" src="' + escapeAttr(thumbUrl(d.fotoId, 120)) + '" onerror="this.outerHTML=\'<div class=db-thumb-empty>🏷️</div>\'">' : '<div class="db-thumb-empty">🏷️</div>';
       div.innerHTML =
-        '<label class="db-check"><input type="checkbox" data-action="select-db" data-index="' + i + '"' + (isSelected ? ' checked' : '') + '></label>' +
-        thumb +
-        '<div class="list-item-info">' +
-          '<div class="db-title-row">' +
-            '<span class="db-name">' + escapeHTML(d.nome||"Sem Nome") + '</span>' +
-            (dataCriacao ? '<span class="db-date">' + escapeHTML(dataCriacao) + '</span>' : '') +
-          '</div>' +
-          '<div class="q-meta">' +
-            '<span class="db-price-pill">' + pr + '</span> ' +
-            '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
-            (d.codigo ? '<span style="font-weight:700;color:var(--ink-2)">REF ' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
-            ivaBadge + stateBadges +
+        '<div class="db-card-top">' +
+          '<label class="db-check"><input type="checkbox" data-action="select-db" data-index="' + i + '"' + (isSelected ? ' checked' : '') + '></label>' +
+          thumb +
+          '<div class="list-item-info">' +
+            '<div class="db-title-row">' +
+              '<span class="db-name">' + escapeHTML(d.nome||"Sem Nome") + '</span>' +
+            '</div>' +
+            '<div class="q-meta">' +
+              '<span class="db-price-pill">' + pr + '</span> ' +
+              '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
+              (d.codigo ? '<span class="db-ref-pill">REF ' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
+              ivaBadge +
+              (dataCriacao ? '<span class="db-date-pill">' + escapeHTML(dataCriacao) + '</span>' : '') +
+              stateBadges +
+            '</div>' +
           '</div>' +
         '</div>' +
-        '<div class="list-item-actions">' +
-          '<button class="btn-load" data-action="load-db" data-index="' + i + '" data-tip="Editar no Editor">✏️</button>' +
-          '<button class="btn-dup" data-action="queue-db" data-index="' + i + '" data-tip="Adicionar à fila">➕</button>' +
-          '<button class="btn-remove" data-action="remove-db" data-index="' + i + '" data-tip="Apagar do Drive">✕</button>' +
+        '<div class="db-card-actions">' +
+          '<button type="button" class="db-act-btn db-act-edit" data-action="load-db" data-index="' + i + '">✏️ Editar</button>' +
+          '<button type="button" class="db-act-btn db-act-queue" data-action="queue-db" data-index="' + i + '">➕ Fila</button>' +
+          '<button type="button" class="db-act-btn db-act-del" data-action="remove-db" data-index="' + i + '">🗑️ Apagar</button>' +
         '</div>';
       frag.appendChild(div);
   });
