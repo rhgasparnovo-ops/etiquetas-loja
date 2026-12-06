@@ -2882,7 +2882,8 @@ function updateCardUnsafe(){
     applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor, currentLabelTemplate, currentLabelStamp);
     if(isFP) card.classList.add("layout-fruit-promo"); else card.classList.remove("layout-fruit-promo");
     card.classList.toggle("layout-a4-poster", fv === "A4");
-    if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
+    if(fv === "amanhecer_oficial"){ card.style.width="404px"; card.style.height="231px"; applySizeClass(card,70,40); }
+    else if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
     $("cardStore").textContent = displayStore(storeVal);
     try{ var pmF=$("pmFmt"), pmD=$("pmDim"); if(pmF) pmF.textContent = fmtLabel(fv); if(pmD) pmD.textContent = dims.width + "×" + dims.height + " mm"; updateReadyChecklist(); }catch(e){}
