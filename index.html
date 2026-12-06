@@ -197,7 +197,7 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .extra-unit{font-size:clamp(7px,2.1cqw,12px);font-weight:700;line-height:1.15;margin-top:2px;color:#334155;overflow-wrap:anywhere;display:block}
 .price-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;width:100%;max-width:100%;max-height:100%;box-sizing:border-box;overflow:hidden}
 .promo-top-row{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;width:100%;line-height:1;margin:0 0 2px 0}
-.promo-stamp{display:none;align-items:center;justify-content:center;gap:3px;font-size:clamp(8px,2.65cqw,14.5px);font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:2.5px 8px;border-radius:999px;background:var(--accent);color:#fff;line-height:1.1;margin-bottom:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.promo-stamp{display:none;align-items:center;justify-content:center;gap:3px;width:100%;max-width:100%;box-sizing:border-box;font-size:clamp(9px,2.9cqw,16px);font-weight:900;letter-spacing:.07em;text-transform:uppercase;padding:2.5px 8px;border-radius:999px;background:var(--accent);color:#fff;line-height:1.1;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 1px 3px rgba(15,23,42,.18)}
 .promo-stamp.show{display:inline-flex}
 .promo-top-row.stacked{flex-direction:column;gap:1px}
 .old-price{display:inline-block;position:relative;font-size:clamp(13px,4.4cqw,24px);font-weight:900;color:#0f172a;line-height:1.05;white-space:nowrap;padding:2px 5px;font-variant-numeric:tabular-nums}
@@ -446,6 +446,30 @@ body[data-view="fila"] .floating-clear{display:flex}
 .diag-summary.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 .diag-box .ok{color:#047857;font-weight:800}
 .diag-box .err{color:#b91c1c;font-weight:800}
+.img-mgr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;max-height:54vh;overflow:auto;padding:2px}
+.img-mgr-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.img-mgr-thumb{height:108px;display:flex;align-items:center;justify-content:center;padding:6px;background-color:#f8fafc;background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0;position:relative}
+.img-mgr-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.img-mgr-body{padding:8px 9px;display:flex;flex-direction:column;gap:6px;flex:1}
+.img-mgr-name{font-size:12px;font-weight:800;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img-mgr-actions{display:flex;gap:5px}
+.img-mgr-actions button{flex:1;padding:6px 6px;border-radius:8px;font-size:11px;font-weight:800;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;transition:all .14s;white-space:nowrap}
+.img-mgr-actions button:hover{border-color:var(--brand);color:var(--brand);background:#fff}
+.img-mgr-actions button.im-opt{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.img-mgr-actions button.im-opt:hover{background:#d1fae5}
+.img-edit-panel{display:none;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;margin-bottom:14px}
+.img-edit-panel.show{display:block}
+.img-edit-layout{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:14px;align-items:center}
+@media (max-width:600px){.img-edit-layout{grid-template-columns:1fr}}
+.img-edit-stage{height:170px;border-radius:12px;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:center;padding:8px;background-color:#fff;background-image:linear-gradient(45deg,#e2e8f0 25%,transparent 25%),linear-gradient(-45deg,#e2e8f0 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e2e8f0 75%),linear-gradient(-45deg,transparent 75%,#e2e8f0 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;overflow:hidden}
+.img-edit-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.img-slider-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;font-weight:700;color:#334155}
+.img-slider-row label{min-width:74px;margin:0}
+.img-slider-row input[type=range]{flex:1;accent-color:var(--brand)}
+.img-slider-row span{min-width:38px;text-align:right;font-weight:800;color:#0f172a}
+.btn-remove-photo{display:none;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:10px;background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca;font-size:12.5px;font-weight:800;cursor:pointer;transition:all .15s}
+.btn-remove-photo.show{display:inline-flex}
+.btn-remove-photo:hover{background:#fee2e2;border-color:#fca5a5}
 .fruit-promo-panel{background:var(--brand-tint);border:2px solid #fbd0d8;border-radius:var(--r-md);padding:14px;margin-top:12px}
 .fruit-promo-panel h4{margin:0 0 12px;font-size:12.5px;font-weight:800;color:var(--brand);text-transform:uppercase}
 #capacityHint{font-size:12px;color:#1e40af;margin-top:6px;font-weight:700;padding:6px 10px;background:#eff6ff;border-radius:6px;border-left:3px solid #1e40af;display:none}
@@ -1039,11 +1063,12 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             <label>Selo Promocional <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(opcional)</span></label>
             <div class="stamp-row" id="labelStampRow">
               <button type="button" class="stamp-btn active" data-lstamp="">Sem selo</button>
-              <button type="button" class="stamp-btn" data-lstamp="⭐ OPORTUNIDADE">⭐ OPORTUNIDADE</button>
-              <button type="button" class="stamp-btn" data-lstamp="⚡ SUPER PREÇO">⚡ SUPER PREÇO</button>
-              <button type="button" class="stamp-btn" data-lstamp="💥 BAIXA PREÇO">💥 BAIXA PREÇO</button>
-              <button type="button" class="stamp-btn" data-lstamp="🆕 NOVIDADE">🆕 NOVIDADE</button>
-              <button type="button" class="stamp-btn" data-lstamp="🌿 FRESCO">🌿 FRESCO</button>
+              <button type="button" class="stamp-btn" data-lstamp="OPORTUNIDADE">OPORTUNIDADE</button>
+              <button type="button" class="stamp-btn" data-lstamp="SUPER PREÇO">SUPER PREÇO</button>
+              <button type="button" class="stamp-btn" data-lstamp="BAIXA PREÇO">BAIXA PREÇO</button>
+              <button type="button" class="stamp-btn" data-lstamp="DESCONTO">DESCONTO</button>
+              <button type="button" class="stamp-btn" data-lstamp="NOVIDADE">NOVIDADE</button>
+              <button type="button" class="stamp-btn" data-lstamp="FRESCO">FRESCO</button>
             </div>
           </div>
 
@@ -1199,8 +1224,11 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
           <div class="fld"><label for="capacity">Quantidade / Medida</label><input id="capacity" type="number" min="0.001" step="0.001"><div id="capacityHint"></div></div>
 
           <div class="fld">
-            <label>Banco de Imagens</label>
-            <button type="button" class="btn btn-ghost" id="bancoEditorBtn" style="align-self:flex-start">📚 Abrir Banco de Frutas e Legumes</button>
+            <label>Imagem da Etiqueta</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <button type="button" class="btn btn-ghost" id="bancoEditorBtn">📚 Abrir Banco de Frutas e Legumes</button>
+              <button type="button" class="btn-remove-photo" id="removePhotoEditorBtn">🗑️ Remover imagem</button>
+            </div>
           </div>
 
           <div class="fld"><label for="infoExtraTipo">Informação extra <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">opcional</span></label>
@@ -1256,7 +1284,10 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             <button type="button" class="btn btn-ghost" id="openCameraBtn">📷 Tirar Foto</button>
             <button type="button" class="btn btn-ghost" id="abrirBancoFrutaBtn">📚 Banco</button>
           </div>
-          <button type="button" class="btn btn-soft" id="fotoBancoBtn">📥 Fotografar para o banco</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <button type="button" class="btn btn-soft" id="fotoBancoBtn">📥 Fotografar para o banco</button>
+            <button type="button" class="btn-remove-photo" id="removePhotoDriveBtn">🗑️ Remover imagem da etiqueta</button>
+          </div>
         </div>
         <div class="card">
           <div class="card-h"><div class="ic">🗃️</div><h3>Etiquetas Guardadas</h3><span class="badge" id="dbBadge">0</span></div>
@@ -1279,6 +1310,14 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
       </section>
 
       <section class="view view-mais">
+        <div class="card">
+          <div class="card-h"><div class="ic">🖼️</div><h3>Imagens do Drive (Editar &amp; Otimizar)</h3></div>
+          <p class="cal-hint" style="margin-bottom:10px">Edite brilho, contraste, cor, remova fundos brancos e otimize as imagens guardadas no Google Drive para ocuparem menos espaço com máxima nitidez.</p>
+          <div class="diag-actions">
+            <button class="btn btn-primary" id="openImgManagerBtn" type="button">🖼️ Abrir Gestor de Imagens</button>
+            <button class="btn btn-ghost" id="optAllDriveImgsBtn" type="button">✨ Otimizar Todas em Lote</button>
+          </div>
+        </div>
         <div class="card">
           <div class="card-h"><div class="ic">🩺</div><h3>Diagnóstico do Sistema</h3></div>
           <p class="cal-hint" style="margin-bottom:10px">Verifique num instante o estado da ligação ao Google Drive, sessão, banco de imagens e envio de email.</p>
@@ -1484,6 +1523,44 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
   </div>
 </div>
 
+<div class="modal" id="imgManagerModal">
+  <div class="modal-card" style="max-width:760px">
+    <div class="bf-modal-header">
+      <h3 style="margin:0;font-size:17px;font-weight:900">🖼️ Gestor &amp; Editor de Imagens do Drive</h3>
+      <button type="button" class="btn btn-soft btn-sm" id="fecharImgManagerBtn">✕ Fechar</button>
+    </div>
+    <div class="img-edit-panel" id="imgEditPanel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+        <strong id="imgEditTitle" style="font-size:13.5px;color:#0f172a">Editar imagem</strong>
+        <span id="imgEditSizeHint" style="font-size:11px;font-weight:700;color:#047857"></span>
+      </div>
+      <div class="img-edit-layout">
+        <div class="img-edit-stage"><img id="imgEditPreview" alt="Pré-visualização"></div>
+        <div>
+          <div class="img-slider-row"><label for="imBright">Brilho</label><input id="imBright" type="range" min="70" max="135" value="103"><span id="imBrightVal">103%</span></div>
+          <div class="img-slider-row"><label for="imContrast">Contraste</label><input id="imContrast" type="range" min="75" max="140" value="106"><span id="imContrastVal">106%</span></div>
+          <div class="img-slider-row"><label for="imSat">Cor / Viva</label><input id="imSat" type="range" min="70" max="150" value="108"><span id="imSatVal">108%</span></div>
+          <label class="check-row" style="margin:6px 0 10px;padding:7px 10px"><input type="checkbox" id="imRemoveBg" checked><span>✨ Remover fundo branco automaticamente</span></label>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn-primary btn-sm" id="imSaveDriveBtn">💾 Guardar otimizada no Drive</button>
+            <button type="button" class="btn btn-soft btn-sm" id="imResetSlidersBtn">↺ Repor</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="imCancelEditBtn">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <input id="imSearch" type="search" placeholder="🔍 Procurar imagem no Drive…" style="flex:1;min-width:180px">
+      <select id="imFilterTipo" style="width:auto;min-width:130px">
+        <option value="">Todas</option>
+        <option value="fruta">Frutas</option>
+        <option value="legume">Legumes</option>
+      </select>
+    </div>
+    <div id="imgMgrGrid" class="img-mgr-grid"><div class="empty-msg">A carregar imagens…</div></div>
+  </div>
+</div>
+
 <div class="pro-print-overlay" id="proPrintOverlay">
   <div class="pro-print-box">
     <div class="pro-spinner"></div>
@@ -1571,8 +1648,8 @@ const THUMB_GRID_3X  = 480;
 const THUMB_MODAL    = 640;
 const THUMB_APPLY    = 1200;
 
-const IMG_MAX_SIZE = 1600, IMG_QUALITY = 0.85;
-const IMG_MAX_SIZE_FALLBACK = 1200, IMG_QUALITY_FALLBACK = 0.78;
+const IMG_MAX_SIZE = 900, IMG_QUALITY = 0.86;
+const IMG_MAX_SIZE_FALLBACK = 720, IMG_QUALITY_FALLBACK = 0.78;
 const IMG_B64_FALLBACK_LIMIT = 2 * 1024 * 1024;
 
 const IMG_LABEL_CANVAS = 1000;
@@ -1656,6 +1733,9 @@ function syncVisualControls(){
   document.querySelectorAll('#labelTemplateGrid .tpl-card').forEach(function(b){ b.classList.toggle('active', b.dataset.ltpl === currentLabelTemplate); });
   document.querySelectorAll('#labelStampRow .stamp-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.lstamp === currentLabelStamp); });
 }
+function cleanStampText(s){
+  return String(s || '').replace(/[⭐⚡💥🆕🌿🔥🏷️]/g, '').replace(/\uFE0F/g, '').trim().toUpperCase();
+}
 function applyLabelTheme(cardEl, theme, customColor, template, stamp){
   if(!cardEl) return;
   var t = theme || 'classic';
@@ -1667,7 +1747,7 @@ function applyLabelTheme(cardEl, theme, customColor, template, stamp){
   else cardEl.setAttribute('data-label-template', tpl);
   var stEl = cardEl.querySelector('.promo-stamp');
   if(stEl){
-    var sTxt = String(stamp || '').trim();
+    var sTxt = cleanStampText(stamp);
     if(sTxt){ stEl.textContent = sTxt; stEl.classList.add('show'); }
     else { stEl.textContent = ''; stEl.classList.remove('show'); }
   }
@@ -3753,20 +3833,55 @@ function renderBancoFruta(filtro){
     img.addEventListener('load', function(){ img.classList.add('loaded'); }, {once:true});
   });
 }
+function enhanceAndOptimizeImage(dataUrl, opts){
+  opts = opts || {};
+  var bright = opts.bright != null ? opts.bright : 103;
+  var contrast = opts.contrast != null ? opts.contrast : 106;
+  var sat = opts.sat != null ? opts.sat : 106;
+  var removeBg = opts.removeBg !== false;
+  var maxSize = opts.maxSize || IMG_MAX_SIZE;
+  var quality = opts.quality || IMG_QUALITY;
+  return new Promise(async function(resolve){
+    try{
+      var base = removeBg ? await normalizeImageForLabel(dataUrl) : dataUrl;
+      var img = new Image(); img.crossOrigin = 'anonymous';
+      img.onload = function(){
+        try{
+          var w = img.width, h = img.height;
+          if(w > maxSize || h > maxSize){
+            if(w > h){ h = Math.round(h * maxSize / w); w = maxSize; }
+            else { w = Math.round(w * maxSize / h); h = maxSize; }
+          }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+          ctx.clearRect(0, 0, w, h);
+          try{ ctx.filter = 'brightness(' + bright + '%) contrast(' + contrast + '%) saturate(' + sat + '%)'; }catch(e){}
+          ctx.drawImage(img, 0, 0, w, h);
+          ctx.filter = 'none';
+          var out = c.toDataURL('image/webp', quality);
+          if(!out || out.indexOf('image/webp') === -1) out = c.toDataURL('image/png');
+          resolve(out);
+        }catch(e){ resolve(base); }
+      };
+      img.onerror = function(){ resolve(base); };
+      img.src = base;
+    }catch(e){ resolve(dataUrl); }
+  });
+}
 async function guardarFotoBanco(nome,dataUrl,tipo){
-  setStatus("A enviar foto para o Drive…","loading");
+  setStatus("A otimizar e enviar foto para o Drive…","loading");
   try{
-    var uniforme = await normalizeImageForLabel(dataUrl);
-    var comp = await compressSmart(uniforme, IMG_MAX_SIZE, IMG_QUALITY);
-    if(comp.length > IMG_B64_FALLBACK_LIMIT){ comp = await compressSmart(uniforme, IMG_MAX_SIZE_FALLBACK, IMG_QUALITY_FALLBACK); }
+    var comp = await enhanceAndOptimizeImage(dataUrl, { bright:103, contrast:106, sat:106, removeBg:true, maxSize:IMG_MAX_SIZE, quality:IMG_QUALITY });
+    if(comp.length > IMG_B64_FALLBACK_LIMIT){ comp = await enhanceAndOptimizeImage(dataUrl, { bright:103, contrast:106, sat:106, removeBg:true, maxSize:IMG_MAX_SIZE_FALLBACK, quality:IMG_QUALITY_FALLBACK }); }
     var r = await api('uploadBancoFruta',{base64:comp,nome:nome,tipo:tipo});
     bancoFruta = ensureArray(bancoFruta).filter(function(f){ return String(f.nome||"").toUpperCase() !== nome || (f.tipo||'') !== tipo; });
     bancoFruta.push({nome:r.nome,fotoId:r.id,fotoUrl:r.url,tipo:r.tipo||tipo});
     bancoFruta.sort(function(a,b){ return String(a.nome).localeCompare(String(b.nome),'pt'); });
     renderBancoFruta($("buscaBancoFruta").value);
     try{ await localforage.setItem(CACHE_KEY,{schemaVersion:CACHE_SCHEMA_VERSION,produtos:savedProducts,banco:bancoFruta,t:Date.now()}); }catch(e){}
-    setStatus("Foto guardada no Drive","success");
-    toast("Foto \"" + r.nome + "\" guardada em " + ((tipo==='legume')?"Banco de Legumes":"Banco de Frutas"),"success",4500);
+    setStatus("Foto otimizada e guardada no Drive ✓","success");
+    toast("Foto \"" + r.nome + "\" otimizada e guardada no Drive","success",4000);
   }catch(e){ setStatus("Erro ao guardar foto","error"); toast("Erro ao guardar foto: " + e.message,"error"); throw e; }
 }
 async function otimizarImagensDrive(){
@@ -3850,7 +3965,7 @@ function applyPrintSizes(card,dims){
   var escala = Math.min(dims.width/70,dims.height/38);
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
   set('.store-text',2.7); set('.item-code',1.9); set('.product',3.3); set('.unit-price-text',2.2);
-  set('.price',8.4); set('.promo-tag',4.2); set('.old-price',3.8); set('.promo-stamp',2.3);
+  set('.price',8.4); set('.promo-tag',4.2); set('.old-price',3.8); set('.promo-stamp',2.65);
   set('.extra-unit',2.1); set('.fruit-full-bar',2.2); set('.ean-text',1.8);
   set('.promo-text',2.2); set('.print-date',2.2); set('.promo-dates',2.2); set('.iva-text',2.2);
   set('.fp-label', 3.8); set('.fp-box.fp-promo .fp-label', 4.2); set('.fp-price', 7.4); set('.fp-box.fp-promo .fp-price', 9.2); set('.fp-unit', 2.4);
@@ -4253,6 +4368,9 @@ function updateCardUnsafe(){
     if(eu){ $("cardExtraUnit").style.display = "block"; $("cardExtraUnit").textContent = eu; } else { $("cardExtraUnit").style.display = "none"; }
     var activePhoto = globalProcessedPhoto || globalOriginalPhoto;
     var photoBox = $("cardPhotoBox");
+    var rBtnE = $("removePhotoEditorBtn"), rBtnD = $("removePhotoDriveBtn");
+    if(rBtnE) rBtnE.classList.toggle("show", !!activePhoto);
+    if(rBtnD) rBtnD.classList.toggle("show", !!activePhoto);
     if(activePhoto && !card.classList.contains("size-tiny")){ card.classList.add("has-image"); photoBox.classList.add("show"); $("cardPhotoImg").src = activePhoto; }
     else { card.classList.remove("has-image","img-tight","img-mini","img-hidden"); photoBox.classList.remove("show"); }
     var bcBox = $("cardBarcodeBox");
@@ -5167,6 +5285,7 @@ document.addEventListener("keydown", function(ev){
     closeCamera(); closeScanner();
     $("bancoFrutaModal").classList.remove("show");
     $("emailModal").classList.remove("show");
+    var imm = $("imgManagerModal"); if(imm) imm.classList.remove("show");
     fecharPreviewModal();
   }
 });
@@ -5506,6 +5625,190 @@ document.addEventListener("change", function(e){
     setTimeout(function(){ var fb = document.getElementById('floatingPreviewBtn'); if(fb){ fb.classList.add('ready'); } },500);
     setTimeout(function(){ try{ warmUpServer(); }catch(e){} }, 200);
   }catch(err){}
+})();
+
+/* === REMOVER IMAGEM DA ETIQUETA & GESTOR/EDITOR DE IMAGENS DO DRIVE === */
+(function(){
+  function removerImagemDaEtiqueta(){
+    globalOriginalPhoto = "";
+    globalProcessedPhoto = "";
+    var inp = document.getElementById("photo");
+    if(inp) inp.value = "";
+    updateCard();
+    try{ markFormDirty(); }catch(e){}
+    toast("Imagem removida da etiqueta","info",2600);
+  }
+  var r1 = document.getElementById("removePhotoEditorBtn");
+  var r2 = document.getElementById("removePhotoDriveBtn");
+  if(r1) r1.addEventListener("click", removerImagemDaEtiqueta);
+  if(r2) r2.addEventListener("click", removerImagemDaEtiqueta);
+
+  var modal = document.getElementById("imgManagerModal");
+  var grid = document.getElementById("imgMgrGrid");
+  var editPanel = document.getElementById("imgEditPanel");
+  var editTitle = document.getElementById("imgEditTitle");
+  var editPreview = document.getElementById("imgEditPreview");
+  var editSizeHint = document.getElementById("imgEditSizeHint");
+  var slB = document.getElementById("imBright"), slC = document.getElementById("imContrast"), slS = document.getElementById("imSat");
+  var vB = document.getElementById("imBrightVal"), vC = document.getElementById("imContrastVal"), vS = document.getElementById("imSatVal");
+  var cbBg = document.getElementById("imRemoveBg");
+  var inpSearch = document.getElementById("imSearch"), selTipo = document.getElementById("imFilterTipo");
+
+  var _curEditItem = null, _curEditSource = "", _curEditOutput = "", _previewDebounce = null;
+
+  async function _carregarDataUrlImagemBanco(item){
+    var url = item.fotoId ? thumbUrlApply(item.fotoId) : item.fotoUrl;
+    var du = await _urlToDataUrl(url);
+    if(du && du.indexOf("data:") === 0) return du;
+    if(item.fotoId){
+      var r = await api("obterFotoBase64", { fotoId: item.fotoId });
+      if(r && r.base64) return r.base64;
+    }
+    throw new Error("Não foi possível carregar a imagem do Drive.");
+  }
+
+  async function _atualizarPreviewEdicao(){
+    if(!_curEditSource) return;
+    var b = parseInt(slB.value,10)||100, c = parseInt(slC.value,10)||100, s = parseInt(slS.value,10)||100;
+    if(vB) vB.textContent = b + "%";
+    if(vC) vC.textContent = c + "%";
+    if(vS) vS.textContent = s + "%";
+    if(editSizeHint) editSizeHint.textContent = "A processar…";
+    try{
+      var out = await enhanceAndOptimizeImage(_curEditSource, { bright:b, contrast:c, sat:s, removeBg:!!(cbBg && cbBg.checked), maxSize:IMG_MAX_SIZE, quality:IMG_QUALITY });
+      _curEditOutput = out;
+      if(editPreview) editPreview.src = out;
+      var kb = Math.max(1, Math.round((out.length * 0.75) / 1024));
+      if(editSizeHint) editSizeHint.textContent = "WebP otimizado · ~" + kb + " KB";
+    }catch(e){
+      if(editSizeHint) editSizeHint.textContent = "Erro ao processar";
+    }
+  }
+
+  function renderImgManager(){
+    if(!grid) return;
+    var q = (inpSearch && inpSearch.value || "").trim().toUpperCase();
+    var tp = (selTipo && selTipo.value || "").trim();
+    var lista = dedupeBancoFruta(bancoFruta).filter(function(f){
+      if(tp && (f.tipo||"fruta") !== tp) return false;
+      if(q && String(f.nome||"").toUpperCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    if(!lista.length){
+      grid.innerHTML = '<div class="empty-msg" style="grid-column:1/-1">Sem imagens encontradas no Drive.</div>';
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    lista.forEach(function(item){
+      var card = document.createElement("div");
+      card.className = "img-mgr-card";
+      var src = item.fotoId ? thumbUrl(item.fotoId, 240) : (item.fotoUrl || "");
+      card.innerHTML =
+        '<div class="img-mgr-thumb"><img loading="lazy" alt="" src="' + escapeAttr(src) + '"></div>' +
+        '<div class="img-mgr-body">' +
+          '<div class="img-mgr-name" title="' + escapeAttr(item.nome||"") + '">' + escapeHTML(item.nome||"Sem nome") + '</div>' +
+          '<div class="img-mgr-actions">' +
+            '<button type="button" class="im-edit">✏️ Editar</button>' +
+            '<button type="button" class="im-opt">✨ Otimizar</button>' +
+          '</div>' +
+        '</div>';
+      card.querySelector(".im-edit").addEventListener("click", async function(){
+        _curEditItem = item;
+        if(editTitle) editTitle.textContent = "✏️ Editar: " + (item.nome || "Imagem");
+        if(slB) slB.value = 103; if(slC) slC.value = 106; if(slS) slS.value = 108;
+        if(cbBg) cbBg.checked = true;
+        if(editPanel) editPanel.classList.add("show");
+        if(editSizeHint) editSizeHint.textContent = "A carregar do Drive…";
+        if(editPreview) editPreview.src = src;
+        try{
+          _curEditSource = await _carregarDataUrlImagemBanco(item);
+          await _atualizarPreviewEdicao();
+        }catch(err){
+          toast("Erro ao carregar imagem: " + err.message, "error");
+        }
+      });
+      card.querySelector(".im-opt").addEventListener("click", async function(){
+        var btn = this, orig = btn.textContent;
+        btn.disabled = true; btn.textContent = "⏳…";
+        try{
+          var raw = await _carregarDataUrlImagemBanco(item);
+          var opt = await enhanceAndOptimizeImage(raw, { bright:103, contrast:106, sat:106, removeBg:true, maxSize:IMG_MAX_SIZE, quality:IMG_QUALITY });
+          var r2 = await api("uploadBancoFruta", { base64: opt, nome: item.nome, tipo: item.tipo || "fruta" });
+          item.fotoId = r2.id; item.fotoUrl = r2.url; item.atualizadoEm = new Date().toISOString();
+          try{ delete _thumbMemCache[r2.id + "_" + THUMB_GRID_2X]; }catch(e){}
+          try{ await localforage.setItem(CACHE_KEY,{schemaVersion:CACHE_SCHEMA_VERSION,produtos:savedProducts,banco:bancoFruta,t:Date.now()}); }catch(e){}
+          var kb = Math.max(1, Math.round((opt.length * 0.75) / 1024));
+          toast("✨ \"" + item.nome + "\" otimizada (~" + kb + " KB) no Drive", "success", 3600);
+          renderImgManager();
+          renderBancoFruta($("buscaBancoFruta") ? $("buscaBancoFruta").value : "");
+        }catch(err){
+          toast("Erro ao otimizar: " + err.message, "error");
+        }finally{
+          btn.disabled = false; btn.textContent = orig;
+        }
+      });
+      frag.appendChild(card);
+    });
+    grid.innerHTML = "";
+    grid.appendChild(frag);
+  }
+
+  var openBtn = document.getElementById("openImgManagerBtn");
+  if(openBtn) openBtn.addEventListener("click", function(){
+    if(editPanel) editPanel.classList.remove("show");
+    _curEditItem = null; _curEditSource = ""; _curEditOutput = "";
+    if(modal) modal.classList.add("show");
+    renderImgManager();
+  });
+  var closeBtn = document.getElementById("fecharImgManagerBtn");
+  if(closeBtn) closeBtn.addEventListener("click", function(){ if(modal) modal.classList.remove("show"); });
+  if(modal) modal.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("show"); });
+  if(inpSearch) inpSearch.addEventListener("input", renderImgManager);
+  if(selTipo) selTipo.addEventListener("change", renderImgManager);
+
+  [slB, slC, slS, cbBg].forEach(function(el){
+    if(!el) return;
+    el.addEventListener("input", function(){
+      if(_previewDebounce) clearTimeout(_previewDebounce);
+      _previewDebounce = setTimeout(_atualizarPreviewEdicao, 120);
+    });
+    el.addEventListener("change", _atualizarPreviewEdicao);
+  });
+
+  var resetSl = document.getElementById("imResetSlidersBtn");
+  if(resetSl) resetSl.addEventListener("click", function(){
+    if(slB) slB.value = 100; if(slC) slC.value = 100; if(slS) slS.value = 100;
+    if(cbBg) cbBg.checked = true;
+    _atualizarPreviewEdicao();
+  });
+  var cancelEdit = document.getElementById("imCancelEditBtn");
+  if(cancelEdit) cancelEdit.addEventListener("click", function(){
+    if(editPanel) editPanel.classList.remove("show");
+    _curEditItem = null; _curEditSource = ""; _curEditOutput = "";
+  });
+  var saveEdit = document.getElementById("imSaveDriveBtn");
+  if(saveEdit) saveEdit.addEventListener("click", async function(){
+    if(!_curEditItem || !_curEditOutput) return;
+    var orig = saveEdit.textContent;
+    saveEdit.disabled = true; saveEdit.textContent = "⏳ A guardar no Drive…";
+    try{
+      var r2 = await api("uploadBancoFruta", { base64: _curEditOutput, nome: _curEditItem.nome, tipo: _curEditItem.tipo || "fruta" });
+      _curEditItem.fotoId = r2.id; _curEditItem.fotoUrl = r2.url; _curEditItem.atualizadoEm = new Date().toISOString();
+      try{ delete _thumbMemCache[r2.id + "_" + THUMB_GRID_2X]; }catch(e){}
+      try{ await localforage.setItem(CACHE_KEY,{schemaVersion:CACHE_SCHEMA_VERSION,produtos:savedProducts,banco:bancoFruta,t:Date.now()}); }catch(e){}
+      toast("✅ \"" + _curEditItem.nome + "\" atualizada e otimizada no Drive!", "success", 4000);
+      if(editPanel) editPanel.classList.remove("show");
+      renderImgManager();
+      renderBancoFruta($("buscaBancoFruta") ? $("buscaBancoFruta").value : "");
+    }catch(err){
+      toast("Erro ao guardar no Drive: " + err.message, "error");
+    }finally{
+      saveEdit.disabled = false; saveEdit.textContent = orig;
+    }
+  });
+
+  var optAllBtn = document.getElementById("optAllDriveImgsBtn");
+  if(optAllBtn) optAllBtn.addEventListener("click", function(){ otimizarImagensDrive(); });
 })();
 </script>
 </body>
