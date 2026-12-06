@@ -97,15 +97,15 @@ const TIMEOUT_HEAVY = 90000;
 const WRITE_FNS = ['guardarProduto','apagarProduto','apagarTodosProdutos','apagarProdutosLote','guardarProdutosLote','uploadFoto','uploadBancoFruta','substituirFotoBanco','sincronizarBancoFruta','sincronizarBancoIncremental','apagarDuplicados','enviarEtiquetasEmail','repararPartilhas','terminarSessao'];
 const HEAVY_FNS = ['repararPartilhas','otimizarBancoFruta','sincronizarBancoFruta'];
 
-const FORMATOS_CONHECIDOS = ['amanhecer','50x30','80x60','90x45','125x80','frutaPromo125x80','100x70','A6','frutaPromoA6','A5','frutaPromoA5','A4','custom'];
+const FORMATOS_CONHECIDOS = ['amanhecer','amanhecer_oficial','50x30','80x60','90x45','125x80','frutaPromo125x80','100x70','A6','frutaPromoA6','A5','frutaPromoA5','A4','custom'];
 
-const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer','50x30':'🏷️ Mini 50×30','80x60':'🆕 6×8','90x45':'🥩 Talho/Padaria 90×45','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80','100x70':'🏷️ Cartaz 100×70',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5',frutaPromoA5:'💡 A5 Leve 2+',A4:'📢 Cartaz A4',custom:'⚙️ Personalizado'};
+const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer',amanhecer_oficial:'⭐ Amanhecer Oficial (picotado)','50x30':'🏷️ Mini 50×30','80x60':'🆕 6×8','90x45':'🥩 Talho/Padaria 90×45','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80','100x70':'🏷️ Cartaz 100×70',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5',frutaPromoA5:'💡 A5 Leve 2+',A4:'📢 Cartaz A4',custom:'⚙️ Personalizado'};
 function fmtLabel(v){ return FORMAT_LABELS[v]||v||'—'; }
-function fmtShort(v){ if(!v) return 'Amanhecer'; if(v==='amanhecer') return 'Amanhecer'; if(v==='50x30') return 'Mini 50×30'; if(v==='80x60') return '6×8'; if(v==='90x45') return 'Talho 90×45'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; if(v==='frutaPromoA5') return 'Leve2+ A5'; if(v==='A4') return 'Cartaz A4'; return v; }
+function fmtShort(v){ if(!v) return 'Amanhecer'; if(v==='amanhecer') return 'Amanhecer'; if(v==='amanhecer_oficial') return 'Amanhecer Oficial'; if(v==='50x30') return 'Mini 50×30'; if(v==='80x60') return '6×8'; if(v==='90x45') return 'Talho 90×45'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; if(v==='frutaPromoA5') return 'Leve2+ A5'; if(v==='A4') return 'Cartaz A4'; return v; }
 function fmtClass(v){ if(v==='frutaPromo125x80'||v==='frutaPromoA6'||v==='frutaPromoA5') return 'fruit'; if(['80x60','90x45','A6','A5','A4','100x70','125x80'].indexOf(v)>-1) return 'large'; return ''; }
 function fmtPillClass(v){
   if(v==='frutaPromo125x80' || v==='frutaPromoA6' || v==='frutaPromoA5') return 'pill-fruit';
-  if(v==='amanhecer') return 'pill-amanhecer';
+  if(v==='amanhecer' || v==='amanhecer_oficial') return 'pill-amanhecer';
   if(['80x60','90x45','A6','A5','A4','100x70','125x80'].indexOf(v)>-1) return 'pill-large';
   return '';
 }
@@ -1583,7 +1583,7 @@ function setValidationState(){
 function isLargeFormat(v){ return ["80x60","90x45","125x80","A6","A5","A4","100x70","frutaPromo125x80","frutaPromoA6","frutaPromoA5"].indexOf(v)>-1; }
 function isFruitPromoFormat(v){ return v==="frutaPromo125x80"||v==="frutaPromoA6"||v==="frutaPromoA5"; }
 function getDimensionsFor(fv,cw,ch){
-  var m={amanhecer:[70,38],"50x30":[50,30],"80x60":[80,60],"90x45":[90,45],"125x80":[125,80],A6:[148,105],A5:[210,148],A4:[210,297],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105],frutaPromoA5:[210,148]};
+  var m={amanhecer:[70,38],amanhecer_oficial:[70,40],"50x30":[50,30],"80x60":[80,60],"90x45":[90,45],"125x80":[125,80],A6:[148,105],A5:[210,148],A4:[210,297],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105],frutaPromoA5:[210,148]};
   var w,h;
   if(fv==="custom"){ w=parseFloat(cw)||70; h=parseFloat(ch)||38; }
   else { w=(m[fv]&&m[fv][0])||70; h=(m[fv]&&m[fv][1])||38; }
@@ -2518,7 +2518,13 @@ function autoFitFooterText(card){
   var newSize = Math.max(3, baseSize * ratio);
   els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
   void footer.offsetHeight;
-  if(totalWidth() > fw){ var pt = footer.querySelector(".promo-text"); if(pt && pt.style.display !== "none"){ pt.style.setProperty("text-overflow", "ellipsis", "important"); pt.style.setProperty("flex", "1 1 0%", "important"); pt.style.setProperty("min-width", "0", "important"); } }
+  var tries = 0;
+  while(totalWidth() > fw - 1 && newSize > 3.2 && tries < 12){
+    newSize = Math.max(3.2, newSize * 0.93);
+    els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
+    void footer.offsetHeight;
+    tries++;
+  }
 }
 function autoFitDeposit(card){ if(!card) return; var wrap=card.querySelector(".deposit-row"), el=wrap?wrap.querySelector(".deposit-box"):null; if(!wrap||!el) return; var cs=window.getComputedStyle(wrap); if(cs.display==="none") return; if(!el.textContent||!el.textContent.trim()) return; el.style.removeProperty("font-size"); void el.offsetHeight; var ovf=function(){ var wr=wrap.getBoundingClientRect(); if(!wr.width) return false; var er=el.getBoundingClientRect(); return (er.right>wr.right+0.5)||(er.left<wr.left-0.5); }; if(!ovf()) return; var g=0; while(g<40){ var cur=parseFloat(getComputedStyle(el).fontSize); if(!cur||cur<=2.5) break; el.style.setProperty("font-size",Math.max(2.5,cur*0.92)+"px","important"); g++; void el.offsetHeight; if(!ovf()) return; } }
 
@@ -2950,8 +2956,10 @@ function populateClone(clone, d){
   var fruitEl = clone.querySelector('.fruit-full-bar');
   if(fruitEl){ var org = String(d.origem||'').toUpperCase(), cat = String(d.categoria||'').toUpperCase(), cal = String(d.calibre||'').toUpperCase(); var parts = []; if(org) parts.push("Origem: " + org); if(cat) parts.push("Cat. " + cat); if(cal) parts.push("Cal. " + cal); if(parts.length){ fruitEl.style.display = 'block'; fruitEl.textContent = parts.join(" • "); } else fruitEl.style.display = 'none'; }
   var depRow = clone.querySelector('.deposit-row'); var depTxt = clone.querySelector('.deposit-box');
-  var depSelect = d.depositFeeSelect, depVal = (depSelect === 'custom') ? String(d.customDepositInput||'').trim() : depSelect;
-  if(depVal && depRow && depTxt){ depTxt.textContent = depVal; depRow.classList.add('show'); } else if(depRow){ depRow.classList.remove('show'); }
+  var depSelect = d.depositFeeSelect !== undefined ? d.depositFeeSelect : (d.depositFee || d.deposito || '');
+  var depVal = (depSelect === 'custom') ? String(d.customDepositInput||'').trim() : String(depSelect||'').trim();
+  if(depVal && depRow && depTxt){ depTxt.textContent = depVal; depRow.classList.add('show'); depRow.style.setProperty('display','flex','important'); }
+  else if(depRow){ if(depTxt) depTxt.textContent = ''; depRow.classList.remove('show'); depRow.style.setProperty('display','none','important'); }
   var ivaEl = clone.querySelector('.iva-text');
   if(ivaEl){ var iv = normIvaClient(d.iva || ''); if(iv){ ivaEl.textContent = "IVA INCL. " + iv + "%"; ivaEl.style.display = ''; } else { ivaEl.textContent = ''; ivaEl.style.display = 'none'; } }
   var eu = clone.querySelector('.extra-unit');
@@ -3021,27 +3029,50 @@ function getPrintDimensions(format,baseDims){
   return {width:Math.max(20,Math.min(198,baseDims.width||70)),height:Math.max(20,Math.min(285,baseDims.height||38))};
 }
 function construirPaginasA4(container,groups,amanhecerQueue){
-  for(var i=0;i<amanhecerQueue.length;i+=21){
-    var chunk = amanhecerQueue.slice(i,i+21);
-    var wrapper = document.createElement("div"); wrapper.className = "print-page-wrapper is-amanhecer";
+  var aqNormal = [], aqOficial = [];
+  amanhecerQueue.forEach(function(d){
+    if((d.presetSizes || d.formato) === 'amanhecer_oficial') aqOficial.push(d);
+    else aqNormal.push(d);
+  });
+  for(var i=0;i<aqNormal.length;i+=21){
+    var chunk = aqNormal.slice(i,i+21);
+    var wrapper = document.createElement("div"); wrapper.className = "print-page-wrapper";
     var grid = document.createElement("div"); grid.className = "print-sheet-amanhecer";
-    chunk.forEach(function(data){
-      var dims = {width:70,height:40};
+    chunk.forEach(function(data,idx){
+      var dims = {width:66,height: idx<3?38:40};
       var c = buildLabelClone(data,dims,true);
-      c.style.setProperty("width","70mm","important");
-      c.style.setProperty("height","40mm","important");
+      c.style.setProperty("width","66mm","important");
+      c.style.setProperty("height",(idx<3?38:40)+"mm","important");
       grid.appendChild(c);
     });
     for(var j=chunk.length;j<21;j++){
       var e = document.createElement("div"); e.className = "label-card size-small"; e.style.visibility = "hidden";
-      e.style.setProperty("width","70mm","important"); e.style.setProperty("height","40mm","important");
+      e.style.setProperty("width","66mm","important"); e.style.setProperty("height",(j<3?38:40)+"mm","important");
       grid.appendChild(e);
     }
     wrapper.appendChild(grid); container.appendChild(wrapper);
   }
+  for(var i2=0;i2<aqOficial.length;i2+=21){
+    var chunk2 = aqOficial.slice(i2,i2+21);
+    var wrapper2 = document.createElement("div"); wrapper2.className = "print-page-wrapper is-amanhecer-oficial";
+    var grid2 = document.createElement("div"); grid2.className = "print-sheet-amanhecer-oficial";
+    chunk2.forEach(function(data){
+      var dims2 = {width:70,height:40};
+      var c2 = buildLabelClone(data,dims2,true);
+      c2.style.setProperty("width","70mm","important");
+      c2.style.setProperty("height","40mm","important");
+      grid2.appendChild(c2);
+    });
+    for(var j2=chunk2.length;j2<21;j2++){
+      var e2 = document.createElement("div"); e2.className = "label-card size-small"; e2.style.visibility = "hidden";
+      e2.style.setProperty("width","70mm","important"); e2.style.setProperty("height","40mm","important");
+      grid2.appendChild(e2);
+    }
+    wrapper2.appendChild(grid2); container.appendChild(wrapper2);
+  }
   var byDims = {};
   groups.forEach(function(g){
-    if(g.format === "amanhecer") return;
+    if(g.format === "amanhecer" || g.format === "amanhecer_oficial") return;
     var first = g.items[0];
     var baseDims = getDimensionsFor(g.format,first.customWidth,first.customHeight);
     var dims = getPrintDimensions(g.format,baseDims);
@@ -3102,7 +3133,7 @@ async function triggerPrint(){
   getSelectedQueueItems().forEach(function(q){ var f = _fmtDoItem(q, ef); for(var i = 0; i < q.copies; i++) items.push({data: q.data, format: f}); });
   var groups = _agruparItensPorFormato(items);
   var aq = [];
-  groups.forEach(function(g){ if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); }); });
+  groups.forEach(function(g){ if(g.format === "amanhecer" || g.format === "amanhecer_oficial") g.items.forEach(function(d){ aq.push(d); }); });
   var totalCards = items.length;
   var stepEl = document.getElementById('printStep');
   var pctEl  = document.getElementById('printPct');
@@ -3155,8 +3186,11 @@ async function gerarPDFBlob(){
   getSelectedQueueItems().forEach(function(q){ var f = _fmtDoItem(q,ef); for(var i=0;i<q.copies;i++) items.push({data:q.data,format:f}); });
   if(items.length === 0) throw new Error("Selecione pelo menos uma etiqueta na fila.");
   var groups = _agruparItensPorFormato(items);
-  var aq = [];
-  groups.forEach(function(g){ if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); }); });
+  var aq = [], aqOf = [];
+  groups.forEach(function(g){
+    if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); });
+    else if(g.format === "amanhecer_oficial") g.items.forEach(function(d){ aqOf.push(d); });
+  });
   var rz = document.createElement("div");
   rz.style.cssText = "position:fixed;top:0;left:0;width:260mm;background:#fff;padding:0;margin:0;z-index:-1;opacity:0.01;overflow:visible;pointer-events:none;";
   document.body.appendChild(rz);
@@ -3190,8 +3224,10 @@ async function gerarPDFBlob(){
       rz.removeChild(el);
       return du;
     }
-    var fp = true; var ARH = [40,40,40,40,40,40,40]; var ACW = 70;
-    var BL = 0, BT = 0;
+    var fp = true;
+    // 1. Formato Amanhecer (66x38/40 com margem 6mm — original)
+    var ARH = [38,40,40,40,40,40,40]; var ACW = 66, OFF = 6;
+    var BL = OFF + (198 - ACW*3)/2, BT = OFF;
     for(var i=0;i<aq.length;i+=21){
       var ch = aq.slice(i,i+21);
       if(!fp) doc.addPage(); fp = false;
@@ -3202,17 +3238,36 @@ async function gerarPDFBlob(){
           var idx = r*3+c; if(idx>=ch.length) break;
           var x = BL + c*ACW + (offsetX||0);
           var data = ch[idx];
-          var el = buildLabelClone(data,{width:70,height:rh},true);
-          el.style.width = "70mm"; el.style.height = rh+"mm";
+          var el = buildLabelClone(data,{width:66,height:rh},true);
+          el.style.width = "66mm"; el.style.height = rh+"mm";
           el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
-          var du = await rl(el, true);
-          doc.addImage(du,'JPEG',x,yr,70,rh);
+          var du = await rl(el, false);
+          doc.addImage(du,'JPEG',x,yr,66,rh);
+        }
+      }
+    }
+    // 2. Formato Amanhecer Oficial (70x40 picotado — 0mm margem, 210x280mm exatos)
+    for(var i2=0;i2<aqOf.length;i2+=21){
+      var ch2 = aqOf.slice(i2,i2+21);
+      if(!fp) doc.addPage(); fp = false;
+      var y2 = (offsetY||0);
+      for(var r2=0;r2<7;r2++){
+        var yr2 = y2; y2 += 40;
+        for(var c2=0;c2<3;c2++){
+          var idx2 = r2*3+c2; if(idx2>=ch2.length) break;
+          var x2 = c2*70 + (offsetX||0);
+          var data2 = ch2[idx2];
+          var el2 = buildLabelClone(data2,{width:70,height:40},true);
+          el2.style.width = "70mm"; el2.style.height = "40mm";
+          el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
+          var du2 = await rl(el2, true);
+          doc.addImage(du2,'JPEG',x2,yr2,70,40);
         }
       }
     }
     var byDims = {};
     groups.forEach(function(g){
-      if(g.format === "amanhecer") return;
+      if(g.format === "amanhecer" || g.format === "amanhecer_oficial") return;
       var first = g.items[0];
       var bd = getDimensionsFor(g.format,first.customWidth,first.customHeight);
       var dd = getPrintDimensions(g.format,bd);

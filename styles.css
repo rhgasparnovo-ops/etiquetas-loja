@@ -479,11 +479,15 @@ body[data-view="fila"] .floating-clear{display:flex}
   #printZone,#printZone *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
   #printZone .label-card{transform:none!important;background:#fff!important;border:1px dashed #999!important;margin:0!important;box-sizing:border-box!important;page-break-inside:avoid!important;padding:1.2mm 1.8mm!important;overflow:hidden!important}
   .print-page-wrapper{width:198mm!important;margin:0 auto!important;padding:6mm 0!important;overflow:visible!important;page-break-after:always!important}
-  .print-page-wrapper.is-amanhecer{width:210mm!important;height:280mm!important;margin:0!important;padding:0!important}
+  .print-page-wrapper.is-amanhecer-oficial{width:210mm!important;height:280mm!important;margin:0!important;padding:0!important}
   .print-page-wrapper:last-child{page-break-after:auto!important}
-  .print-sheet-amanhecer{display:grid!important;grid-template-columns:70mm 70mm 70mm!important;grid-template-rows:repeat(7,40mm)!important;width:210mm!important;height:280mm!important;gap:0!important;margin:0!important;padding:0!important}
+  .print-sheet-amanhecer{display:grid!important;grid-template-columns:66mm 66mm 66mm!important;grid-template-rows:38mm 40mm 40mm 40mm 40mm 40mm 40mm!important;width:198mm!important;height:278mm!important;gap:0!important;margin:0 auto!important}
+  #printZone .print-sheet-amanhecer .label-card{width:66mm!important}
+  #printZone .print-sheet-amanhecer .label-card:nth-child(1),#printZone .print-sheet-amanhecer .label-card:nth-child(2),#printZone .print-sheet-amanhecer .label-card:nth-child(3){height:38mm!important}
+  #printZone .print-sheet-amanhecer .label-card:nth-child(n+4){height:40mm!important}
+  .print-sheet-amanhecer-oficial{display:grid!important;grid-template-columns:70mm 70mm 70mm!important;grid-template-rows:repeat(7,40mm)!important;width:210mm!important;height:280mm!important;gap:0!important;margin:0!important;padding:0!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card{width:70mm!important;height:40mm!important;border:none!important;padding:2.2mm 3.2mm!important}
   .print-page-generic-grid{display:grid!important;justify-content:center!important}
-  #printZone .print-sheet-amanhecer .label-card{width:70mm!important;height:40mm!important;border:none!important;padding:2.2mm 3.2mm!important}
   .iva-text{color:#000!important}
 }
 @media screen{#printZone{display:none!important}#printZone.measure{display:block!important;position:fixed!important;left:-99999px!important;top:0!important;width:210mm!important;visibility:visible!important;background:#fff!important}#printZone.measure .label-card{background:#fff!important;border:1px dashed #999!important;padding:1.2mm 1.8mm!important;box-sizing:border-box!important;overflow:hidden!important}}
@@ -1322,9 +1326,12 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
   .pdf-imp-footer .btn{width:100%}
 }
 
+/* Códigos de barras sempre vetoriais nítidos sem tremer na impressão e PDF */
+.barcode-container svg,.barcode-container svg rect{shape-rendering:crispEdges!important}
+
 @media print{
   html,body{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;min-height:0!important;height:auto!important}
-  #printZone,.print-page-wrapper,.print-sheet-amanhecer,.print-page-generic-grid{background:#ffffff!important;background-color:#ffffff!important;box-shadow:none!important}
+  #printZone,.print-page-wrapper,.print-sheet-amanhecer,.print-sheet-amanhecer-oficial,.print-page-generic-grid{background:#ffffff!important;background-color:#ffffff!important;box-shadow:none!important}
   #printZone .label-card{box-shadow:none!important}
   .auth-lock-screen{display:none!important}
 }
