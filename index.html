@@ -784,6 +784,13 @@ details.card-acc .acc-body{padding:0 18px 18px;display:flex;flex-direction:colum
 .q-btn-group{display:flex;align-items:center;gap:6px;flex-shrink:0}
 .q-btn-group button{height:38px;padding:0 11px;border-radius:10px;font-size:12px;font-weight:800;display:inline-flex;align-items:center;gap:5px;border:1px solid transparent;transition:all .14s}
 .q-btn-group .btn-edit-queue{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
+.q-select-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.q-select-bar .q-sel-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;background:#fff;border:1.5px solid #cbd5e1;font-size:12px;font-weight:800;color:#0f172a;cursor:pointer;transition:all .15s}
+.q-select-bar .q-sel-btn:hover{border-color:var(--brand);color:var(--brand)}
+.q-select-bar .q-sel-info{font-size:12px;font-weight:700;color:#475569}
+.q-select-bar .q-sel-info strong{color:var(--brand);font-weight:900}
+.q-sel-cb{width:20px;height:20px;min-width:20px;accent-color:var(--brand);cursor:pointer;margin:0;flex-shrink:0}
+.queue-item.unselected{opacity:.55;border-style:dashed}
 .q-btn-group .btn-save-queue{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .q-btn-group .btn-remove{background:#fef2f2;color:#b91c1c;border-color:#fecaca;padding:0 10px}
 .list-item.db-item{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line-2);border-radius:14px;padding:12px!important;gap:12px;box-shadow:0 2px 6px rgba(15,23,42,.03);margin-bottom:8px}
@@ -3180,6 +3187,9 @@ function getQueueItemState(item){
   if(exact) return 'in-drive';
   return 'new';
 }
+function getSelectedQueueItems(){
+  return printQueue.filter(function(it){ return it && it.selected !== false; });
+}
 function renderQueue(){
   var c = $("queueListContainer");
   var qb = $("queueBadge"); if(qb) qb.textContent = printQueue.length;
@@ -3191,15 +3201,28 @@ function renderQueue(){
     c.innerHTML = '<div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div>';
     return;
   }
-  var totalCopies = printQueue.reduce(function(s,it){ return s + (parseInt(it.copies)||1); },0);
-  var uniqueFmts = new Set(printQueue.map(function(it){ return (it.data && it.data.presetSizes) || 'amanhecer'; })).size;
-  c.innerHTML = '<div class="queue-kpi-bar"><div class="queue-kpi"><strong>' + printQueue.length + '</strong><span>Linhas</span></div><div class="queue-kpi"><strong>' + totalCopies + '</strong><span>Etiquetas</span></div><div class="queue-kpi"><strong>' + uniqueFmts + '</strong><span>Formatos</span></div></div>';
+  var selItems = getSelectedQueueItems();
+  var selCount = selItems.length;
+  var allSelected = (selCount === printQueue.length);
+  var selCopies = selItems.reduce(function(s,it){ return s + (parseInt(it.copies)||1); },0);
+  var uniqueFmts = new Set(selItems.map(function(it){ return (it.data && it.data.presetSizes) || 'amanhecer'; })).size;
+  c.innerHTML =
+    '<div class="queue-kpi-bar">' +
+      '<div class="queue-kpi"><strong>' + selCount + '/' + printQueue.length + '</strong><span>Selecionadas</span></div>' +
+      '<div class="queue-kpi"><strong>' + selCopies + '</strong><span>A imprimir</span></div>' +
+      '<div class="queue-kpi"><strong>' + uniqueFmts + '</strong><span>Formatos</span></div>' +
+    '</div>' +
+    '<div class="q-select-bar">' +
+      '<button type="button" class="q-sel-btn" data-action="queue-select-all">' + (allSelected ? '☐ Desselecionar todas' : '☑️ Selecionar todas') + '</button>' +
+      '<span class="q-sel-info">' + (selCount === 0 ? 'Nenhuma etiqueta selecionada' : (allSelected ? 'Todas selecionadas (<strong>' + selCopies + '</strong> ' + (selCopies===1?'etiqueta':'etiquetas') + ')' : '<strong>' + selCount + '</strong> de ' + printQueue.length + ' selecionadas (<strong>' + selCopies + '</strong> ' + (selCopies===1?'etiqueta':'etiquetas') + ')')) + '</span>' +
+    '</div>';
   var list = document.createElement('div');
   printQueue.forEach(function(item,i){
     var d = item.data || {};
+    var isSel = (item.selected !== false);
     var fr = d.presetSizes || d.formato || 'amanhecer';
     var stripe = isFruitPromoFormat(fr) ? 'stripe-promo' : (fr === 'amanhecer' || fr === '50x30') ? 'stripe-amanhecer' : (fr === '125x80' || fr === '90x45') ? 'stripe-fruit' : 'stripe-cartaz';
-    var div = document.createElement('div'); div.className = 'list-item queue-item ' + stripe;
+    var div = document.createElement('div'); div.className = 'list-item queue-item ' + stripe + (isSel ? '' : ' unselected');
     var state = getQueueItemState(item);
     var stateBadge = '';
     if(state === 'saved-new'){ stateBadge = '<span class="chip-red">🆕 Nova</span>'; }
@@ -3223,6 +3246,7 @@ function renderQueue(){
 
     div.innerHTML =
       '<div class="q-head">' +
+        '<input type="checkbox" class="q-sel-cb" data-action="select-queue" data-index="' + i + '" aria-label="Selecionar para imprimir"' + (isSel ? ' checked' : '') + '>' +
         thumbHtml +
         '<div class="q-head-body">' +
           '<div class="q-title-line"><strong>' + escapeHTML(d.product || "Sem Nome") + '</strong><span class="db-price-pill">' + pr + '</span></div>' +
@@ -4323,6 +4347,7 @@ function validateBeforePrint(){
   setValidationState();
   if($("appStatus").dataset.type === "error"){ toast("Corrija os erros antes de imprimir.","error"); return false; }
   if(printQueue.length === 0){ toast("A fila está vazia. Adicione etiquetas primeiro.","error"); return false; }
+  if(getSelectedQueueItems().length === 0){ toast("Selecione pelo menos uma etiqueta na fila para imprimir.","warning"); return false; }
   return true;
 }
 function cleanupAfterPrint(){
@@ -4434,7 +4459,7 @@ async function triggerPrint(){
   var pz = $("printZone"); pz.innerHTML = ""; pz.classList.add("measure");
   var ef = $("presetSizes").value;
   var items = [];
-  printQueue.forEach(function(q){ var f = _fmtDoItem(q, ef); for(var i = 0; i < q.copies; i++) items.push({data: q.data, format: f}); });
+  getSelectedQueueItems().forEach(function(q){ var f = _fmtDoItem(q, ef); for(var i = 0; i < q.copies; i++) items.push({data: q.data, format: f}); });
   var groups = _agruparItensPorFormato(items);
   var aq = [];
   groups.forEach(function(g){ if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); }); });
@@ -4487,8 +4512,8 @@ async function gerarPDFBlob(){
   var doc = new jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
   var ef = $("presetSizes").value;
   var items = [];
-  printQueue.forEach(function(q){ var f = _fmtDoItem(q,ef); for(var i=0;i<q.copies;i++) items.push({data:q.data,format:f}); });
-  if(items.length === 0) throw new Error("Sem etiquetas na fila.");
+  getSelectedQueueItems().forEach(function(q){ var f = _fmtDoItem(q,ef); for(var i=0;i<q.copies;i++) items.push({data:q.data,format:f}); });
+  if(items.length === 0) throw new Error("Selecione pelo menos uma etiqueta na fila.");
   var groups = _agruparItensPorFormato(items);
   var aq = [];
   groups.forEach(function(g){ if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); }); });
@@ -4582,8 +4607,9 @@ function blobToBase64(blob){ return new Promise(function(resolve,reject){ var r 
 var _emailSending = false;
 async function enviarEtiquetasPorEmail(){
   if(_emailSending){ toast("Envio em curso.","warning"); return; }
-  if(printQueue.length === 0){ toast("A fila está vazia.","warning"); return; }
-  var n = 0; printQueue.forEach(function(q){ n += q.copies; });
+  var selQ = getSelectedQueueItems();
+  if(selQ.length === 0){ toast("Selecione pelo menos uma etiqueta na fila para enviar.","warning"); return; }
+  var n = 0; selQ.forEach(function(q){ n += q.copies; });
   if(n > 45){ toast("Limite 45 etiquetas por envio.","error",8000); return; }
   var info = await pedirEmail(); if(!info) return;
   _emailSending = true;
@@ -4997,6 +5023,7 @@ if(_hrBtn) _hrBtn.addEventListener("click", async function(){
 
 async function descarregarPDF(){
   if(printQueue.length === 0){ toast("A fila está vazia. Adicione etiquetas primeiro.","warning"); return; }
+  if(getSelectedQueueItems().length === 0){ toast("Selecione pelo menos uma etiqueta na fila para gerar o PDF.","warning"); return; }
   var btn = $("floatingPdfBtn");
   if(btn) btn.disabled = true;
   setGlobalStatus("A gerar PDF das etiquetas…","loading");
@@ -5209,6 +5236,12 @@ document.addEventListener("click", function(e){
   var btn = e.target.closest("[data-action]"); if(!btn) return;
   var a = btn.dataset.action, i = parseInt(btn.dataset.index,10);
   if(a === "login-google"){ iniciarLoginGoogleReal(); return; }
+  if(a === "queue-select-all"){
+    var allSel = printQueue.length > 0 && printQueue.every(function(it){ return it && it.selected !== false; });
+    printQueue.forEach(function(it){ if(it) it.selected = !allSel; });
+    renderQueue();
+    return;
+  }
   if(a === "copies-dec" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.max(1,(parseInt(printQueue[i].copies)||1)-1); renderQueue(); return; }
   if(a === "copies-inc" && isFinite(i) && printQueue[i]){ printQueue[i].copies = Math.min(500,(parseInt(printQueue[i].copies)||1)+1); renderQueue(); return; }
   if(a === "edit-queue" && isFinite(i)) window.editQueueItem(i);
@@ -5220,6 +5253,15 @@ document.addEventListener("click", function(e){
   if(a === "remove-db" && isFinite(i)) window.removeFromDb(i);
 });
 document.addEventListener("change", function(e){
+  var qcb = e.target.closest('input[data-action="select-queue"]');
+  if(qcb){
+    var qi = parseInt(qcb.dataset.index, 10);
+    if(isFinite(qi) && printQueue[qi]){
+      printQueue[qi].selected = !!qcb.checked;
+      renderQueue();
+    }
+    return;
+  }
   var cb = e.target.closest('input[data-action="select-db"]');
   if(cb){
     var idx = parseInt(cb.dataset.index, 10); if(!isFinite(idx)) return;
