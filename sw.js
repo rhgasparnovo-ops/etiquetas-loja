@@ -1,4 +1,4 @@
-const CACHE = 'balcao-v23';
+const CACHE = 'balcao-v24';
 const URLS = [
   './',
   './index.html',
@@ -9,8 +9,7 @@ const URLS = [
   './components/image-manager.js',
   './components/pdf-amanhecer.js',
   './manifest.json',
-  './logo-balcao.png',
-  './logo-amanhecer.png',
+  './logo-unificado.png',
   './icon-192.png',
   './icon-512.png',
   './icon-maskable-512.png'

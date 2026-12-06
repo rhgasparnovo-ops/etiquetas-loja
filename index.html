@@ -41,17 +41,14 @@
 </script>
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
 <script src="https://accounts.google.com/gsi/client?hl=pt-PT" async defer></script>
-<link rel="preload" href="./logo-balcao.png" as="image">
-<link rel="preload" href="./logo-amanhecer.png" as="image">
+<link rel="preload" href="./logo-unificado.png" as="image">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body data-view="editor" data-format="normal" class="auth-locked">
 <div class="auth-lock-screen" id="authLockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <div class="auth-lock-card">
     <div class="auth-lock-logos">
-      <img src="logo-balcao.png" alt="Balcão Agrícola">
-      <div class="divider"></div>
-      <img src="logo-amanhecer.png" alt="Amanhecer">
+      <img src="logo-unificado.png" alt="Balcão Agrícola | Amanhecer" class="logo-unified-lock">
     </div>
     <div class="auth-lock-badge">🔒 Acesso Exclusivo à Loja</div>
     <h1 id="lockTitle">Etiquetas</h1>
@@ -69,9 +66,7 @@
   <div class="hdr-inner">
     <div class="hdr-left">
       <div class="hdr-logos">
-        <img src="logo-balcao.png" alt="Balcão Agrícola" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'">
-        <div class="divider"></div>
-        <img src="logo-amanhecer.png" alt="Amanhecer" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800'">
+        <img src="logo-unificado.png" alt="Balcão Agrícola | Amanhecer" class="logo-unified-hdr" loading="eager" decoding="async">
       </div>
     </div>
     <div class="hdr-actions">
@@ -498,8 +493,7 @@
             <div class="preview-scaler" id="previewScaler">
               <div class="label-card size-small" id="mainLabelCard" style="width:380px;height:214px">
                 <div class="header">
-                  <div class="logo-wrapper-1"><img class="brand-logo logo-1" src="logo-balcao.png" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1vxBDfH2Z4y8PjWGktv_58alk07mK6ugO=w800'" alt="Balcão Agrícola"></div>
-                  <div class="logo-wrapper-2"><img class="brand-logo logo-2" src="logo-amanhecer.png" loading="eager" decoding="async" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/d/1hKzOP0ugZD7T2O0G6EU42nCLuKD8SzVb=w800'" alt="Amanhecer"></div>
+                  <div class="logo-wrapper-unified"><img class="brand-logo logo-unified" src="logo-unificado.png" loading="eager" decoding="async" alt="Balcão Agrícola | Amanhecer"></div>
                   <div class="header-store-container"><div class="store-text" id="cardStore">GARCIA | PATAIAS</div></div>
                 </div>
                 <div class="main-content">

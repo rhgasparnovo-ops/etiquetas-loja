@@ -1687,11 +1687,15 @@ function drawCode128(svg,text){
   }
   var qz=11, tw=bits.length+qz*2, ns="http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox","0 0 "+tw+" 72"); svg.setAttribute("preserveAspectRatio","none");
-  for(var m=0;m<bits.length;m++){
-    if(bits[m]!=="1") continue;
-    var r=document.createElementNS(ns,"rect");
-    r.setAttribute("x",m+qz); r.setAttribute("y",0); r.setAttribute("width",1); r.setAttribute("height",62); r.setAttribute("fill","black");
-    svg.appendChild(r);
+  svg.setAttribute("shape-rendering","crispEdges");
+  for(var m=0;m<bits.length;){
+    if(bits[m]==="1"){
+      var run=1; while(m+run<bits.length && bits[m+run]==="1") run++;
+      var r=document.createElementNS(ns,"rect");
+      r.setAttribute("x",m+qz); r.setAttribute("y",0); r.setAttribute("width",run); r.setAttribute("height",62); r.setAttribute("fill","#000000");
+      svg.appendChild(r);
+      m+=run;
+    } else { m++; }
   }
 }
 var ITF_PATTERNS={'0':"00110",'1':"10001",'2':"01001",'3':"11000",'4':"00101",'5':"10100",'6':"01100",'7':"00011",'8':"10010",'9':"01010"};
@@ -1703,9 +1707,18 @@ function drawITF14(svg,digits){
   bits+='1'.repeat(W)+'0'.repeat(N)+'1'.repeat(N);
   var qz=11,tw=bits.length+qz*2,ns="http://www.w3.org/2000/svg";
   svg.setAttribute("viewBox","0 0 "+tw+" 72"); svg.setAttribute("preserveAspectRatio","none");
-  for(var j=0;j<bits.length;j++){ if(bits[j]!=="1") continue; var r=document.createElementNS(ns,"rect"); r.setAttribute("x",j+qz); r.setAttribute("y",6); r.setAttribute("width",1); r.setAttribute("height",50); r.setAttribute("fill","black"); svg.appendChild(r); }
-  var bt=document.createElementNS(ns,"rect"); bt.setAttribute("x",qz); bt.setAttribute("y",0); bt.setAttribute("width",bits.length); bt.setAttribute("height",6); bt.setAttribute("fill","black"); svg.appendChild(bt);
-  var bb=document.createElementNS(ns,"rect"); bb.setAttribute("x",qz); bb.setAttribute("y",56); bb.setAttribute("width",bits.length); bb.setAttribute("height",6); bb.setAttribute("fill","black"); svg.appendChild(bb);
+  svg.setAttribute("shape-rendering","crispEdges");
+  for(var j=0;j<bits.length;){
+    if(bits[j]==="1"){
+      var run2=1; while(j+run2<bits.length && bits[j+run2]==="1") run2++;
+      var r=document.createElementNS(ns,"rect");
+      r.setAttribute("x",j+qz); r.setAttribute("y",6); r.setAttribute("width",run2); r.setAttribute("height",50); r.setAttribute("fill","#000000");
+      svg.appendChild(r);
+      j+=run2;
+    } else { j++; }
+  }
+  var bt=document.createElementNS(ns,"rect"); bt.setAttribute("x",qz); bt.setAttribute("y",0); bt.setAttribute("width",bits.length); bt.setAttribute("height",6); bt.setAttribute("fill","#000000"); svg.appendChild(bt);
+  var bb=document.createElementNS(ns,"rect"); bb.setAttribute("x",qz); bb.setAttribute("y",56); bb.setAttribute("width",bits.length); bb.setAttribute("height",6); bb.setAttribute("fill","#000000"); svg.appendChild(bb);
 }
 function drawBarcode(svg,value){
   if(!svg) return; svg.innerHTML="";

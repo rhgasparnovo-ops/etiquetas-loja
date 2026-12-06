@@ -134,6 +134,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .header{display:flex;justify-content:space-between;align-items:center;padding-bottom:1px;height:var(--header-h);flex-shrink:0;overflow:hidden;width:100%;border-bottom:1px solid #e2e8f0}
 .logo-wrapper-1,.logo-wrapper-2{width:28%;height:100%;display:flex;align-items:center;justify-content:flex-start;overflow:visible;min-width:0;flex-shrink:0}
 .logo-wrapper-2{justify-content:center}
+.logo-wrapper-unified{width:68%;height:100%;display:flex;align-items:center;justify-content:flex-start;overflow:hidden;min-width:0;flex-shrink:0}
+.logo-wrapper-unified img.logo-unified{height:92%;width:auto;max-width:100%;object-fit:contain;object-position:left center;display:block}
 .header-store-container{flex:1;text-align:right;overflow:hidden;margin-right:1mm;min-width:0}
 .brand-logo{max-width:100%;max-height:85%;width:auto;height:auto;object-fit:contain;display:block;flex-shrink:0}
 .store-text{font-size:clamp(6px,1.8cqw,10px);font-weight:800;text-transform:uppercase;color:#0f172a;line-height:1;letter-spacing:-.01em}
@@ -172,10 +174,10 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .svg-container svg{width:80%;height:100%;shape-rendering:crispEdges}
 .ean-text{font-family:monospace;font-size:clamp(5px,1.5cqw,8px);font-weight:bold;line-height:1;text-transform:uppercase}
 
-.footer-container{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px dashed #cbd5e1;padding-top:1px;height:11%;flex-shrink:0;overflow:hidden;gap:6px}
-.promo-text{font-size:clamp(6.5px,1.85cqw,10px);color:#64748b;font-weight:600;white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1;flex:0 0 auto}
-.print-date{font-size:clamp(7px,1.9cqw,10px);color:#64748b;white-space:nowrap;line-height:1;flex-shrink:0}
-.promo-dates{font-size:clamp(7px,1.9cqw,10px);color:#64748b;white-space:nowrap;line-height:1;flex-shrink:0;padding:0 3px;font-weight:600}
+.footer-container{display:flex;justify-content:space-between;align-items:center;width:100%;border-top:1px dashed #94a3b8;padding-top:1px;height:11%;flex-shrink:0;overflow:hidden;gap:6px}
+.promo-text{font-size:clamp(6.5px,1.85cqw,10px);color:#0f172a;font-weight:700;white-space:nowrap;overflow:visible;text-overflow:clip;line-height:1;flex:0 0 auto}
+.print-date{font-size:clamp(7px,1.9cqw,10px);color:#0f172a;font-weight:700;white-space:nowrap;line-height:1;flex-shrink:0}
+.promo-dates{font-size:clamp(7px,1.9cqw,10px);color:#0f172a;white-space:nowrap;line-height:1;flex-shrink:0;padding:0 3px;font-weight:700}
 .promo-dates:empty{display:none!important}
 .iva-text{font-size:clamp(7px,1.9cqw,10px);color:#0f172a;font-weight:900;white-space:nowrap;line-height:1;flex-shrink:0;padding:0 5px;text-transform:uppercase;display:inline-block}
 .iva-text:empty{display:none!important}
@@ -1326,12 +1328,20 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
   .pdf-imp-footer .btn{width:100%}
 }
 
+/* Logo unificado no cabeçalho do site e no ecrã de login */
+.hdr-logos img.logo-unified-hdr{height:38px!important;max-height:38px!important;max-width:250px!important;width:auto!important;object-fit:contain!important;background:transparent!important}
+@media (max-width:600px){
+  .hdr-logos img.logo-unified-hdr{height:26px!important;max-height:26px!important;max-width:170px!important}
+}
+.auth-lock-logos img.logo-unified-lock{height:44px!important;max-width:100%!important;width:auto!important;object-fit:contain!important}
+
 /* Códigos de barras sempre vetoriais nítidos sem tremer na impressão e PDF */
 .barcode-container svg,.barcode-container svg rect{shape-rendering:crispEdges!important}
 
 @media print{
   html,body{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;min-height:0!important;height:auto!important}
   #printZone,.print-page-wrapper,.print-sheet-amanhecer,.print-sheet-amanhecer-oficial,.print-page-generic-grid{background:#ffffff!important;background-color:#ffffff!important;box-shadow:none!important}
-  #printZone .label-card{box-shadow:none!important}
+  #printZone .label-card{box-shadow:none!important;-webkit-font-smoothing:subpixel-antialiased!important;text-rendering:geometricPrecision!important}
+  #printZone .promo-text,#printZone .print-date,#printZone .promo-dates,#printZone .iva-text{color:#000000!important}
   .auth-lock-screen{display:none!important}
 }
