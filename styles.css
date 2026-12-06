@@ -1267,7 +1267,9 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
 .team-del-btn{min-height:36px!important;padding:0 12px!important;border-radius:10px!important;background:#fef2f2!important;color:#b91c1c!important;border:1px solid #fecaca!important;font-size:12px!important;font-weight:800!important;cursor:pointer;flex-shrink:0}
 .team-del-btn:hover{background:#fee2e2!important}
 /* === IMPORTADOR PDF OFICIAL AMANHECER === */
-.pdf-imp-modal-card{max-width:860px!important;width:96vw!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.pdf-imp-modal-card{max-width:860px!important;width:96vw!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#ffffff!important;color:#0f172a!important;border-radius:20px!important;padding:18px 20px!important;box-shadow:0 24px 64px rgba(15,23,42,.32)!important;border:1px solid #e2e8f0!important}
+.pdf-imp-modal-card .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e2e8f0}
+.pdf-imp-modal-card .modal-head h3{margin:0;font-size:17px;font-weight:900;color:#0f172a}
 .pdf-imp-controls{display:flex;flex-direction:column;gap:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;flex-shrink:0}
 .pdf-imp-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pdf-imp-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
