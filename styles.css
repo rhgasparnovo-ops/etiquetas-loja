@@ -1266,14 +1266,25 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
 .team-del-btn{min-height:36px!important;padding:0 12px!important;border-radius:10px!important;background:#fef2f2!important;color:#b91c1c!important;border:1px solid #fecaca!important;font-size:12px!important;font-weight:800!important;cursor:pointer;flex-shrink:0}
 .team-del-btn:hover{background:#fee2e2!important}
 /* === IMPORTADOR PDF OFICIAL AMANHECER === */
-.pdf-imp-modal-card{max-width:860px!important;width:96vw!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#ffffff!important;color:#0f172a!important;border-radius:20px!important;padding:18px 20px!important;box-shadow:0 24px 64px rgba(15,23,42,.32)!important;border:1px solid #e2e8f0!important}
+.fila-import-bar{display:flex;width:100%;margin-bottom:4px}
+.fila-import-btn{width:100%;min-height:44px;justify-content:center;font-size:13.5px!important;white-space:normal!important;line-height:1.2;padding:8px 14px!important}
+@media (min-width:768px){
+  .fila-import-bar{justify-content:flex-end}
+  .fila-import-btn{width:auto}
+}
+.pdf-imp-modal-card{max-width:900px!important;width:96vw!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#ffffff!important;color:#0f172a!important;border-radius:20px!important;padding:18px 20px!important;box-shadow:0 24px 64px rgba(15,23,42,.32)!important;border:1px solid #e2e8f0!important}
 .pdf-imp-modal-card .modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #e2e8f0}
 .pdf-imp-modal-card .modal-head h3{margin:0;font-size:17px;font-weight:900;color:#0f172a}
 .pdf-imp-controls{display:flex;flex-direction:column;gap:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;flex-shrink:0}
-.pdf-imp-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdf-imp-selects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pdf-imp-selects-pro{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pdf-theme-row{display:flex;align-items:center;gap:6px}
+.pdf-theme-row select{flex:1;min-width:0}
+.pdf-color-picker{width:42px;height:42px;padding:3px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;cursor:pointer;flex-shrink:0}
 .pdf-imp-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .pdf-stat-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:700}
 .pdf-stat-pill.ok{background:#ecfdf5;color:#047857}
+.pdf-stat-pill.dep{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
 .pdf-stat-pill.warn{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
 .pdf-imp-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pdf-imp-toolbar input[type=search]{flex:1 1 200px;min-height:42px;padding:0 12px;border-radius:11px;border:1.5px solid #cbd5e1;font-size:14px}
@@ -1296,8 +1307,14 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
 .pdf-antes-input{width:100%;height:38px;padding:0 8px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:14px!important;font-weight:800;text-align:center;background:#fff}
 .pdf-antes-input.needs-fix{border-color:#f59e0b;background:#fffbeb}
 .pdf-imp-footer{display:flex;gap:10px;justify-content:flex-end;padding-top:10px;border-top:1px solid #e2e8f0;flex-shrink:0}
+@media (max-width:767px){
+  .pdf-imp-selects,.pdf-imp-selects-pro{grid-template-columns:1fr 1fr}
+  .pdf-imp-controls{max-height:46vh;overflow-y:auto}
+}
+@media (max-width:480px){
+  .pdf-imp-selects,.pdf-imp-selects-pro{grid-template-columns:1fr}
+}
 @media (max-width:600px){
-  .pdf-imp-selects{grid-template-columns:1fr}
   .pdf-imp-row{flex-wrap:wrap}
   .pdf-imp-antes{width:100%;flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px dashed #e2e8f0}
   .pdf-imp-antes-input{width:120px}

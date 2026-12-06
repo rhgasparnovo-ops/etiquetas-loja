@@ -391,7 +391,9 @@
         <div class="card">
           <div class="card-h">
             <div class="ic">🖨️</div><h3>Fila de Impressão</h3><span class="badge" id="queueBadge">0</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="importPdfFilaBtn" style="margin-left:auto">📄 Importar PDF Amanhecer</button>
+          </div>
+          <div class="fila-import-bar">
+            <button type="button" class="btn btn-ghost fila-import-btn" id="importPdfFilaBtn">📄 Importar PDF Oficial Amanhecer</button>
           </div>
           <div id="queueListContainer"><div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div></div>
         </div>
@@ -732,11 +734,19 @@
       <button id="pdfImpCloseBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
     </div>
     <div class="pdf-imp-controls">
-      <div class="pdf-imp-selects">
+      <div class="pdf-imp-selects pdf-imp-selects-pro">
+        <div class="fld">
+          <label for="pdfImpStore">Loja</label>
+          <select id="pdfImpStore">
+            <option value="GARCIA/PATAIAS" selected>GARCIA | PATAIAS</option>
+            <option value="GARCIA">GARCIA</option>
+            <option value="PATAIAS">PATAIAS</option>
+          </select>
+        </div>
         <div class="fld">
           <label for="pdfImpFormat">Formato das etiquetas</label>
           <select id="pdfImpFormat">
-            <option value="amanhecer" selected>⭐ Amanhecer · 70×38 mm (21/folha)</option>
+            <option value="amanhecer" selected>⭐ Amanhecer · 70×40 mm (picotado 21/folha)</option>
             <option value="50x30">🏷️ Mini · 50×30 mm</option>
             <option value="80x60">🆕 6×8 · 80×60 mm</option>
             <option value="90x45">🥩 Talho/Padaria · 90×45 mm</option>
@@ -752,16 +762,44 @@
           <select id="pdfImpStamp">
             <option value="EM FOLHETO" selected>EM FOLHETO</option>
             <option value="">Sem selo</option>
+            <option value="ANIVERSÁRIO">ANIVERSÁRIO</option>
+            <option value="PREÇO IMBATÍVEL">PREÇO IMBATÍVEL</option>
+            <option value="FIM DE SEMANA">FIM DE SEMANA</option>
             <option value="OPORTUNIDADE">OPORTUNIDADE</option>
             <option value="SUPER PREÇO">SUPER PREÇO</option>
             <option value="BAIXA PREÇO">BAIXA PREÇO</option>
             <option value="DESCONTO">DESCONTO</option>
-            <option value="ANIVERSÁRIO">ANIVERSÁRIO</option>
-            <option value="PREÇO IMBATÍVEL">PREÇO IMBATÍVEL</option>
-            <option value="FIM DE SEMANA">FIM DE SEMANA</option>
             <option value="NOVIDADE">NOVIDADE</option>
             <option value="FRESCO">FRESCO</option>
           </select>
+        </div>
+        <div class="fld">
+          <label for="pdfImpTemplate">Modelo / Design</label>
+          <select id="pdfImpTemplate">
+            <option value="classic" selected>🏷️ Padrão (Clássico limpo)</option>
+            <option value="circle">🔴 Bola Destaque</option>
+            <option value="starburst">💥 Estrela Promo</option>
+            <option value="square">⬛ Quadrado</option>
+            <option value="spotlight">🎯 Moldura Oferta</option>
+            <option value="ribbon">🎀 Faixa Loja</option>
+            <option value="fresh">🌿 Mercado Fresco</option>
+            <option value="bold">⚡ Cartaz Bicolor</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="pdfImpTheme">Cor / Tema</label>
+          <div class="pdf-theme-row">
+            <select id="pdfImpTheme">
+              <option value="classic" selected>🔴 Clássico Amanhecer</option>
+              <option value="promo-yellow">🟡 Promo Amarelo</option>
+              <option value="fresh-green">🟢 Frescos Verde</option>
+              <option value="ocean-blue">🔵 Destaque Azul</option>
+              <option value="warm-orange">🟠 Laranja</option>
+              <option value="gourmet-dark">⚫ Premium</option>
+              <option value="custom">🎨 Cor livre →</option>
+            </select>
+            <input type="color" id="pdfImpCustomColor" value="#c8102e" title="Cor livre personalizada" class="pdf-color-picker">
+          </div>
         </div>
       </div>
       <div id="pdfImpStats" class="pdf-imp-stats"></div>
