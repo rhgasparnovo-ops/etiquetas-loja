@@ -278,7 +278,7 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 }
 .label-card.layout-a4-poster .col-desc{
   order:1;width:100%;height:auto;flex:0 0 auto;align-items:center!important;text-align:center!important;
-  padding:0 2%;gap:3px;overflow:hidden;
+  padding:1mm 3mm;gap:4px;overflow:visible;
 }
 .label-card.layout-a4-poster .col-desc .product{justify-content:center!important;text-align:center!important;font-size:clamp(18px,8.5cqw,42px);line-height:1.04}
 .label-card.layout-a4-poster .col-desc .item-code{font-size:clamp(8px,2.8cqw,14px);margin-bottom:2px}
@@ -4001,7 +4001,7 @@ function applyPrintSizes(card,dims){
   card.classList.add('print-locked');
   if(card.classList.contains('layout-a4-poster')){
     var setA4 = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',mm.toFixed(2)+'mm','important'); }); };
-    setA4('.store-text',5.4); setA4('.item-code',4.0); setA4('.product',13.5); setA4('.unit-price-text',5.2);
+    setA4('.store-text',5.4); setA4('.item-code',5.0); setA4('.product',16.5); setA4('.unit-price-text',5.4);
     setA4('.price',30.0); setA4('.promo-tag',11.5); setA4('.old-price',10.0); setA4('.promo-stamp',7.2);
     setA4('.extra-unit',4.8); setA4('.fruit-full-bar',5.2); setA4('.ean-text',3.8);
     setA4('.promo-text',4.0); setA4('.print-date',4.0); setA4('.promo-dates',4.0); setA4('.iva-text',4.0);
@@ -4236,20 +4236,28 @@ function fitPrintCardClean(card){
     var unitEl = colDesc ? colDesc.querySelector('.unit-price-text') : null;
     var extraEl = colDesc ? colDesc.querySelector('.extra-unit') : null;
     if(colDesc && _vis(colDesc)){
-      var descOverflows = function(){
-        if(colDesc.scrollHeight > colDesc.clientHeight + 0.8 || colDesc.scrollWidth > colDesc.clientWidth + 0.8) return true;
-        if(_overflow(colDesc) || _overflowX(colDesc)) return true;
-        return false;
-      };
-      var g2 = 0;
-      while(g2 < 35 && descOverflows()){
-        var anyD = false;
-        if(shrinkEl(prodEl, 0.91, 5.0)) anyD = true;
-        if(shrinkEl(unitEl, 0.91, 4.5)) anyD = true;
-        if(shrinkEl(extraEl, 0.91, 4.5)) anyD = true;
-        if(shrinkEl(codeEl, 0.92, 4.5)) anyD = true;
-        if(!anyD) break;
-        g2++; void colDesc.offsetHeight;
+      if(card.classList.contains('layout-a4-poster')){
+        var gA4 = 0;
+        while(gA4 < 20 && prodEl && (prodEl.scrollWidth > colDesc.clientWidth + 2 || colDesc.scrollWidth > colDesc.clientWidth + 2)){
+          if(!shrinkEl(prodEl, 0.93, 18.0)) break;
+          gA4++; void colDesc.offsetHeight;
+        }
+      } else {
+        var descOverflows = function(){
+          if(colDesc.scrollHeight > colDesc.clientHeight + 0.8 || colDesc.scrollWidth > colDesc.clientWidth + 0.8) return true;
+          if(_overflow(colDesc) || _overflowX(colDesc)) return true;
+          return false;
+        };
+        var g2 = 0;
+        while(g2 < 35 && descOverflows()){
+          var anyD = false;
+          if(shrinkEl(prodEl, 0.91, 5.0)) anyD = true;
+          if(shrinkEl(unitEl, 0.91, 4.5)) anyD = true;
+          if(shrinkEl(extraEl, 0.91, 4.5)) anyD = true;
+          if(shrinkEl(codeEl, 0.92, 4.5)) anyD = true;
+          if(!anyD) break;
+          g2++; void colDesc.offsetHeight;
+        }
       }
     }
 
