@@ -36,7 +36,7 @@
       });
     }).catch(function(){});
   }
-  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v5'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
+  if('caches' in window){ caches.keys().then(function(ks){ ks.forEach(function(k){ if(k!=='balcao-v6'){ try{caches.delete(k);}catch(e){} } }); }).catch(function(){}); }
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
