@@ -82,8 +82,8 @@
     var mIva = fullText.match(/IVA:\s*(\d{1,2})\s*%/i);
     var iva = mIva ? mIva[1] : "23";
 
-    // 3. Depósito (+0,10 € DEPÓSITO)
-    var hasDeposit = /0[.,]10\s*€?\s*DEP[ÓO]SITO/i.test(fullText);
+    // 3. Depósito (+0,10 € DEPÓSITO ou código SDR no nome -> sempre "Acresce 0,10 € Volta")
+    var hasDepositText = /(?:0[.,]10\s*€?\s*DEP[ÓO]SITO|\bDEP[ÓO]SITO\b)/i.test(fullText);
 
     // 4. Preço "Antes"
     var oldPriceNum = null;
@@ -186,6 +186,9 @@
     product = product.replace(/\s+\d\s+\d{6}\s+\d{6}$/, "").trim();
 
     if (!product || priceNum === null) return null;
+
+    // Deteção dupla e infalível de Taxa Volta: "+0,10 € DEPÓSITO" OU "SDR" no nome (ex: 50CSDR, 1L SDR, 1,5L SDR, 2L SDR, 33C SDR)
+    var hasDeposit = hasDepositText || /\bSDR\b|\d+C\s*SDR|\d+[.,]?\d*\s*L\s*SDR|50CSDR/i.test(product);
 
     // 9. Calcular capacity & capacityUnit para o preço/unidade ficar exato na etiqueta
     var capacityUnit = "un";
@@ -343,16 +346,18 @@
 
   function updateSummary() {
     var total = _items.length;
-    var sel = 0, warn = 0;
+    var sel = 0, warn = 0, dep = 0;
     _items.forEach(function (it) {
       if (it.selected) sel++;
       if (it.missingBefore || it.invalidBefore) warn++;
+      if (it.depositFee) dep++;
     });
     var elStats = document.getElementById("pdfImpStats");
     if (elStats) {
       elStats.innerHTML =
         '<span class="pdf-stat-pill">📄 <strong>' + total + '</strong> lidas</span>' +
         '<span class="pdf-stat-pill ok">☑️ <strong>' + sel + '</strong> selecionadas</span>' +
+        (dep > 0 ? '<span class="pdf-stat-pill dep">♻️ <strong>' + dep + '</strong> Taxa Volta</span>' : '') +
         (warn > 0 ? '<span class="pdf-stat-pill warn">⚠️ <strong>' + warn + '</strong> sem "Antes"</span>' : '<span class="pdf-stat-pill ok">✅ Todas com "Antes"</span>');
     }
     var btnWarn = document.getElementById("pdfImpFilterWarn");
@@ -396,7 +401,7 @@
               (it.unitHint ? '<span class="pdf-meta-chip">' + esc(it.unitHint) + '</span>' : '') +
               '<span class="pdf-meta-chip">IVA ' + esc(it.iva) + '%</span>' +
               (it.ean ? '<span class="pdf-meta-chip">' + esc(it.ean) + '</span>' : '') +
-              (it.depositFee ? '<span class="pdf-meta-chip dep">+0,10€ Volta</span>' : '') +
+              (it.depositFee ? '<span class="pdf-meta-chip dep">♻️ Acresce 0,10 € Volta</span>' : '') +
               warnTag +
             '</div>' +
           '</div>' +
@@ -414,6 +419,10 @@
   }
 
   function openModal() {
+    // Sincronizar loja inicial com a loja atualmente selecionada no editor
+    var curStore = document.getElementById("store");
+    var impStore = document.getElementById("pdfImpStore");
+    if (curStore && impStore && curStore.value) impStore.value = curStore.value;
     var m = document.getElementById("pdfImportModal");
     if (m) m.classList.add("show");
   }
@@ -425,9 +434,17 @@
   function sendToQueue() {
     var fmtSel = document.getElementById("pdfImpFormat");
     var stampSel = document.getElementById("pdfImpStamp");
+    var storeSel = document.getElementById("pdfImpStore");
+    var themeSel = document.getElementById("pdfImpTheme");
+    var tplSel = document.getElementById("pdfImpTemplate");
+    var customColorEl = document.getElementById("pdfImpCustomColor");
+
     var formato = (fmtSel && fmtSel.value) || "amanhecer";
     var stamp = stampSel ? stampSel.value : "EM FOLHETO";
-    var storeVal = (document.getElementById("store") && document.getElementById("store").value) || "GARCIA/PATAIAS";
+    var storeVal = (storeSel && storeSel.value) || (document.getElementById("store") && document.getElementById("store").value) || "GARCIA/PATAIAS";
+    var themeVal = (themeSel && themeSel.value) || "classic";
+    var tplVal = (tplSel && tplSel.value) || "classic";
+    var customColorVal = (customColorEl && customColorEl.value) || "#c8102e";
 
     var chosen = _items.filter(function (it) { return it.selected; });
     if (!chosen.length) return;
@@ -462,15 +479,15 @@
         presetSizes: formato,
         formato: formato,
         customWidth: "70",
-        customHeight: "38",
+        customHeight: "40",
         orientation: "horizontal",
         originalPhoto: "",
         processedPhoto: "",
         fotoId: "",
         fotoUrl: "",
-        labelTheme: "classic",
-        labelCustomColor: "#c8102e",
-        labelTemplate: "classic",
+        labelTheme: themeVal,
+        labelCustomColor: customColorVal,
+        labelTemplate: tplVal,
         labelStamp: stamp
       };
       if (typeof printQueue !== "undefined" && Array.isArray(printQueue)) {
