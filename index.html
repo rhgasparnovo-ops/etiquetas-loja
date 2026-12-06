@@ -1181,6 +1181,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
               <option value="" selected>Nenhuma</option>
               <option value="consumir">Consumir de preferência antes de…</option>
               <option value="validade">Aproximação do prazo de validade…</option>
+              <option value="expirada">Validade expirada — consumir de preferência antes de…</option>
               <option value="danificado">Embalagem danificada</option>
             </select>
           </div>
@@ -2050,9 +2051,10 @@ function getInfoExtraText(){
   if(tipo==="consumir"){ var d=document.getElementById("infoExtraData").value; return "CONSUMIR DE PREFERÊNCIA ANTES DE "+(d?formatDatePT(d):"__/__/____"); }
   if(tipo==="danificado") return "ARTIGO COM EMBALAGEM DANIFICADA";
   if(tipo==="validade"){ var d2=document.getElementById("infoExtraData").value; return "APROXIMAÇÃO PRAZO DE VALIDADE "+(d2?formatDatePT(d2):"__/__/____"); }
+  if(tipo==="expirada"){ var d3=document.getElementById("infoExtraData").value; return "VALIDADE EXPIRADA — CONSUMIR DE PREFERÊNCIA ANTES DE "+(d3?formatDatePT(d3):"__/__/____"); }
   return "";
 }
-function updateInfoExtraVisibility(){ var el=document.getElementById("infoExtraTipo"); if(!el) return; var t=el.value; var df=document.getElementById("infoExtraDataField"); var nd=(t==="consumir"||t==="validade"); if(df) df.style.display=nd?"flex":"none"; }
+function updateInfoExtraVisibility(){ var el=document.getElementById("infoExtraTipo"); if(!el) return; var t=el.value; var df=document.getElementById("infoExtraDataField"); var nd=(t==="consumir"||t==="validade"||t==="expirada"); if(df) df.style.display=nd?"flex":"none"; }
 function normalizarProdutoParaFila(p){
   if(!p) return p;
   var o = Object.assign({},p);
@@ -4236,7 +4238,7 @@ function populateClone(clone, d){
   var ivaEl = clone.querySelector('.iva-text');
   if(ivaEl){ var iv = normIvaClient(d.iva || ''); if(iv){ ivaEl.textContent = "IVA INCL. " + iv + "%"; ivaEl.style.display = ''; } else { ivaEl.textContent = ''; ivaEl.style.display = 'none'; } }
   var eu = clone.querySelector('.extra-unit');
-  if(eu){ var txt = ''; if(d.infoExtraTipo === 'consumir' && d.infoExtraData) txt = "CONSUMIR DE PREFERÊNCIA ANTES DE " + formatDatePT(d.infoExtraData); else if(d.infoExtraTipo === 'validade' && d.infoExtraData) txt = "APROXIMAÇÃO PRAZO DE VALIDADE " + formatDatePT(d.infoExtraData); else if(d.infoExtraTipo === 'danificado') txt = "ARTIGO COM EMBALAGEM DANIFICADA"; if(txt){ eu.style.display = 'block'; eu.textContent = txt; } else { eu.style.display = 'none'; eu.textContent = ''; } }
+  if(eu){ var txt = ''; if(d.infoExtraTipo === 'consumir' && d.infoExtraData) txt = "CONSUMIR DE PREFERÊNCIA ANTES DE " + formatDatePT(d.infoExtraData); else if(d.infoExtraTipo === 'validade' && d.infoExtraData) txt = "APROXIMAÇÃO PRAZO DE VALIDADE " + formatDatePT(d.infoExtraData); else if(d.infoExtraTipo === 'expirada' && d.infoExtraData) txt = "VALIDADE EXPIRADA — CONSUMIR DE PREFERÊNCIA ANTES DE " + formatDatePT(d.infoExtraData); else if(d.infoExtraTipo === 'danificado') txt = "ARTIGO COM EMBALAGEM DANIFICADA"; if(txt){ eu.style.display = 'block'; eu.textContent = txt; } else { eu.style.display = 'none'; eu.textContent = ''; } }
   var imgBox = clone.querySelector('.col-image'); var img = imgBox ? imgBox.querySelector('img') : null;
   var photo = d.processedPhoto || d.originalPhoto || d.fotoUrl;
   if(photo && !clone.classList.contains('size-tiny') && imgBox && img){ clone.classList.add('has-image'); imgBox.classList.add('show'); img.src = photo; }
