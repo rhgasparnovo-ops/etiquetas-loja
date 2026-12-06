@@ -209,7 +209,7 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .deposit-row{display:none;justify-content:center;align-items:center;width:100%;padding:1px 0 0;line-height:1}
 .deposit-row.show{display:flex}
 .deposit-box{display:inline-block;font-size:clamp(5.5px,1.8cqw,9px);color:#b91c1c;background:linear-gradient(180deg,#fff5f5,#fee2e2);border:1px solid #fca5a5;padding:1px 7px;border-radius:4px;font-weight:900;line-height:1.2;text-align:center;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-.fruit-full-bar{width:100%;display:none;text-align:center;white-space:normal;word-break:break-word;overflow-wrap:anywhere;overflow:hidden;line-height:1.08;font-weight:900;color:#084298;text-transform:uppercase;font-size:clamp(8px,2.5cqw,14px);margin:1px 0;flex-shrink:0;max-height:22%}
+.fruit-full-bar{width:100%;display:none;text-align:center;white-space:normal;word-break:break-word;overflow-wrap:anywhere;overflow:hidden;line-height:1.05;font-weight:800;color:#084298;text-transform:uppercase;font-size:clamp(7px,2.15cqw,12px);margin:1px 0;flex-shrink:0;max-height:14%}
 .barcode-container{display:none;flex-direction:column;justify-content:center;align-items:center;width:100%;height:18%;min-height:0;flex-shrink:0;overflow:hidden}
 .barcode-container.show{display:flex!important}
 .svg-container{width:100%;height:72%;display:flex;justify-content:center;overflow:hidden}
@@ -3966,7 +3966,7 @@ function applyPrintSizes(card,dims){
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
   set('.store-text',2.7); set('.item-code',1.9); set('.product',3.3); set('.unit-price-text',2.2);
   set('.price',8.4); set('.promo-tag',4.2); set('.old-price',3.8); set('.promo-stamp',2.65);
-  set('.extra-unit',2.1); set('.fruit-full-bar',2.95); set('.ean-text',1.8);
+  set('.extra-unit',2.1); set('.fruit-full-bar',2.55); set('.ean-text',1.8);
   set('.promo-text',2.2); set('.print-date',2.2); set('.promo-dates',2.2); set('.iva-text',2.2);
   var fpEsc = escala * 0.82;
   var setFp = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*fpEsc).toFixed(3)+'mm','important'); }); };
