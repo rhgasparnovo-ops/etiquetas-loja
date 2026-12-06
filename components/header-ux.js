@@ -263,3 +263,115 @@
     setTimeout(syncPriceValidState, 400);
   }
 })();
+
+
+/* === ECRÃ FECHADO (LOCK SCREEN) + GESTÃO DE EQUIPA AUTORIZADA === */
+(function () {
+  "use strict";
+
+  var lockBtn = document.getElementById("lockGoogleLoginBtn");
+  if (lockBtn) {
+    lockBtn.addEventListener("click", function () {
+      if (lockBtn.classList.contains("is-loading")) return;
+      lockBtn.classList.add("is-loading");
+      lockBtn.disabled = true;
+      var t = lockBtn.querySelector(".g-btn-text");
+      if (t) t.textContent = "A entrar…";
+      var errEl = document.getElementById("lockErrorMsg");
+      if (errEl) { errEl.style.display = "none"; errEl.textContent = ""; }
+      if (typeof iniciarLoginGoogleReal === "function") iniciarLoginGoogleReal();
+      setTimeout(function () {
+        if (lockBtn.classList.contains("is-loading")) {
+          lockBtn.classList.remove("is-loading");
+          lockBtn.disabled = false;
+          if (t) t.textContent = "Continuar com Google";
+        }
+      }, 15000);
+    });
+  }
+
+  function renderTeamUsers(list) {
+    var box = document.getElementById("teamUsersList");
+    if (!box) return;
+    if (!Array.isArray(list) || !list.length) {
+      box.innerHTML = '<div class="empty-msg" style="padding:12px">Sem utilizadores carregados.</div>';
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    list.forEach(function (u) {
+      var row = document.createElement("div");
+      row.className = "team-user-row";
+      var safeEmail = String(u.email || "").replace(/</g, "&lt;");
+      var safeName = String(u.nome || (u.admin ? "Administrador Loja" : "Colaborador")).replace(/</g, "&lt;");
+      row.innerHTML =
+        '<div class="team-user-info"><span class="team-user-email">' + safeEmail + '</span><span class="team-user-name">' + safeName + '</span></div>' +
+        (u.admin
+          ? '<span class="team-admin-pill">✓ Admin</span>'
+          : '<button type="button" class="team-del-btn" data-del-email="' + safeEmail + '">🗑️ Remover</button>');
+      var del = row.querySelector(".team-del-btn");
+      if (del) {
+        del.addEventListener("click", async function () {
+          var ok = typeof confirmDialog === "function"
+            ? await confirmDialog("Remover o acesso de " + u.email + "?", "Remover colaborador")
+            : window.confirm("Remover o acesso de " + u.email + "?");
+          if (!ok) return;
+          del.disabled = true; del.textContent = "⏳…";
+          try {
+            var r = await api("removerUtilizador", { alvoEmail: u.email });
+            renderTeamUsers(r && r.utilizadores ? r.utilizadores : []);
+            if (typeof toast === "function") toast("Acesso removido: " + u.email, "success", 3200);
+          } catch (e) {
+            if (typeof toast === "function") toast("Erro: " + e.message, "error", 4500);
+            del.disabled = false; del.textContent = "🗑️ Remover";
+          }
+        });
+      }
+      frag.appendChild(row);
+    });
+    box.innerHTML = "";
+    box.appendChild(frag);
+  }
+
+  async function carregarEquipa() {
+    var box = document.getElementById("teamUsersList");
+    if (!box || typeof getStoredToken !== "function" || !getStoredToken()) return;
+    try {
+      var list = await api("listarUtilizadores", {});
+      renderTeamUsers(list);
+    } catch (e) {
+      box.innerHTML = '<div class="empty-msg" style="padding:12px">Não foi possível carregar a lista (' + String(e.message || "").replace(/</g, "&lt;") + ').</div>';
+    }
+  }
+
+  var addBtn = document.getElementById("addUserBtn");
+  var inpEmail = document.getElementById("newUserEmail");
+  var inpName = document.getElementById("newUserName");
+  if (addBtn && inpEmail) {
+    addBtn.addEventListener("click", async function () {
+      var em = (inpEmail.value || "").trim().toLowerCase();
+      var nm = (inpName && inpName.value || "").trim();
+      if (!em || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+        if (typeof toast === "function") toast("Introduza um email Google válido.", "warning");
+        inpEmail.focus();
+        return;
+      }
+      var orig = addBtn.textContent;
+      addBtn.disabled = true; addBtn.textContent = "⏳…";
+      try {
+        var r = await api("adicionarUtilizador", { novoEmail: em, nome: nm });
+        inpEmail.value = ""; if (inpName) inpName.value = "";
+        renderTeamUsers(r && r.utilizadores ? r.utilizadores : []);
+        if (typeof toast === "function") toast("✓ Email autorizado: " + em, "success", 3500);
+      } catch (e) {
+        if (typeof toast === "function") toast("Erro ao autorizar: " + e.message, "error", 5000);
+      } finally {
+        addBtn.disabled = false; addBtn.textContent = orig;
+      }
+    });
+  }
+
+  // Carregar lista de equipa automaticamente quando abre a vista Mais
+  new MutationObserver(function () {
+    if (document.body.dataset.view === "mais") carregarEquipa();
+  }).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
+})();
