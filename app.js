@@ -2947,7 +2947,7 @@ function populateClone(clone, d){
   applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e', d.labelTemplate || 'classic', d.labelStamp || '');
   if(isFPitem) clone.classList.add('layout-fruit-promo'); else clone.classList.remove('layout-fruit-promo');
   clone.classList.toggle('layout-a4-poster', frItem === 'A4');
-  var st = clone.querySelector('.store-text'); if(st) st.textContent = displayStore(d.store || "GARCIA/PATAIAS");
+  var st = clone.querySelector('.store-text'); if(st){ st.textContent = displayStore(d.store || "GARCIA/PATAIAS"); st.style.setProperty('white-space','nowrap','important'); if(st.parentElement){ st.parentElement.style.setProperty('white-space','nowrap','important'); st.parentElement.style.setProperty('flex','0 0 auto','important'); } }
   var prod = clone.querySelector('.product'); if(prod) setProductText(prod, String(d.product||'').toUpperCase() || 'NOME DO PRODUTO');
   var codeEl = clone.querySelector('.item-code');
   if(codeEl){ if(d.internalCode){ codeEl.style.display = 'block'; codeEl.textContent = String(d.internalCode).toUpperCase(); } else { codeEl.style.display = 'none'; codeEl.textContent = ''; } }
