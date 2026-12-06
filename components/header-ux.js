@@ -17,30 +17,12 @@
     try { if (navigator.vibrate) navigator.vibrate(ms || 18); } catch (e) {}
   }
 
-  /* 1. MODO BALCÃO (+30%) */
-  var balcaoBtn = document.getElementById("balcaoModeBtn");
-
-  function applyModes() {
-    var isBalcao = false;
-    try {
-      localStorage.removeItem(DARK_KEY);
-      isBalcao = localStorage.getItem(BALCAO_KEY) === "1";
-    } catch (e) {}
-    document.body.classList.remove("mode-dark");
-    document.body.classList.toggle("mode-balcao", isBalcao);
-    if (balcaoBtn) balcaoBtn.classList.toggle("active", isBalcao);
-  }
-  applyModes();
-
-  if (balcaoBtn) {
-    balcaoBtn.addEventListener("click", function () {
-      var next = !document.body.classList.contains("mode-balcao");
-      try { localStorage.setItem(BALCAO_KEY, next ? "1" : "0"); } catch (e) {}
-      applyModes();
-      vibrate(15);
-      if (typeof toast === "function") toast(next ? "Modo Balcão ativado (+30%)" : "Modo Balcão desativado", "info", 2200);
-    });
-  }
+  /* 1. LIMPAR MODOS ANTIGOS */
+  try {
+    localStorage.removeItem(DARK_KEY);
+    localStorage.removeItem(BALCAO_KEY);
+  } catch (e) {}
+  document.body.classList.remove("mode-dark", "mode-balcao");
 
   /* 2. BANNER OFFLINE */
   var offlineBanner = document.getElementById("offlineBanner");
