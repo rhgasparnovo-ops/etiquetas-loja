@@ -1,5 +1,5 @@
-const CACHE = 'balcao-v2';
-const URLS = ['./', './index.html', './manifest.json'];
+const CACHE = 'balcao-v3';
+const URLS = ['./', './index.html', './manifest.json', './logo-balcao.jpg', './logo-amanhecer.png'];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -20,10 +20,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
 
-  // Não interceptar API/Google/CDNs externas
   if (/workers\.dev|accounts\.google|googleapis|googleusercontent|gstatic|jsdelivr|unpkg|cdnjs/.test(url)) return;
 
-  // Network-first: tenta sempre a rede; só usa cache se offline/erro
   e.respondWith(
     fetch(e.request, { cache: 'no-store' })
       .then(net => {
