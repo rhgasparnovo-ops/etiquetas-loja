@@ -439,7 +439,7 @@
     var tplSel = document.getElementById("pdfImpTemplate");
     var customColorEl = document.getElementById("pdfImpCustomColor");
 
-    var formato = (fmtSel && fmtSel.value) || "amanhecer";
+    var formato = (fmtSel && fmtSel.value) || "amanhecer_oficial";
     var stamp = stampSel ? stampSel.value : "EM FOLHETO";
     var storeVal = (storeSel && storeSel.value) || (document.getElementById("store") && document.getElementById("store").value) || "GARCIA/PATAIAS";
     var themeVal = (themeSel && themeSel.value) || "classic";
