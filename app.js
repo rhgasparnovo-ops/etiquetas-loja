@@ -2532,19 +2532,22 @@ function autoFitFooterText(card){
   els.forEach(function(el){ if(!el.textContent || !el.textContent.trim()) el.style.display = "none"; });
   void footer.offsetHeight;
   var fw = footer.clientWidth; if(!fw) return;
-  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += Math.max(el.scrollWidth, el.getBoundingClientRect().width); n++; }); t += 6 * Math.max(0, n - 1); return Math.max(t, footer.scrollWidth); }
+  var isPrintCard = card.id !== 'mainLabelCard';
+  var gapPx = isPrintCard ? 6 : 2;
+  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += isPrintCard ? Math.max(el.scrollWidth, el.getBoundingClientRect().width) : el.scrollWidth; n++; }); t += gapPx * Math.max(0, n - 1); return isPrintCard ? Math.max(t, footer.scrollWidth) : t; }
   var needed = totalWidth();
-  var targetW = fw * 0.89;
-  if(needed <= targetW && footer.scrollWidth <= fw - 2) return;
+  var targetW = isPrintCard ? (fw * 0.89) : (fw * 0.98);
+  if(needed <= targetW && (!isPrintCard || footer.scrollWidth <= fw - 2)) return;
   var ratio = targetW / Math.max(needed, 1); var baseSize = 0;
   els.forEach(function(el){ if(el.style.display === "none") return; var s = parseFloat(getComputedStyle(el).fontSize) || 0; if(s > baseSize) baseSize = s; });
   if(!baseSize) return;
-  var newSize = Math.max(2.8, baseSize * ratio);
+  var minSz = isPrintCard ? 2.8 : 5.5;
+  var newSize = Math.max(minSz, baseSize * ratio);
   els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
   void footer.offsetHeight;
   var tries = 0;
-  while((totalWidth() > targetW || footer.scrollWidth > fw - 2) && newSize > 2.8 && tries < 18){
-    newSize = Math.max(2.8, newSize * 0.93);
+  while((totalWidth() > targetW || (isPrintCard && footer.scrollWidth > fw - 2)) && newSize > minSz && tries < 18){
+    newSize = Math.max(minSz, newSize * 0.93);
     els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
     void footer.offsetHeight;
     tries++;
