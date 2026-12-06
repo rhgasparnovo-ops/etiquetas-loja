@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Etiquetas de Preços",
+  "name": "Etiquetas - Balcão Agrícola",
   "short_name": "Etiquetas",
-  "description": "Sistema profissional de impressão de etiquetas de preços",
+  "description": "PWA profissional para criação e impressão de etiquetas de preços em loja — Balcão Agrícola / Amanhecer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -13,10 +13,26 @@
   "lang": "pt-PT",
   "dir": "ltr",
   "prefer_related_applications": false,
-  "categories": ["business", "productivity"],
+  "categories": ["business", "productivity", "shopping"],
   "icons": [
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nova Etiqueta",
+      "short_name": "Criar",
+      "description": "Criar ou editar uma etiqueta de preço",
+      "url": "./#editor",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Fila de Impressão",
+      "short_name": "Imprimir",
+      "description": "Abrir fila pronta para imprimir ou gerar PDF",
+      "url": "./#fila",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
   ]
 }

@@ -1,5 +1,19 @@
-const CACHE = 'balcao-v6';
-const URLS = ['./', './index.html', './manifest.json', './logo-balcao.png', './logo-amanhecer.png'];
+const CACHE = 'balcao-v7';
+const URLS = [
+  './',
+  './index.html',
+  './styles.css',
+  './app.js',
+  './components/header-ux.js',
+  './components/drive-tools.js',
+  './components/image-manager.js',
+  './manifest.json',
+  './logo-balcao.png',
+  './logo-amanhecer.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
+];
 
 self.addEventListener('install', e => {
   self.skipWaiting();
@@ -20,10 +34,11 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
 
+  // Nunca intercetar chamadas de API, autenticação Google ou CDNs externas
   if (/workers\.dev|accounts\.google|googleapis|googleusercontent|gstatic|jsdelivr|unpkg|cdnjs/.test(url)) return;
 
   e.respondWith(
-    fetch(e.request, { cache: 'no-store' })
+    fetch(e.request, { cache: 'no-cache' })
       .then(net => {
         if (net && net.status === 200 && net.type === 'basic') {
           const clone = net.clone();
