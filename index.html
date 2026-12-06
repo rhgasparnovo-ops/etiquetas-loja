@@ -181,8 +181,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .header-store-container{flex:1;text-align:right;overflow:hidden;margin-right:1mm;min-width:0}
 .brand-logo{max-width:100%;max-height:85%;width:auto;height:auto;object-fit:contain;display:block;flex-shrink:0}
 .store-text{font-size:clamp(6px,1.8cqw,10px);font-weight:800;text-transform:uppercase;color:#0f172a;line-height:1;letter-spacing:-.01em}
-.main-content{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);align-items:center!important;width:100%;flex:1 1 auto;gap:var(--gap-main);overflow:hidden;margin:1px 0;min-height:0}
-.label-card:not(.has-image) .main-content{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important}
+.main-content{display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.95fr);align-items:center!important;width:100%;flex:1 1 auto;gap:var(--gap-main);overflow:hidden;margin:1px 0;min-height:0}
+.label-card:not(.has-image) .main-content{grid-template-columns:minmax(0,1.25fr) minmax(0,1.15fr)!important}
 .label-card.layout-fruit-promo .main-content{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
 .label-card:not(.has-image) .col-image{display:none!important}
 .col-desc{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;height:100%;overflow:hidden;gap:1px;padding-left:1px;overflow-wrap:anywhere;word-break:break-word}
@@ -204,8 +204,8 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .old-price .op-text{display:inline-block;position:relative;z-index:1}
 .old-price .op-line{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
 .promo-tag{display:inline-block;font-size:clamp(11px,3.6cqw,20px);font-weight:900;color:#fff;background:linear-gradient(135deg,#e6193b 0%,#c8102e 100%);border-radius:6px;line-height:1;padding:3px 9px;white-space:nowrap;text-shadow:0 1px 1.5px rgba(0,0,0,.18);font-variant-numeric:tabular-nums}
-.price{font-size:clamp(15px,7cqw,42px);font-weight:900;color:#000;line-height:1;white-space:nowrap;display:inline-flex;align-items:baseline;justify-content:center;gap:.08em;font-variant-numeric:tabular-nums}
-.price .unit-inline{font-size:.42em;font-weight:800;color:#334155}
+.price{font-size:clamp(22px,10.2cqw,56px);font-weight:900;color:#000;line-height:.96;letter-spacing:-.03em;white-space:nowrap;display:inline-flex;align-items:baseline;justify-content:center;gap:.06em;font-variant-numeric:tabular-nums}
+.price .unit-inline{font-size:.34em;font-weight:800;color:#334155;letter-spacing:0}
 .deposit-row{display:none;justify-content:center;align-items:center;width:100%;padding:1px 0 0;line-height:1}
 .deposit-row.show{display:flex}
 .deposit-box{display:inline-block;font-size:clamp(5.5px,1.8cqw,9px);color:#b91c1c;background:linear-gradient(180deg,#fff5f5,#fee2e2);border:1px solid #fca5a5;padding:1px 7px;border-radius:4px;font-weight:900;line-height:1.2;text-align:center;max-width:100%;overflow-wrap:anywhere;word-break:break-word}
@@ -277,14 +277,19 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .floating-preview.ready{opacity:1;transform:scale(1);pointer-events:auto}
 .floating-preview svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
-.floating-print,.floating-clear{position:fixed;right:calc(14px + var(--safe-r));z-index:8600;width:56px;height:56px;border-radius:50%;display:none;align-items:center;justify-content:center;border:none;cursor:pointer;transition:transform .15s}
+.floating-print,.floating-pdf,.floating-clear{position:fixed;right:calc(14px + var(--safe-r));z-index:8600;width:56px;height:56px;border-radius:50%;display:none;align-items:center;justify-content:center;border:none;cursor:pointer;transition:transform .15s}
 .floating-print{bottom:calc(150px + var(--safe-b));background:var(--brand-grad);color:#fff;box-shadow:0 10px 28px rgba(200,16,46,.38)}
 .floating-print:active{transform:scale(.93)}
 .floating-print svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.floating-clear{bottom:calc(216px + var(--safe-b));background:#fff;color:#dc2626;border:1.5px solid #fecaca;box-shadow:0 10px 28px rgba(220,38,38,.2)}
+.floating-pdf{bottom:calc(216px + var(--safe-b));background:linear-gradient(135deg,#10b981,#059669);color:#fff;box-shadow:0 10px 28px rgba(16,185,129,.34)}
+.floating-pdf:active{transform:scale(.93)}
+.floating-pdf:disabled{opacity:.6;cursor:wait}
+.floating-pdf svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.floating-clear{bottom:calc(282px + var(--safe-b));background:#fff;color:#dc2626;border:1.5px solid #fecaca;box-shadow:0 10px 28px rgba(220,38,38,.2)}
 .floating-clear:active{transform:scale(.93)}
 .floating-clear svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 body[data-view="fila"] .floating-print,
+body[data-view="fila"] .floating-pdf,
 body[data-view="fila"] .floating-clear{display:flex}
 
 .global-status{position:fixed;top:calc(76px + var(--safe-t));left:50%;transform:translateX(-50%);z-index:9000;display:none;align-items:center;gap:10px;padding:10px 16px;max-width:calc(100vw - 28px);background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:var(--r-pill);box-shadow:0 12px 32px rgba(15,23,42,.14);font-size:12.5px;font-weight:700;color:var(--ink-2);opacity:0;pointer-events:none;transition:opacity .26s,transform .26s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -432,7 +437,7 @@ body[data-view="fila"] .floating-clear{display:flex}
 @media print{
   @page{size:A4 portrait;margin:6mm!important}
   html,body{background:#fff!important;background-image:none!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  .app-header,.main,.bnav,.floating-preview,.floating-print,.floating-clear,.global-status,.global-tooltip,.toast-container,.pro-print-overlay,.modal,.confirm-overlay,.name-modal,.email-modal,.install-modal,.preview-modal,.choice-modal{display:none!important}
+  .app-header,.main,.bnav,.floating-preview,.floating-print,.floating-pdf,.floating-clear,.global-status,.global-tooltip,.toast-container,.pro-print-overlay,.modal,.confirm-overlay,.name-modal,.email-modal,.install-modal,.preview-modal,.choice-modal{display:none!important}
   #printZone{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;background:#fff!important}
   #printZone,#printZone *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
   #printZone .label-card{transform:none!important;background:#fff!important;border:1px dashed #999!important;margin:0!important;box-sizing:border-box!important;page-break-inside:avoid!important;padding:1.2mm 2mm!important}
@@ -735,7 +740,7 @@ details.card-acc .acc-body{padding:0 18px 18px;display:flex;flex-direction:colum
 .list-item.db-item.stripe-cartaz{border-left-color:#3b82f6}
 .db-thumb{width:46px;height:46px;border-radius:11px;object-fit:contain;background:#f8fafc;border:1px solid var(--line);flex-shrink:0;padding:2px}
 .db-thumb-empty{width:46px;height:46px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;color:var(--ink-3)}
-.db-price-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.db-price-pill{display:inline-flex!important;align-items:center!important;padding:3px 10px!important;border-radius:999px!important;background:var(--brand)!important;color:#fff!important;text-decoration:none!important;border:none!important;font-size:12px!important;font-weight:900!important;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 
 /* === FILA DE IMPRESSÃO & DRIVE PROFISSIONAIS === */
 .queue-kpi-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -806,7 +811,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 
 .ready-checklist{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
 
-/* === 5 MODELOS VISUAIS DE ETIQUETA (MESMAS MEDIDAS, DESIGNS ATRAENTES) === */
+/* === 8 MODELOS VISUAIS DE ETIQUETA (MESMAS MEDIDAS, DESIGNS DE SUPERMERCADO) === */
 .tpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:6px}
 .tpl-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;background:var(--surface-2);border:1.5px solid var(--line);border-radius:11px;text-align:left;cursor:pointer;transition:all .15s}
 .tpl-card:hover{background:#fff;border-color:var(--line-2)}
@@ -820,28 +825,50 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 .stamp-btn:hover{background:#fff;border-color:var(--line-2)}
 .stamp-btn.active{background:var(--brand-grad);color:#fff;border-color:transparent;box-shadow:var(--sh-brand)}
 
-/* Modelo 2: Destaque Promo */
-.label-card[data-label-template="spotlight"] .price-wrapper{background:rgba(255,255,255,.78);border:2px dashed var(--accent);border-radius:8px;padding:3px 6px}
-.label-card[data-label-template="spotlight"] .promo-tag{border-radius:999px;transform:rotate(-3deg);box-shadow:0 2px 6px rgba(15,23,42,.22)}
+/* Modelo 2: Bola Destaque (círculo de impacto + bola de desconto) */
+.label-card[data-label-template="circle"] .col-price{justify-content:center;align-items:center}
+.label-card[data-label-template="circle"] .price-wrapper{background:var(--accent)!important;color:#fff!important;border-radius:999px;padding:4px 10px;border:2px solid #fff;box-shadow:0 0 0 2px var(--accent),0 3px 8px rgba(15,23,42,.18)}
+.label-card[data-label-template="circle"] .price,.label-card[data-label-template="circle"] .price .unit-inline{color:#fff!important}
+.label-card[data-label-template="circle"] .old-price{color:rgba(255,255,255,.9)!important}
+.label-card[data-label-template="circle"] .promo-tag{background:#fde047!important;color:#0f172a!important;border-radius:999px!important;padding:3px 7px!important;text-shadow:none!important;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.label-card[data-label-template="circle"] .promo-stamp{background:#fff!important;color:var(--accent)!important}
+
+/* Modelo 3: Estrela Promo (selo explosão starburst no desconto + faixa de preço) */
+.label-card[data-label-template="starburst"] .price-wrapper{background:linear-gradient(180deg,#fffbeb,#fef08a);border:2px solid var(--accent);border-radius:10px;padding:3px 7px;box-shadow:0 2px 6px rgba(15,23,42,.12)}
+.label-card[data-label-template="starburst"] .price{color:#0f172a!important}
+.label-card[data-label-template="starburst"] .promo-tag{background:var(--accent)!important;color:#fff!important;padding:6px 10px!important;border-radius:0!important;clip-path:polygon(50% 0%,61% 14%,79% 6%,79% 24%,97% 28%,87% 44%,100% 57%,85% 67%,91% 84%,73% 84%,68% 100%,52% 89%,36% 100%,30% 84%,12% 85%,17% 67%,2% 58%,15% 44%,4% 28%,22% 24%,22% 6%,39% 14%);transform:rotate(-6deg)}
+.label-card[data-label-template="starburst"] .promo-stamp{background:#0f172a!important;color:#fde047!important}
+
+/* Modelo 4: Quadrado Impacto (quadrado de cantos vivos + desconto quadrado amarelo) */
+.label-card[data-label-template="square"] .col-price{padding:2px!important}
+.label-card[data-label-template="square"] .price-wrapper{background:#fff;border:2.5px solid var(--accent);border-radius:2px;padding:3px 6px;box-shadow:3px 3px 0 var(--accent)}
+.label-card[data-label-template="square"] .promo-tag{background:#fde047!important;color:#0f172a!important;border:1.5px solid #0f172a;border-radius:2px!important;text-shadow:none!important}
+.label-card[data-label-template="square"] .promo-stamp{border-radius:2px!important;background:#0f172a!important;color:#fff!important}
+
+/* Modelo 5: Moldura Oferta (tracejado + selo inclinado) */
+.label-card[data-label-template="spotlight"] .price-wrapper{background:rgba(255,255,255,.85);border:2px dashed var(--accent);border-radius:8px;padding:3px 6px}
+.label-card[data-label-template="spotlight"] .promo-tag{border-radius:999px;transform:rotate(-4deg);box-shadow:0 2px 6px rgba(15,23,42,.22)}
 .label-card[data-label-template="spotlight"] .price{text-shadow:0 1px 0 rgba(255,255,255,.8)}
 
-/* Modelo 3: Faixa Supermercado */
+/* Modelo 6: Faixa Supermercado */
 .label-card[data-label-template="ribbon"] .header{border-bottom:2.5px solid var(--accent)!important;padding-bottom:2px}
 .label-card[data-label-template="ribbon"] .price-wrapper{background:#fff;border:1px solid rgba(15,23,42,.12);border-left:4px solid var(--accent);border-radius:6px;padding:3px 6px;box-shadow:0 2px 6px rgba(15,23,42,.08)}
 .label-card[data-label-template="ribbon"] .promo-tag{border-radius:4px}
 
-/* Modelo 4: Mercado Fresco */
+/* Modelo 7: Mercado Fresco */
 .label-card[data-label-template="fresh"]{box-shadow:inset 0 0 0 2px var(--accent),0 10px 25px rgba(15,23,42,.14)!important;border-radius:6px}
 .label-card[data-label-template="fresh"] .fruit-full-bar{background:rgba(15,23,42,.05);border-radius:4px;padding:1px 4px}
 .label-card[data-label-template="fresh"] .promo-stamp{border-radius:4px}
 
-/* Modelo 5: Cartaz Impacto (bloco de preço sólido na cor do tema) */
+/* Modelo 8: Cartaz Bicolor (bloco sólido na cor do tema) */
 .label-card[data-label-template="bold"] .col-price{background:var(--accent)!important;border-radius:7px;padding:3px 5px!important;height:94%}
 .label-card[data-label-template="bold"] .price,.label-card[data-label-template="bold"] .price .unit-inline{color:#fff!important}
 .label-card[data-label-template="bold"] .old-price{color:rgba(255,255,255,.92)!important}
 .label-card[data-label-template="bold"] .promo-tag{background:#fde047!important;color:#0f172a!important;text-shadow:none!important}
 .label-card[data-label-template="bold"] .promo-stamp{background:#fff!important;color:var(--accent)!important;box-shadow:none}
 @media print{
+  #printZone .label-card[data-label-template="circle"] .price-wrapper{background:var(--accent)!important}
+  #printZone .label-card[data-label-template="starburst"] .price-wrapper{background:#fef08a!important}
   #printZone .label-card[data-label-template="fresh"]{box-shadow:inset 0 0 0 1.5px var(--accent)!important}
   #printZone .label-card[data-label-template="bold"] .col-price{background:var(--accent)!important}
 }
@@ -950,13 +977,16 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
           </div>
 
           <div class="fld">
-            <label>Modelo / Design da Etiqueta <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(mesmas medidas, visual diferente)</span></label>
+            <label>Modelo / Design da Etiqueta <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(8 estilos · mesmas medidas)</span></label>
             <div class="tpl-grid" id="labelTemplateGrid">
-              <button type="button" class="tpl-card active" data-ltpl="classic"><span class="tc-t">🏷️ Padrão</span><span class="tc-d">Limpo e clássico</span></button>
-              <button type="button" class="tpl-card" data-ltpl="spotlight"><span class="tc-t">💥 Destaque Promo</span><span class="tc-d">Caixa de oferta</span></button>
+              <button type="button" class="tpl-card active" data-ltpl="classic"><span class="tc-t">🏷️ Padrão</span><span class="tc-d">Clássico limpo</span></button>
+              <button type="button" class="tpl-card" data-ltpl="circle"><span class="tc-t">🔴 Bola Destaque</span><span class="tc-d">Círculo de impacto</span></button>
+              <button type="button" class="tpl-card" data-ltpl="starburst"><span class="tc-t">💥 Estrela Promo</span><span class="tc-d">Selo explosão %</span></button>
+              <button type="button" class="tpl-card" data-ltpl="square"><span class="tc-t">⬛ Quadrado</span><span class="tc-d">Caixa geométrica</span></button>
+              <button type="button" class="tpl-card" data-ltpl="spotlight"><span class="tc-t">🎯 Moldura Oferta</span><span class="tc-d">Tracejado + selo</span></button>
               <button type="button" class="tpl-card" data-ltpl="ribbon"><span class="tc-t">🎀 Faixa Loja</span><span class="tc-d">Cartão elevado</span></button>
               <button type="button" class="tpl-card" data-ltpl="fresh"><span class="tc-t">🌿 Mercado Fresco</span><span class="tc-d">Moldura dupla</span></button>
-              <button type="button" class="tpl-card" data-ltpl="bold"><span class="tc-t">📢 Cartaz Impacto</span><span class="tc-d">Bloco de cor forte</span></button>
+              <button type="button" class="tpl-card" data-ltpl="bold"><span class="tc-t">⚡ Cartaz Bicolor</span><span class="tc-d">Bloco cor forte</span></button>
             </div>
           </div>
 
@@ -964,7 +994,6 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             <label>Selo Promocional <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(opcional)</span></label>
             <div class="stamp-row" id="labelStampRow">
               <button type="button" class="stamp-btn active" data-lstamp="">Sem selo</button>
-              <button type="button" class="stamp-btn" data-lstamp="🔥 PROMO">🔥 PROMO</button>
               <button type="button" class="stamp-btn" data-lstamp="⭐ OPORTUNIDADE">⭐ OPORTUNIDADE</button>
               <button type="button" class="stamp-btn" data-lstamp="⚡ SUPER PREÇO">⚡ SUPER PREÇO</button>
               <button type="button" class="stamp-btn" data-lstamp="💥 BAIXA PREÇO">💥 BAIXA PREÇO</button>
@@ -1167,10 +1196,6 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
       <section class="view view-fila">
         <div class="card">
           <div class="card-h"><div class="ic">🖨️</div><h3>Fila de Impressão</h3><span class="badge" id="queueBadge">0</span></div>
-          <div class="queue-toolbar">
-            <button type="button" class="btn btn-primary" id="queuePrintTopBtn">🖨️ Imprimir Fila</button>
-            <button type="button" class="btn btn-success" id="queuePdfTopBtn">📥 Descarregar PDF</button>
-          </div>
           <div id="queueListContainer"><div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div></div>
         </div>
       </section>
@@ -1301,6 +1326,9 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
 
 <button type="button" class="floating-print" id="floatingPrintBtn" data-tip="Imprimir Fila" aria-label="Imprimir Fila">
   <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+</button>
+<button type="button" class="floating-pdf" id="floatingPdfBtn" data-tip="Descarregar PDF" aria-label="Descarregar PDF">
+  <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
 </button>
 <button type="button" class="floating-clear" id="floatingClearBtn" data-tip="Limpar Fila" aria-label="Limpar Fila">
   <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2l-1-14"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
@@ -3126,7 +3154,7 @@ function renderQueue(){
     var tipSave = jg ? "Já existe no Drive com este formato" : (state === 'format-changed' ? "Formato mudou — será criada NOVA etiqueta" : "Guardar este produto no Drive");
     var prClean = sanitizePrice(d.price).replace(/€\s*$/g, '').trim();
     var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
-    var ref = d.internalCode ? ('<span style="font-weight:700;color:var(--ink-2)">Ref ' + escapeHTML(d.internalCode) + '</span>') : "";
+    var ref = d.internalCode ? ('<span style="font-weight:700;color:var(--ink-2)">REF ' + escapeHTML(String(d.internalCode).trim().toUpperCase()) + '</span>') : "";
     var ivaShow = normIvaClient(d.iva||"");
     var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA ' + escapeHTML(ivaShow) + '%</span>') : '';
     var thumbSrc = d.processedPhoto || d.originalPhoto || (d.fotoId ? thumbUrl(d.fotoId, 120) : '');
@@ -3362,8 +3390,10 @@ function renderDb(){
       var ivaShow = normIvaClient(d.iva||"");
       var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA '+escapeHTML(ivaShow)+'%</span>') : '';
       var novaFlag = (d.novaEtiqueta === true || d.novaEtiqueta === 'true' || d.novaEtiqueta === 'TRUE');
+      var atualizadoMs = Date.parse(d.atualizadoEm || '') || 0;
+      var isRecente48h = atualizadoMs > 0 && (Date.now() - atualizadoMs) < (48 * 3600 * 1000);
       var stateBadges = '';
-      if(novaFlag){ stateBadges += ' <span class="chip-red">🆕 NOVA</span>'; }
+      if(novaFlag && isRecente48h){ stateBadges += ' <span class="chip-red">🆕 NOVA</span>'; }
       if(isEditingThis){
         if(editingDirty){ stateBadges += ' <span class="chip-red pulse">✏️ EDITADA</span>'; }
         else { stateBadges += ' <span class="chip-red">✏️ EM EDIÇÃO</span>'; }
@@ -3381,7 +3411,7 @@ function renderDb(){
           '<div class="q-meta">' +
             '<span class="db-price-pill">' + pr + '</span> ' +
             '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
-            (d.codigo ? '<span>Ref ' + escapeHTML(d.codigo) + '</span> ' : '') +
+            (d.codigo ? '<span style="font-weight:700;color:var(--ink-2)">REF ' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
             ivaBadge + stateBadges +
           '</div>' +
         '</div>' +
@@ -3738,7 +3768,7 @@ function applyPrintSizes(card,dims){
   var escala = Math.min(dims.width/70,dims.height/38) * (card.classList.contains('layout-fruit-promo')?0.8:1);
   var set = function(sel,mm){ card.querySelectorAll(sel).forEach(function(el){ el.style.setProperty('font-size',(mm*escala).toFixed(3)+'mm','important'); }); };
   set('.store-text',2.8); set('.item-code',1.9); set('.product',3.2); set('.unit-price-text',2.2);
-  set('.price',6.5); set('.price .unit-inline',2.7); set('.promo-tag',3.2); set('.old-price',3.2); set('.promo-stamp',2.1);
+  set('.price',9.2); set('.price .unit-inline',3.0); set('.promo-tag',3.3); set('.old-price',3.2); set('.promo-stamp',2.1);
   set('.extra-unit',2.2); set('.fruit-full-bar',2.2); set('.ean-text',1.8);
   set('.promo-text',2.4); set('.print-date',2.4); set('.promo-dates',2.4); set('.iva-text',2.4);
   set('.fp-label', 3.3); set('.fp-price', 6.0); set('.fp-box.fp-promo .fp-price', 7.5); set('.fp-unit', 2.1);
@@ -4778,8 +4808,8 @@ document.getElementById('hardResetBtn').addEventListener("click", async function
 
 async function descarregarPDF(){
   if(printQueue.length === 0){ toast("A fila está vazia. Adicione etiquetas primeiro.","warning"); return; }
-  var btn = $("queuePdfTopBtn"), orig = btn ? btn.textContent : '';
-  if(btn){ btn.disabled = true; btn.textContent = "⏳ A gerar PDF…"; }
+  var btn = $("floatingPdfBtn");
+  if(btn) btn.disabled = true;
   setGlobalStatus("A gerar PDF das etiquetas…","loading");
   try{
     var blob = await gerarPDFBlob();
@@ -4796,11 +4826,10 @@ async function descarregarPDF(){
     setGlobalStatus("Erro ao gerar PDF","error");
     toast("Erro ao gerar PDF: " + e.message, "error", 5000);
   } finally {
-    if(btn){ btn.disabled = false; btn.textContent = orig || "📥 Descarregar PDF"; }
+    if(btn) btn.disabled = false;
   }
 }
-document.getElementById('queuePrintTopBtn').addEventListener("click", function(){ window.triggerPrint(); });
-document.getElementById('queuePdfTopBtn').addEventListener("click", function(){ descarregarPDF(); });
+document.getElementById('floatingPdfBtn').addEventListener("click", function(){ descarregarPDF(); });
 document.getElementById('floatingPrintBtn').addEventListener("click", function(){ window.triggerPrint(); });
 document.getElementById('floatingClearBtn').addEventListener("click", async function(){
   if(printQueue.length === 0){ toast("A fila já está vazia.","info"); return; }
