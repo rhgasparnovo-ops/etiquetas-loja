@@ -1045,7 +1045,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             </div>
           </div>
 
-          <div class="fld">
+          <div class="fld" id="labelTemplateField">
             <label>Modelo / Design da Etiqueta <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(8 estilos · mesmas medidas)</span></label>
             <div class="tpl-grid" id="labelTemplateGrid">
               <button type="button" class="tpl-card active" data-ltpl="classic"><span class="tc-t">🏷️ Padrão</span><span class="tc-d">Clássico limpo</span></button>
@@ -1059,7 +1059,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             </div>
           </div>
 
-          <div class="fld">
+          <div class="fld" id="labelStampField">
             <label>Selo Promocional <span style="font-weight:500;color:var(--ink-3);text-transform:none;letter-spacing:0;font-size:11px">(opcional)</span></label>
             <div class="stamp-row" id="labelStampRow">
               <button type="button" class="stamp-btn active" data-lstamp="">Sem selo</button>
@@ -3952,6 +3952,8 @@ function updateOrientationVisibility(){
   if(fruitEl) fruitEl.style.display = showFruitForm ? "flex" : "none";
   $("fruitPromoPanel").style.display = isFP ? "block" : "none";
   var pc = $("promoCard"); if(pc) pc.style.display = isFP ? "none" : "flex";
+  var tplFld = $("labelTemplateField"); if(tplFld) tplFld.style.display = isFP ? "none" : "";
+  var stpFld = $("labelStampField"); if(stpFld) stpFld.style.display = isFP ? "none" : "";
   if(isFP){
     var cb = $("isPromoActive");
     if(cb && cb.checked){ cb.checked = false; var lbl = cb.closest("label"); if(lbl) lbl.classList.remove("checked"); }
