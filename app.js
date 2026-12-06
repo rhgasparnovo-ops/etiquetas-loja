@@ -2532,19 +2532,19 @@ function autoFitFooterText(card){
   els.forEach(function(el){ if(!el.textContent || !el.textContent.trim()) el.style.display = "none"; });
   void footer.offsetHeight;
   var fw = footer.clientWidth; if(!fw) return;
-  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += el.scrollWidth; n++; }); t += 7 * Math.max(0, n - 1); return t; }
+  function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += Math.max(el.scrollWidth, el.getBoundingClientRect().width); n++; }); t += 6 * Math.max(0, n - 1); return Math.max(t, footer.scrollWidth); }
   var needed = totalWidth();
-  var targetW = fw * 0.93;
-  if(needed <= targetW) return;
-  var ratio = targetW / needed; var baseSize = 0;
+  var targetW = fw * 0.89;
+  if(needed <= targetW && footer.scrollWidth <= fw - 2) return;
+  var ratio = targetW / Math.max(needed, 1); var baseSize = 0;
   els.forEach(function(el){ if(el.style.display === "none") return; var s = parseFloat(getComputedStyle(el).fontSize) || 0; if(s > baseSize) baseSize = s; });
   if(!baseSize) return;
-  var newSize = Math.max(3, baseSize * ratio);
+  var newSize = Math.max(2.8, baseSize * ratio);
   els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
   void footer.offsetHeight;
   var tries = 0;
-  while(totalWidth() > targetW && newSize > 3.0 && tries < 14){
-    newSize = Math.max(3.0, newSize * 0.93);
+  while((totalWidth() > targetW || footer.scrollWidth > fw - 2) && newSize > 2.8 && tries < 18){
+    newSize = Math.max(2.8, newSize * 0.93);
     els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
     void footer.offsetHeight;
     tries++;
