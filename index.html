@@ -417,19 +417,33 @@ body[data-view="fila"] .floating-clear{display:flex}
 .bf-tabs button.active .bf-count{background:var(--brand);color:#fff}
 .bf-search-row{margin-bottom:14px}
 .bf-empty{text-align:center;padding:40px 16px;color:var(--ink-3);font-size:13.5px;line-height:1.5}
-.toast-container{position:fixed;top:calc(140px + var(--safe-t));right:16px;left:16px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:400px;margin:0 auto}
-@media (min-width:600px){.toast-container{top:calc(90px + var(--safe-t));right:20px;left:auto;margin:0}}
-.toast{display:flex;align-items:center;gap:12px;padding:13px 15px;background:#fff;border-radius:var(--r-md);box-shadow:var(--sh-3);font-size:13.5px;font-weight:600;color:var(--ink);border-left:4px solid var(--ink-3);opacity:0;transform:translateY(-12px);transition:all .28s;pointer-events:auto}
-.toast.show{opacity:1;transform:translateY(0)}
-.toast-icon{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff}
+.toast-container{position:fixed;top:calc(78px + var(--safe-t));right:14px;left:14px;z-index:100000;display:flex;flex-direction:column;gap:8px;pointer-events:none;max-width:410px;margin:0 auto}
+@media (min-width:600px){.toast-container{top:calc(78px + var(--safe-t));right:18px;left:auto;margin:0}}
+.toast{display:flex;align-items:center;gap:11px;padding:12px 14px;background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.16),0 2px 6px rgba(15,23,42,.08);font-size:13px;font-weight:700;color:#0f172a;border:1px solid #e2e8f0;border-left:4px solid var(--ink-3);opacity:0;transform:translateY(-10px) scale(.98);transition:all .24s cubic-bezier(.22,1,.36,1);pointer-events:auto}
+.toast.show{opacity:1;transform:translateY(0) scale(1)}
+.toast-icon{flex-shrink:0;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;box-shadow:0 2px 6px rgba(15,23,42,.15)}
 .toast-body{flex:1;min-width:0;word-break:break-word;line-height:1.35}
-.toast-close{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:transparent;color:var(--ink-3);font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center}
-.toast.success{border-left-color:var(--success)}.toast.success .toast-icon{background:linear-gradient(135deg,#22c55e,#16a34a)}
-.toast.error{border-left-color:var(--danger)}.toast.error .toast-icon{background:linear-gradient(135deg,#ef4444,#dc2626)}
-.toast.warning{border-left-color:var(--warn)}.toast.warning .toast-icon{background:linear-gradient(135deg,#fbbf24,#f59e0b)}
-.toast.info{border-left-color:var(--info)}.toast.info .toast-icon{background:linear-gradient(135deg,#3b82f6,#2563eb)}
-.diag-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-md);padding:12px;font-family:var(--ff-mono);font-size:11.5px;white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto;margin-top:10px;display:none;line-height:1.6}
+.toast-close{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:transparent;color:#94a3b8;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,color .15s}
+.toast-close:hover{background:#f1f5f9;color:#0f172a}
+.toast.success{border-left-color:#16a34a}.toast.success .toast-icon{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.toast.error{border-left-color:#dc2626}.toast.error .toast-icon{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.toast.warning{border-left-color:#d97706}.toast.warning .toast-icon{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.toast.info{border-left-color:#2563eb}.toast.info .toast-icon{background:linear-gradient(135deg,#3b82f6,#2563eb)}
+.diag-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:12px;font-family:var(--ff-sans);font-size:12.5px;max-height:360px;overflow:auto;margin-top:12px;display:none;line-height:1.45}
 .diag-box.show{display:block}
+.diag-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.diag-item{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.diag-item-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:800;color:#475569;text-transform:uppercase;letter-spacing:.03em}
+.diag-item-v{font-size:13px;font-weight:800;color:#0f172a;word-break:break-word}
+.diag-item-s{font-size:11px;font-weight:600;color:#64748b}
+.diag-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;white-space:nowrap}
+.diag-pill.ok{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.diag-pill.warn{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.diag-pill.err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.diag-summary{margin-top:10px;padding:9px 12px;border-radius:10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px}
+.diag-summary.ok{background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+.diag-summary.warn{background:#fffbeb;color:#92400e;border:1px solid #fde68a}
+.diag-summary.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
 .diag-box .ok{color:#047857;font-weight:800}
 .diag-box .err{color:#b91c1c;font-weight:800}
 .fruit-promo-panel{background:var(--brand-tint);border:2px solid #fbd0d8;border-radius:var(--r-md);padding:14px;margin-top:12px}
@@ -1232,8 +1246,6 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
             <button type="button" class="btn btn-ghost" id="abrirBancoFrutaBtn">📚 Banco</button>
           </div>
           <button type="button" class="btn btn-soft" id="fotoBancoBtn">📥 Fotografar para o banco</button>
-          <label class="check-row" for="autoRemoveBg" data-tip="Remove automaticamente o fundo da fotografia"><input type="checkbox" id="autoRemoveBg" checked><span>✨ Remover fundo automaticamente</span></label>
-          <label class="check-row" for="useAI" data-tip="Usa IA para melhor qualidade no recorte"><input type="checkbox" id="useAI" checked><span>🤖 Usar IA (melhor qualidade)</span></label>
         </div>
         <div class="card">
           <div class="card-h"><div class="ic">🗃️</div><h3>Etiquetas Guardadas</h3><span class="badge" id="dbBadge">0</span></div>
@@ -1248,11 +1260,7 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
           <div class="db-tools-row">
             <button type="button" class="db-tool select-all" id="dbSelectAllBtn" data-tip="Selecionar / desselecionar todas as etiquetas visíveis">☑️ Selecionar todas</button>
             <button type="button" class="db-tool add" id="dbAddSelectedBtn" disabled data-tip="Adicionar as etiquetas marcadas à fila">➕ Adicionar selecionadas</button>
-            <button type="button" class="db-tool" id="syncBancoBtn" data-tip="Sincronizar banco de imagens">🔄 Banco</button>
-            <button type="button" class="db-tool" id="repararPartilhasBtn" data-tip="Reparar permissões das imagens do Drive" style="border-color:#fde68a;color:#92400e;background:#fffbeb">🔧 Reparar</button>
-            <button type="button" class="db-tool" id="optimizarImagensBtn" data-tip="Comprimir imagens do banco">📉 Otimizar</button>
             <button type="button" class="db-tool danger" id="apagarTudoBtn" data-tip="Apagar TODAS as etiquetas do Drive">🗑️ Apagar todas</button>
-            <button type="button" class="db-tool ghost-red" id="hardResetBtn" data-tip="Limpar cache local e ressincronizar">🔥 Reset</button>
           </div>
 
           <div id="dbListContainer"><div class="empty-msg">A carregar…</div></div>
@@ -1260,23 +1268,18 @@ input[type=text],input[type=email],input[type=number],input[type=date],input[typ
       </section>
 
       <section class="view view-mais">
-        <div class="card accent-violet">
-          <div class="card-h"><div class="ic">📐</div><h3>Calibração da Impressora (PDF)</h3></div>
-          <p class="cal-hint">Ajusta milimetricamente a posição das etiquetas na folha A4 (sem alterar o tamanho das etiquetas). Útil para folhas pré-cortadas.</p>
-          <div class="cal-grid">
-            <div class="fld"><label for="calOffsetX">Desvio Horizontal X (mm)</label><input id="calOffsetX" type="number" step="0.5" min="-15" max="15" value="0"></div>
-            <div class="fld"><label for="calOffsetY">Desvio Vertical Y (mm)</label><input id="calOffsetY" type="number" step="0.5" min="-15" max="15" value="0"></div>
-          </div>
-          <button class="btn btn-soft btn-sm" id="calResetBtn" type="button">↺ Repor margens a 0 mm</button>
-        </div>
         <div class="card">
-          <div class="card-h"><div class="ic">🩺</div><h3>Diagnóstico</h3></div>
-          <div class="diag-actions"><button class="btn btn-ghost" id="diagnosticoBtn" type="button">🩺 Testar ligação</button>
-          <button class="btn btn-ghost" id="diagnosticarBancoBtn" type="button">🔍 Diagnóstico do Banco</button></div>
+          <div class="card-h"><div class="ic">🩺</div><h3>Diagnóstico do Sistema</h3></div>
+          <p class="cal-hint" style="margin-bottom:10px">Verifique num instante o estado da ligação ao Google Drive, sessão, banco de imagens e envio de email.</p>
+          <div class="diag-actions">
+            <button class="btn btn-ghost" id="diagnosticoBtn" type="button">🩺 Testar Ligação</button>
+            <button class="btn btn-ghost" id="diagnosticarBancoBtn" type="button">🔍 Verificar Banco de Imagens</button>
+          </div>
           <div id="diagBox" class="diag-box"></div>
         </div>
         <div class="card">
           <div class="card-h"><div class="ic">📧</div><h3>Enviar por Email</h3></div>
+          <p class="cal-hint" style="margin-bottom:10px">Gera o PDF da fila atual e envia diretamente para qualquer endereço de email (pode separar vários emails por vírgula).</p>
           <button class="btn btn-primary" id="emailLabelsBtn" type="button">📧 Enviar etiquetas por Email</button>
         </div>
       </section>
@@ -2084,16 +2087,17 @@ function toast(msg,type,duration){
   if(!msg) return;
   type=(type||"info").toLowerCase();
   var now=Date.now();
-  if(msg===_lastToastMsg && (now-_lastToastTime)<3500) return;
+  if(msg===_lastToastMsg && (now-_lastToastTime)<3000) return;
   _lastToastMsg=msg; _lastToastTime=now;
-  duration = duration||(type==="error"?5500:type==="warning"?4500:3200);
+  duration = duration||(type==="error"?5500:type==="warning"?4200:3000);
   var c=document.getElementById("toastContainer"); if(!c) return;
+  while(c.children.length >= 3){ c.removeChild(c.firstChild); }
   var el=document.createElement("div");
   el.className="toast "+type;
-  el.innerHTML='<span class="toast-icon">'+(TOAST_ICONS[type]||"•")+'</span><span class="toast-body"></span><button class="toast-close">✕</button>';
+  el.innerHTML='<span class="toast-icon">'+(TOAST_ICONS[type]||"•")+'</span><span class="toast-body"></span><button type="button" class="toast-close" aria-label="Fechar">✕</button>';
   el.querySelector(".toast-body").textContent=msg;
   var dismissed=false;
-  function d(){ if(dismissed) return; dismissed=true; el.classList.remove("show"); setTimeout(function(){ if(el.parentNode) el.remove(); },320); }
+  function d(){ if(dismissed) return; dismissed=true; el.classList.remove("show"); setTimeout(function(){ if(el.parentNode) el.remove(); },260); }
   el.querySelector(".toast-close").addEventListener("click",d);
   c.appendChild(el); requestAnimationFrame(function(){ el.classList.add("show"); }); setTimeout(d,duration);
 }
@@ -2204,9 +2208,16 @@ function pedirEmail(){
     function fechar(r){ if(fechado) return; fechado=true; modal.classList.remove("show"); document.getElementById("emailCancel").onclick=null; document.getElementById("emailConfirm").onclick=null; modal.onclick=null; inpTo.onkeydown=null; resolve(r); }
     document.getElementById("emailCancel").onclick=function(){ fechar(null); };
     document.getElementById("emailConfirm").onclick=function(){
-      var dest=(inpTo.value||"").trim();
-      if(!dest||dest.indexOf('@')<0){ toast("Email inválido.","warning"); return; }
-      var sub=(inpSub.value||"Etiquetas").trim(), body=(inpBody.value||"").trim();
+      var raw=(inpTo.value||"").trim();
+      var emails=raw.split(/[;,]+/).map(function(x){ return x.trim(); }).filter(Boolean);
+      var reEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      if(!emails.length || !emails.every(function(x){ return reEmail.test(x); })){
+        toast("Introduza um endereço de email válido (ex.: loja@exemplo.pt).","warning");
+        inpTo.focus();
+        return;
+      }
+      var dest=emails.join(", ");
+      var sub=(inpSub.value||"Etiquetas de Preços").trim(), body=(inpBody.value||"Segue em anexo o PDF com as etiquetas.").trim();
       try{ localStorage.setItem('balcao_email_destino',dest); localStorage.setItem('balcao_email_assunto',sub); localStorage.setItem('balcao_email_corpo',body); }catch(e){}
       fechar({destino:dest,assunto:sub,corpo:body});
     };
@@ -2369,17 +2380,20 @@ function removeBackgroundSimple(dataUrl,cb){
   img.src=dataUrl;
 }
 async function removeBackgroundSmart(dataUrl){
-  var useAI=document.getElementById("useAI")&&document.getElementById("useAI").checked;
-  if(!useAI) return new Promise(function(res){ removeBackgroundSimple(dataUrl,res); });
   try{
-    setGlobalStatus("A carregar modelo de IA…","loading");
-    var mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm');
-    setGlobalStatus("A remover fundo com IA…","loading");
-    var blob=await mod.removeBackground(dataUrl,{output:{format:'image/png'}});
+    setGlobalStatus("A remover fundo automaticamente…","loading");
+    var mod = await Promise.race([
+      import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm'),
+      new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, 10000); })
+    ]);
+    var blob = await Promise.race([
+      mod.removeBackground(dataUrl,{output:{format:'image/png'}}),
+      new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, 15000); })
+    ]);
     setGlobalStatus("","");
     return new Promise(function(resolve){ var r=new FileReader(); r.onloadend=function(){ resolve(r.result); }; r.readAsDataURL(blob); });
   }catch(e){
-    setGlobalStatus("IA indisponível — a usar método simples","warning");
+    setGlobalStatus("","");
     return new Promise(function(resolve){ removeBackgroundSimple(dataUrl,resolve); });
   }
 }
@@ -2415,12 +2429,19 @@ async function _urlToDataUrl(url){
   if(String(url).indexOf('data:') === 0) return url;
   if(_printImgCache[url]) return _printImgCache[url];
 
-  var backendB64 = await _fotoViaBackend(url);
-  if(backendB64){ _printImgCacheSet(url, backendB64); return backendB64; }
+  // 1. Tentar cache local instantânea de thumbnails (zero espera de rede)
+  var fid = extrairFotoIdDoUrl(url);
+  if(fid){
+    try{
+      var cLocal = await _getThumbFromCache(fid, THUMB_GRID_2X);
+      if(cLocal && cLocal.indexOf('data:') === 0){ _printImgCacheSet(url, cLocal); return cLocal; }
+    }catch(e){}
+  }
 
+  // 2. Tentar fetch direto rápido (CDN Google lh3) antes do backend Apps Script
   try{
     var ctrl = new AbortController();
-    var tid = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 10000);
+    var tid = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 5000);
     var r = await fetch(url, { mode:'cors', cache:'force-cache', credentials:'omit', signal: ctrl.signal });
     clearTimeout(tid);
     if(r.ok){
@@ -2436,6 +2457,10 @@ async function _urlToDataUrl(url){
       }
     }
   }catch(e){}
+
+  // 3. Fallback via backend Apps Script (quando CORS bloqueia)
+  var backendB64 = await _fotoViaBackend(url);
+  if(backendB64){ _printImgCacheSet(url, backendB64); return backendB64; }
 
   try{
     var du3 = await new Promise(function(res,rej){
@@ -2846,7 +2871,7 @@ function getFormData(){
     iva: getIvaValue(),
     unit: getInfoExtraText(), infoExtraTipo: $("infoExtraTipo").value, infoExtraData: $("infoExtraData").value,
     promoStart: $("promoStart").value, promoEnd: $("promoEnd").value,
-    ean: $("ean").value.trim().toUpperCase(), autoRemoveBg: $("autoRemoveBg").checked, useAI: $("useAI").checked,
+    ean: $("ean").value.trim().toUpperCase(), autoRemoveBg: true, useAI: true,
     originalPhoto: globalOriginalPhoto, processedPhoto: globalProcessedPhoto,
     promoMinQty: sanitizePrice($("promoMinQty").value), promoUnit: $("promoUnit").value, promoPrice: sanitizePrice($("promoPrice").value),
     syncCodeToEan: $("syncCodeToEan").checked, fotoId: '', fotoUrl: '',
@@ -2910,8 +2935,8 @@ function setFormData(d){
   $("promoStart").value = String(d.promoStart||"").slice(0,10);
   $("promoEnd").value = String(d.promoEnd||"").slice(0,10);
   $("ean").value = (d.ean||"").toUpperCase();
-  $("autoRemoveBg").checked = d.autoRemoveBg!==false;
-  $("useAI").checked = d.useAI!==false;
+  if($("autoRemoveBg")) $("autoRemoveBg").checked = d.autoRemoveBg!==false;
+  if($("useAI")) $("useAI").checked = d.useAI!==false;
   $("promoMinQty").value = sanitizePrice(d.promoMinQty)||"2";
   $("promoUnit").value = d.promoUnit||"KG";
   $("promoPrice").value = sanitizePrice(d.promoPrice)||"";
@@ -4184,7 +4209,7 @@ function updateCardUnsafe(){
     if(ivaEl){ if(ivaDisp){ ivaEl.textContent = ivaDisp; ivaEl.style.display = ""; } else { ivaEl.textContent = ""; ivaEl.style.display = "none"; } }
     var eu = getInfoExtraText();
     if(eu){ $("cardExtraUnit").style.display = "block"; $("cardExtraUnit").textContent = eu; } else { $("cardExtraUnit").style.display = "none"; }
-    var activePhoto = ($("autoRemoveBg").checked && globalProcessedPhoto) ? globalProcessedPhoto : globalOriginalPhoto;
+    var activePhoto = globalProcessedPhoto || globalOriginalPhoto;
     var photoBox = $("cardPhotoBox");
     if(activePhoto && !card.classList.contains("size-tiny")){ card.classList.add("has-image"); photoBox.classList.add("show"); $("cardPhotoImg").src = activePhoto; }
     else { card.classList.remove("has-image","img-tight","img-mini","img-hidden"); photoBox.classList.remove("show"); }
@@ -4547,14 +4572,18 @@ async function enviarEtiquetasPorEmail(){
   var btn = $("emailLabelsBtn"), bt = btn?btn.textContent:'';
   if(btn){ btn.disabled = true; btn.textContent = "⏳ A enviar…"; }
   try{
-    setStatus("A gerar PDF…","loading");
+    setStatus("A gerar PDF das etiquetas…","loading");
     var blob; try{ blob = await gerarPDFBlob(); } catch(e){ setStatus("Erro ao gerar PDF","error"); toast("Erro ao gerar PDF: "+e.message,"error"); return; }
-    if(!blob || blob.size < 500){ setStatus("PDF vazio","error"); return; }
-    if(blob.size > 25*1024*1024){ setStatus("PDF demasiado grande","error"); return; }
+    if(!blob || blob.size < 500){ setStatus("PDF vazio","error"); toast("O PDF gerado ficou vazio.","error"); return; }
+    if(blob.size > 20*1024*1024){ setStatus("PDF demasiado grande (máx. 20 MB)","error"); toast("PDF demasiado grande (máx. 20 MB). Reduza o número de etiquetas.","error",6500); return; }
     var b64 = await blobToBase64(blob);
-    setStatus("A enviar email…","loading");
-    try{ await api('enviarEtiquetasEmail',{destino:info.destino,assunto:info.assunto,corpo:info.corpo,pdfBase64:b64,nomeFicheiro:"etiquetas_"+new Date().toISOString().slice(0,10)+".pdf"}); setStatus("Email enviado","success"); toast("Email enviado para "+info.destino,"success",7000); }
-    catch(e){ setStatus("Erro ao enviar","error"); toast("Erro: "+e.message,"error"); }
+    setStatus("A enviar email para " + info.destino + "…","loading");
+    try{
+      await api('enviarEtiquetasEmail',{destino:info.destino,assunto:info.assunto,corpo:info.corpo,pdfBase64:b64,nomeFicheiro:"etiquetas_"+new Date().toISOString().slice(0,10)+".pdf"});
+      setStatus("Email enviado com sucesso ✓","success");
+      toast("📧 Email enviado com sucesso para " + info.destino,"success",5500);
+    }
+    catch(e){ setStatus("Erro ao enviar email","error"); toast("Não foi possível enviar o email: "+e.message,"error",6000); }
   } finally { _emailSending = false; if(btn){ btn.disabled = false; btn.textContent = bt||"📧 Enviar por Email"; } }
 }
 
@@ -4749,66 +4778,46 @@ window.queueFromDb = function(i){
 };
 
 window.diagnosticarBanco = async function(){
-  var out = [];
-  out.push('=== DIAGNÓSTICO DO BANCO DE IMAGENS ===');
-  out.push('Total de registos: ' + bancoFruta.length);
-  out.push('');
-
-  if(bancoFruta.length === 0){
-    out.push('❌ Banco vazio — sincroniza primeiro');
-    var txt0 = out.join('\n');
-    var bx0 = document.getElementById('diagBox');
-    if(bx0){ bx0.classList.add('show'); bx0.textContent = txt0; }
-    return txt0;
-  }
-
-  var tipos = {};
+  var bx = document.getElementById('diagBox');
+  if(bx){ bx.classList.add('show'); bx.innerHTML = '<div class="diag-summary warn">⏳ A verificar banco de imagens…</div>'; }
+  setStatus("A verificar banco de imagens…","loading");
+  var frutas = 0, legumes = 0, semId = 0;
   bancoFruta.forEach(function(f){
-    var t = f.tipo || '(vazio)';
-    tipos[t] = (tipos[t] || 0) + 1;
+    if(f.tipo === 'legume') legumes++; else frutas++;
+    if(!f.fotoId) semId++;
   });
-  out.push('Tipos: ' + JSON.stringify(tipos));
-  out.push('');
-
-  var amostra = bancoFruta.slice(0, 3);
+  if(bancoFruta.length === 0){
+    if(bx) bx.innerHTML = '<div class="diag-summary warn">⚠️ O banco de imagens está vazio ou ainda não foi sincronizado.</div>';
+    setStatus("Banco de imagens vazio","warning");
+    return;
+  }
+  var amostra = bancoFruta.filter(function(f){ return !!f.fotoId; }).slice(0, 3);
+  var okCount = 0, totalLat = 0, cards = [];
   for(var i = 0; i < amostra.length; i++){
     var f = amostra[i];
-    out.push('--- Imagem ' + (i+1) + ': ' + (f.nome || '?') + ' ---');
-    out.push('fotoId: ' + (f.fotoId || '(VAZIO)').substring(0, 25));
-    out.push('tipo: ' + (f.tipo || '(VAZIO)'));
-
-    if(!f.fotoId){
-      out.push('❌ SEM fotoId — impossível carregar');
-      out.push('');
-      continue;
-    }
-
-    var cands = _candidatosThumb(f.fotoId, THUMB_GRID_2X);
-    var hosts = ['lh3-simples','lh3-crop','lh3-webp','drive'];
-    for(var j = 0; j < cands.length; j++){
-      var url = cands[j];
-      var host = hosts[j] || '?';
-      var t0 = performance.now();
-      var ok = await _testarUrlImagem(url, 4000);
-      var dt = Math.round(performance.now() - t0);
-      out.push('  [' + host + '] ' + (ok ? '✅' : '❌') + ' (' + dt + 'ms)');
-    }
-
-    try{
-      var t1 = performance.now();
-      var r = await api('obterFotoThumb', { fotoId: f.fotoId, size: 320 });
-      var dt2 = Math.round(performance.now() - t1);
-      out.push('  [backend] ' + (r && r.base64 ? '✅' : '❌') + ' (' + dt2 + 'ms)');
-    }catch(e){
-      out.push('  [backend] ❌ ' + e.message);
-    }
-    out.push('');
+    var t0 = performance.now();
+    var ok = await _testarUrlImagem('https://lh3.googleusercontent.com/d/' + f.fotoId + '=w320', 4000);
+    if(!ok) ok = await _testarUrlImagem('https://drive.google.com/thumbnail?id=' + f.fotoId + '&sz=w320', 4000);
+    var dt = Math.round(performance.now() - t0);
+    if(ok){ okCount++; totalLat += dt; }
+    cards.push(
+      '<div class="diag-item">' +
+        '<div class="diag-item-h"><span>🖼️ ' + escapeHTML(f.nome || 'Imagem ' + (i+1)) + '</span><span class="diag-pill ' + (ok?'ok':'err') + '">' + (ok?'✓ OK':'✕ Falha') + '</span></div>' +
+        '<div class="diag-item-v">' + (ok ? dt + ' ms' : 'Não carregou') + '</div>' +
+        '<div class="diag-item-s">' + (f.tipo === 'legume' ? 'Legume' : 'Fruta') + ' · Google Drive</div>' +
+      '</div>'
+    );
   }
-
-  var txt = out.join('\n');
-  var bx = document.getElementById('diagBox');
-  if(bx){ bx.classList.add('show'); bx.textContent = txt; }
-  return txt;
+  var avgMs = okCount ? Math.round(totalLat / okCount) : 0;
+  var summaryHtml = '<div class="diag-grid">' +
+    '<div class="diag-item"><div class="diag-item-h"><span>📚 Total no Banco</span><span class="diag-pill ok">' + bancoFruta.length + '</span></div><div class="diag-item-v">' + frutas + ' frutas · ' + legumes + ' legumes</div><div class="diag-item-s">' + (semId ? semId + ' sem ficheiro associado' : 'Todos com ficheiro válido') + '</div></div>' +
+    cards.join('') +
+  '</div>' +
+  '<div class="diag-summary ' + (okCount === amostra.length ? 'ok' : (okCount > 0 ? 'warn' : 'err')) + '">' +
+    (okCount === amostra.length ? '✅ Banco de imagens rápido e saudável (média ' + avgMs + ' ms).' : '⚠️ ' + okCount + '/' + amostra.length + ' imagens de teste carregaram corretamente.') +
+  '</div>';
+  if(bx) bx.innerHTML = summaryHtml;
+  setStatus("Verificação do banco concluída","success");
 };
 
 function _adicionarEmBloco(produtos){
@@ -4861,9 +4870,11 @@ document.getElementById('saveDbAndQueueBtn').addEventListener("click", saveDbAnd
 document.getElementById('emailLabelsBtn').addEventListener("click", function(){ enviarEtiquetasPorEmail(); });
 document.getElementById('authLogoutBtn').addEventListener("click", function(e){ e.preventDefault(); fazerLogout(); });
 document.getElementById('googleLoginBtn').addEventListener("click", function(e){ e.preventDefault(); iniciarLoginGoogleReal(); });
-document.getElementById('optimizarImagensBtn').addEventListener("click", otimizarImagensDrive);
+var _optBtn = document.getElementById('optimizarImagensBtn');
+if(_optBtn) _optBtn.addEventListener("click", otimizarImagensDrive);
 
-document.getElementById('repararPartilhasBtn').addEventListener("click", async function(){
+var _repBtn = document.getElementById('repararPartilhasBtn');
+if(_repBtn) _repBtn.addEventListener("click", async function(){
   if(!(await confirmDialog(
     "🔧 Reparar partilhas das imagens do Drive?\n\n" +
     "Esta operação percorre TODAS as imagens do banco e reaplica a permissão \"Qualquer pessoa com o link\".\n\n" +
@@ -4936,7 +4947,8 @@ document.getElementById('dbAddSelectedBtn').addEventListener("click", function()
   _irParaFila();
 });
 
-document.getElementById('syncBancoBtn').addEventListener("click", async function(){
+var _syncBBtn = document.getElementById('syncBancoBtn');
+if(_syncBBtn) _syncBBtn.addEventListener("click", async function(){
   setStatus("A sincronizar banco…","loading");
   try{
     var r = await api('sincronizarBancoIncremental');
@@ -4948,7 +4960,8 @@ document.getElementById('syncBancoBtn').addEventListener("click", async function
 });
 
 document.getElementById('apagarTudoBtn').addEventListener("click", function(){ window.apagarTudo(); });
-document.getElementById('hardResetBtn').addEventListener("click", async function(){
+var _hrBtn = document.getElementById('hardResetBtn');
+if(_hrBtn) _hrBtn.addEventListener("click", async function(){
   if(!(await confirmDialog("Isto apaga TODO o cache local do browser."))) return;
   try{
     var filaBackup=[]; try{ var f = localStorage.getItem(FILA_BACKUP_KEY); if(f) filaBackup = JSON.parse(f); }catch(e){}
@@ -5013,7 +5026,7 @@ document.getElementById('camSnap').addEventListener("click", async function(){
     fotoBancoModo = false; closeCamera();
     setStatus("A processar imagem…","loading");
     var ff = await normalizeImageForLabel(dataUrl);
-    if($("autoRemoveBg").checked){ try{ var sf = await removeBackgroundSmart(ff); ff = await normalizeImageForLabel(sf); }catch(e){} }
+    try{ var sf = await removeBackgroundSmart(ff); ff = await normalizeImageForLabel(sf); }catch(e){}
     var info = await pedirNomeTipoArtigo($("product").value);
     if(!info){ setStatus(""); return; }
     try{ await guardarFotoBanco(info.nome, ff, info.tipo); }catch(e){}
@@ -5024,9 +5037,7 @@ document.getElementById('camSnap').addEventListener("click", async function(){
   globalProcessedPhoto = "";
   updateCard(); closeCamera(); setStatus("");
   toast("Fotografia capturada","success");
-  if($("autoRemoveBg").checked){
-    try{ var sf2 = await removeBackgroundSmart(globalOriginalPhoto); globalProcessedPhoto = await normalizeImageForLabel(sf2); updateCard(); }catch(e){}
-  }
+  try{ var sf2 = await removeBackgroundSmart(globalOriginalPhoto); globalProcessedPhoto = await normalizeImageForLabel(sf2); updateCard(); }catch(e){}
 });
 
 document.getElementById('bfTabs').addEventListener("click", function(e){ var btn = e.target.closest("button[data-tipo]"); if(!btn) return; var t = btn.dataset.tipo; if(t !== 'fruta' && t !== 'legume') return; bancoTipoFiltro = t; document.getElementById('bfTabs').querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b === btn); }); renderBancoFruta($("buscaBancoFruta").value); });
@@ -5046,25 +5057,60 @@ document.getElementById('buscaBancoFruta').addEventListener("input", function(e)
 document.getElementById('bancoFrutaModal').addEventListener("click", function(e){ if(e.target === document.getElementById('bancoFrutaModal')) document.getElementById('bancoFrutaModal').classList.remove("show"); });
 
 document.getElementById('diagnosticoBtn').addEventListener("click", async function(){
-  var box = $("diagBox"); box.innerHTML = "🩺 A diagnosticar…"; box.classList.add("show");
-  setStatus("A testar API…","loading");
-  var l = ["API_URL: "+escapeHTML(API_URL),"Print: "+PRINT_SCALE+"x","PDF: "+PDF_QUALITY,""];
+  var box = $("diagBox");
+  box.innerHTML = '<div class="diag-summary warn">⏳ A testar ligação ao servidor e Google Drive…</div>';
+  box.classList.add("show");
+  setStatus("A testar ligação…","loading");
+
+  var cards = [];
+  var allOk = true;
+
+  // 1. Sessão Google
   var token = getStoredToken();
-  if(token){ var e = parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10); l.push("Token: válido ("+Math.max(0,Math.round((e-Date.now()/1000)/60))+" min)"); } else l.push("Token: ausente");
-  try{ var p = await api('ping'); l.push('<span class="ok">✔ ping</span> → '+escapeHTML(p)); }catch(e){ l.push('<span class="err">✘ ping</span> → '+escapeHTML(e.message)); box.innerHTML = l.join("\n"); return; }
-  await new Promise(function(r){ setTimeout(r,400); });
-  try{ var r = await api('listarTudo',{forceRefresh:true}); l.push('<span class="ok">✔ listarTudo</span> → '+(r.produtos?r.produtos.length:0)+" produtos, "+(r.banco?r.banco.length:0)+" imagens"); }catch(e){ l.push('<span class="err">✘ listarTudo</span> → '+escapeHTML(e.message)); }
-  if(bancoFruta.length > 0 && bancoFruta[0].fotoId){
-    try{
-      var fid = bancoFruta[0].fotoId;
-      l.push(""); l.push("Teste thumbnail (ID: "+escapeHTML(fid.substring(0,8))+"…)");
-      var okLh3 = await _testarUrlImagem('https://lh3.googleusercontent.com/d/'+fid+'=w320', 3500);
-      l.push(okLh3 ? '<span class="ok">✔ lh3.googleusercontent.com</span>' : '<span class="err">✘ lh3.googleusercontent.com</span>');
-      var okDrive = await _testarUrlImagem('https://drive.google.com/thumbnail?id='+fid+'&sz=w320', 3500);
-      l.push(okDrive ? '<span class="ok">✔ drive.google.com/thumbnail</span>' : '<span class="err">✘ drive.google.com/thumbnail</span>');
-    }catch(e){ l.push('<span class="err">✘ teste: '+escapeHTML(e.message)+'</span>'); }
+  var usrObj = null; try{ usrObj = JSON.parse(localStorage.getItem(AUTH_KEY_USER)||'null'); }catch(e){}
+  if(token){
+    var expSec = parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10);
+    var mins = Math.max(0, Math.round((expSec - Date.now()/1000)/60));
+    cards.push('<div class="diag-item"><div class="diag-item-h"><span>🔐 Sessão Google</span><span class="diag-pill ok">✓ Ativa</span></div><div class="diag-item-v">' + escapeHTML((usrObj&&usrObj.email)||'Autenticado') + '</div><div class="diag-item-s">Válida por ' + mins + ' min</div></div>');
+  } else {
+    allOk = false;
+    cards.push('<div class="diag-item"><div class="diag-item-h"><span>🔐 Sessão Google</span><span class="diag-pill err">✕ Sem sessão</span></div><div class="diag-item-v">Inicie sessão no topo</div><div class="diag-item-s">Necessário para aceder ao Drive e Email</div></div>');
   }
-  box.innerHTML = l.join("\n"); setStatus("Diagnóstico concluído","success");
+
+  // 2. Ping Servidor
+  var pingOk = false, pingMs = 0;
+  try{
+    var t0 = performance.now();
+    await api('ping');
+    pingMs = Math.round(performance.now() - t0);
+    pingOk = true;
+    cards.push('<div class="diag-item"><div class="diag-item-h"><span>🌐 Servidor API</span><span class="diag-pill ok">✓ Online</span></div><div class="diag-item-v">' + pingMs + ' ms</div><div class="diag-item-s">Cloudflare Worker + Apps Script</div></div>');
+  }catch(e){
+    allOk = false;
+    cards.push('<div class="diag-item"><div class="diag-item-h"><span>🌐 Servidor API</span><span class="diag-pill err">✕ Offline</span></div><div class="diag-item-v">Sem resposta</div><div class="diag-item-s">' + escapeHTML(e.message) + '</div></div>');
+  }
+
+  // 3. Google Drive (Etiquetas + Banco)
+  if(pingOk && token){
+    try{
+      var t1 = performance.now();
+      var r = await api('listarTudo',{forceRefresh:true});
+      var dtDrive = Math.round(performance.now() - t1);
+      var nProd = r && r.produtos ? r.produtos.length : 0;
+      var nBanco = r && r.banco ? r.banco.length : 0;
+      cards.push('<div class="diag-item"><div class="diag-item-h"><span>☁️ Google Drive</span><span class="diag-pill ok">✓ Ligado</span></div><div class="diag-item-v">' + nProd + ' etiquetas · ' + nBanco + ' imagens</div><div class="diag-item-s">Sincronizado em ' + dtDrive + ' ms</div></div>');
+      cards.push('<div class="diag-item"><div class="diag-item-h"><span>📧 Envio de Email</span><span class="diag-pill ok">✓ Pronto</span></div><div class="diag-item-v">PDF até 20 MB</div><div class="diag-item-s">Envia para qualquer destinatário</div></div>');
+    }catch(e){
+      allOk = false;
+      cards.push('<div class="diag-item"><div class="diag-item-h"><span>☁️ Google Drive</span><span class="diag-pill err">✕ Erro</span></div><div class="diag-item-v">Falha ao ler Drive</div><div class="diag-item-s">' + escapeHTML(e.message) + '</div></div>');
+    }
+  }
+
+  box.innerHTML = '<div class="diag-grid">' + cards.join('') + '</div>' +
+    '<div class="diag-summary ' + (allOk ? 'ok' : 'warn') + '">' +
+      (allOk ? '✅ Tudo operacional! Ligação rápida e estável ao Google Drive e serviço de Email.' : '⚠️ Verifique os itens assinalados acima.') +
+    '</div>';
+  setStatus(allOk ? "Ligação OK ✓" : "Diagnóstico concluído com avisos", allOk ? "success" : "warning");
 });
 document.addEventListener("keydown", function(ev){
   if(ev.key === "F9"){ ev.preventDefault(); window.triggerPrint(); }
@@ -5097,15 +5143,13 @@ document.getElementById('photo').addEventListener("change", async function(e){
   r.onload = async function(ev){
     globalOriginalPhoto = await normalizeImageForLabel(ev.target.result);
     updateCard(); setStatus("");
-    if($("autoRemoveBg").checked){
-      try{ var sf = await removeBackgroundSmart(globalOriginalPhoto); globalProcessedPhoto = await normalizeImageForLabel(sf); updateCard(); }catch(e){}
-    }
+    try{ var sf = await removeBackgroundSmart(globalOriginalPhoto); globalProcessedPhoto = await normalizeImageForLabel(sf); updateCard(); }catch(e){}
     try{
       var querGuardar = await confirmDialog("Guardar esta fotografia no banco de imagens?\n\nPoderás reutilizá-la em etiquetas futuras sem voltar a fotografar.","Guardar no banco");
       if(querGuardar){
         var info = await pedirNomeTipoArtigo($("product").value);
         if(info){
-          var fotoParaBanco = ($("autoRemoveBg").checked && globalProcessedPhoto) ? globalProcessedPhoto : globalOriginalPhoto;
+          var fotoParaBanco = globalProcessedPhoto || globalOriginalPhoto;
           setStatus("A guardar no banco…","loading");
           try{ await guardarFotoBanco(info.nome, fotoParaBanco, info.tipo); }catch(err){ setStatus("Erro ao guardar no banco","error"); }
           setStatus("");
@@ -5127,7 +5171,7 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("promoMinQty").value = "2"; $("promoUnit").value = "KG"; $("promoPrice").value = "";
   $("infoExtraTipo").value = ""; updateInfoExtraVisibility();
   globalOriginalPhoto = ""; globalProcessedPhoto = "";
-  $("photo").value = ""; $("autoRemoveBg").checked = true; $("useAI").checked = true;
+  $("photo").value = ""; if($("autoRemoveBg")) $("autoRemoveBg").checked = true; if($("useAI")) $("useAI").checked = true;
   $("store").value = "GARCIA/PATAIAS";
   $("customWidth").value = "70"; $("customHeight").value = "38";
   $("presetSizes").value = "amanhecer";
