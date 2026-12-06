@@ -382,9 +382,10 @@ function escapeAttr(s){ return escapeHTML(s); }
 function _candidatosThumb(fotoId, size){
   if(!fotoId) return [];
   var s = Math.max(120, Math.min(1600, parseInt(size,10) || THUMB_GRID_2X));
+  // Usar -rw (WebP transparente) primeiro para preservar 100% do fundo transparente sem ficar preto!
   return [
+    'https://lh3.googleusercontent.com/d/' + fotoId + '=w' + s + '-rw',
     'https://lh3.googleusercontent.com/d/' + fotoId + '=w' + s,
-    'https://lh3.googleusercontent.com/d/' + fotoId + '=w' + s + '-h' + s + '-p-k-nu',
     'https://lh3.googleusercontent.com/d/' + fotoId + '=w' + s + '-h' + s + '-p-k-nu-rw',
     'https://drive.google.com/thumbnail?id=' + fotoId + '&sz=w' + s
   ];
@@ -393,7 +394,7 @@ function _candidatosThumb(fotoId, size){
 function thumbUrl(id, size){ var c = _candidatosThumb(id, size); return c.length ? c[0] : ''; }
 function thumbUrlApply(id){
   if(!id) return '';
-  return 'https://lh3.googleusercontent.com/d/' + id + '=w' + THUMB_APPLY;
+  return 'https://lh3.googleusercontent.com/d/' + id + '=w' + THUMB_APPLY + '-rw';
 }
 
 var _thumbMemCache = Object.create(null);
@@ -706,15 +707,15 @@ function pedirNomeTipoArtigo(v0){
     var tipoSel=null;
     function at(){
       boxTipo.querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b.dataset.tipo===tipoSel); });
-      var nOk=(input.value||"").trim().length>0, tOk=(tipoSel==="fruta"||tipoSel==="legume");
+      var nOk=(input.value||"").trim().length>0, tOk=(tipoSel==="fruta"||tipoSel==="legume"||tipoSel==="outro");
       confirmBtn.disabled=!(nOk&&tOk);
-      if(hintEl){ if(!tOk){ hintEl.textContent="⚠️ Escolha obrigatória: Fruta ou Legume"; hintEl.removeAttribute("data-ok"); } else { hintEl.textContent="📁 Guardar em: "+((tipoSel==="legume")?"Banco de Legumes":"Banco de Frutas"); hintEl.setAttribute("data-ok","1"); } }
+      if(hintEl){ if(!tOk){ hintEl.textContent="⚠️ Escolha obrigatória: Fruta, Legume ou Outro Produto"; hintEl.removeAttribute("data-ok"); } else { hintEl.textContent="📁 Guardar em: "+(tipoSel==="legume"?"Banco de Legumes":(tipoSel==="outro"?"Banco de Outros Produtos":"Banco de Frutas")); hintEl.setAttribute("data-ok","1"); } }
     }
     boxTipo.querySelectorAll("button").forEach(function(b){ b.onclick=function(){ tipoSel=b.dataset.tipo; at(); }; });
     input.oninput=at; at(); modal.classList.add("show");
     setTimeout(function(){ if(input.value.trim()){ input.focus(); input.select(); } },60);
     function fechar(r){ modal.classList.remove("show"); confirmBtn.onclick=null; document.getElementById("saveBancoCancel").onclick=null; input.onkeydown=null; input.oninput=null; modal.onclick=null; boxTipo.querySelectorAll("button").forEach(function(b){ b.onclick=null; }); resolve(r); }
-    confirmBtn.onclick=function(){ var v=(input.value||"").trim().toUpperCase(); if(!v){ toast("Escreva um nome.","warning"); return; } if(tipoSel!=="fruta"&&tipoSel!=="legume"){ toast("Escolha Fruta ou Legume.","warning"); return; } fechar({nome:v,tipo:tipoSel}); };
+    confirmBtn.onclick=function(){ var v=(input.value||"").trim().toUpperCase(); if(!v){ toast("Escreva um nome.","warning"); return; } if(tipoSel!=="fruta"&&tipoSel!=="legume"&&tipoSel!=="outro"){ toast("Escolha Fruta, Legume ou Outro Produto.","warning"); return; } fechar({nome:v,tipo:tipoSel}); };
     document.getElementById("saveBancoCancel").onclick=function(){ fechar(null); };
     input.onkeydown=function(e){ if(e.key==="Enter"){ e.preventDefault(); if(!confirmBtn.disabled) confirmBtn.click(); } if(e.key==="Escape"){ e.preventDefault(); fechar(null); } };
     modal.onclick=function(e){ if(e.target===modal) fechar(null); };
@@ -2127,7 +2128,7 @@ async function saveDbAndQueue(){
   }
 }
 
-function updateBancoCounts(){ var f=0,l=0; bancoFruta.forEach(function(x){ if(x.tipo==='legume') l++; else if(x.tipo==='fruta') f++; }); if($("bfCountFruta")) $("bfCountFruta").textContent = f; if($("bfCountLegume")) $("bfCountLegume").textContent = l; }
+function updateBancoCounts(){ var f=0,l=0,o=0; bancoFruta.forEach(function(x){ if(x.tipo==='legume') l++; else if(x.tipo==='outro') o++; else if(x.tipo==='fruta') f++; }); if($("bfCountFruta")) $("bfCountFruta").textContent = f; if($("bfCountLegume")) $("bfCountLegume").textContent = l; if($("bfCountOutro")) $("bfCountOutro").textContent = o; }
 
 function dedupeBancoFruta(lista){
   var arr = ensureArray(lista);
@@ -2190,14 +2191,15 @@ function renderBancoFruta(filtro){
   });
   updateBancoCounts();
   if(lista.length === 0){
-    c.innerHTML = '<div class="bf-empty">' + (bancoFruta.length===0 ? 'Nenhuma imagem no banco ainda.' : (bancoTipoFiltro==='fruta'?'Sem frutas com esse filtro.':'Sem legumes com esse filtro.')) + '</div>';
+    var msgVazio = bancoFruta.length===0 ? 'Nenhuma imagem no banco ainda.' : (bancoTipoFiltro==='fruta' ? 'Sem frutas com esse filtro.' : (bancoTipoFiltro==='legume' ? 'Sem legumes com esse filtro.' : 'Sem outros produtos ainda. Usa "Fotografar para o banco" ou carrega uma foto e escolhe "Outro Produto".'));
+    c.innerHTML = '<div class="bf-empty">' + msgVazio + '</div>';
     return;
   }
 
   var frag = document.createDocumentFragment();
   for(var i = 0; i < lista.length; i++){
     var f = lista[i];
-    var tipo = (f.tipo === 'legume') ? 'legume' : 'fruta';
+    var tipo = (f.tipo === 'legume') ? 'legume' : (f.tipo === 'outro' ? 'outro' : 'fruta');
     var card = document.createElement('div');
     card.className = 'bf-card';
     card.dataset.fotoId = f.fotoId || '';
@@ -2227,7 +2229,7 @@ function renderBancoFruta(filtro){
 
     var tag = document.createElement('span');
     tag.className = 'bf-tag ' + tipo;
-    tag.textContent = tipo === 'legume' ? '🥬 Legume' : '🍎 Fruta';
+    tag.textContent = tipo === 'legume' ? '🥬 Legume' : (tipo === 'outro' ? '📦 Outro' : '🍎 Fruta');
 
     var nome = document.createElement('div');
     nome.className = 'bf-nome';
@@ -3393,9 +3395,9 @@ window.diagnosticarBanco = async function(){
   var bx = document.getElementById('diagBox');
   if(bx){ bx.classList.add('show'); bx.innerHTML = '<div class="diag-summary warn">⏳ A verificar banco de imagens…</div>'; }
   setStatus("A verificar banco de imagens…","loading");
-  var frutas = 0, legumes = 0, semId = 0;
+  var frutas = 0, legumes = 0, outros = 0, semId = 0;
   bancoFruta.forEach(function(f){
-    if(f.tipo === 'legume') legumes++; else frutas++;
+    if(f.tipo === 'legume') legumes++; else if(f.tipo === 'outro') outros++; else frutas++;
     if(!f.fotoId) semId++;
   });
   if(bancoFruta.length === 0){
@@ -3416,13 +3418,13 @@ window.diagnosticarBanco = async function(){
       '<div class="diag-item">' +
         '<div class="diag-item-h"><span>🖼️ ' + escapeHTML(f.nome || 'Imagem ' + (i+1)) + '</span><span class="diag-pill ' + (ok?'ok':'err') + '">' + (ok?'✓ OK':'✕ Falha') + '</span></div>' +
         '<div class="diag-item-v">' + (ok ? dt + ' ms' : 'Não carregou') + '</div>' +
-        '<div class="diag-item-s">' + (f.tipo === 'legume' ? 'Legume' : 'Fruta') + ' · Google Drive</div>' +
+        '<div class="diag-item-s">' + (f.tipo === 'legume' ? 'Legume' : (f.tipo === 'outro' ? 'Outro Produto' : 'Fruta')) + ' · Google Drive</div>' +
       '</div>'
     );
   }
   var avgMs = okCount ? Math.round(totalLat / okCount) : 0;
   var summaryHtml = '<div class="diag-grid">' +
-    '<div class="diag-item"><div class="diag-item-h"><span>📚 Total no Banco</span><span class="diag-pill ok">' + bancoFruta.length + '</span></div><div class="diag-item-v">' + frutas + ' frutas · ' + legumes + ' legumes</div><div class="diag-item-s">' + (semId ? semId + ' sem ficheiro associado' : 'Todos com ficheiro válido') + '</div></div>' +
+    '<div class="diag-item"><div class="diag-item-h"><span>📚 Total no Banco</span><span class="diag-pill ok">' + bancoFruta.length + '</span></div><div class="diag-item-v">' + frutas + ' frutas · ' + legumes + ' legumes · ' + outros + ' outros</div><div class="diag-item-s">' + (semId ? semId + ' sem ficheiro associado' : 'Todos com ficheiro válido') + '</div></div>' +
     cards.join('') +
   '</div>' +
   '<div class="diag-summary ' + (okCount === amostra.length ? 'ok' : (okCount > 0 ? 'warn' : 'err')) + '">' +
@@ -3653,7 +3655,7 @@ document.getElementById('camSnap').addEventListener("click", async function(){
   try{ var sf2 = await removeBackgroundSmart(globalOriginalPhoto); globalProcessedPhoto = await normalizeImageForLabel(sf2); updateCard(); }catch(e){}
 });
 
-document.getElementById('bfTabs').addEventListener("click", function(e){ var btn = e.target.closest("button[data-tipo]"); if(!btn) return; var t = btn.dataset.tipo; if(t !== 'fruta' && t !== 'legume') return; bancoTipoFiltro = t; document.getElementById('bfTabs').querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b === btn); }); renderBancoFruta($("buscaBancoFruta").value); });
+document.getElementById('bfTabs').addEventListener("click", function(e){ var btn = e.target.closest("button[data-tipo]"); if(!btn) return; var t = btn.dataset.tipo; if(t !== 'fruta' && t !== 'legume' && t !== 'outro') return; bancoTipoFiltro = t; document.getElementById('bfTabs').querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", b === btn); }); renderBancoFruta($("buscaBancoFruta").value); });
 
 function _abrirBancoFrom(presetTipo){
   bancoTipoFiltro = presetTipo || 'fruta';

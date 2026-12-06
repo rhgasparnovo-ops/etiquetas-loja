@@ -321,7 +321,7 @@
           <div class="fld">
             <label>Imagem da Etiqueta</label>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-              <button type="button" class="btn btn-ghost" id="bancoEditorBtn">📚 Abrir Banco de Frutas e Legumes</button>
+              <button type="button" class="btn btn-ghost" id="bancoEditorBtn">📚 Abrir Banco de Imagens</button>
               <button type="button" class="btn-remove-photo" id="removePhotoEditorBtn">🗑️ Remover imagem</button>
             </div>
           </div>
@@ -572,11 +572,12 @@
     <h3>📷 Guardar foto no banco</h3>
     <p>Escolhe a pasta de destino e dá um nome ao artigo.</p>
     <span class="tipo-label-title">1. Pasta de destino *</span>
-    <div class="tipo-selector" id="saveBancoTipo">
+    <div class="tipo-selector tipo-selector-3" id="saveBancoTipo">
       <button type="button" data-tipo="fruta"><span class="tipo-icon">🍎</span><span class="tipo-label">Fruta</span></button>
       <button type="button" data-tipo="legume"><span class="tipo-icon">🥬</span><span class="tipo-label">Legume</span></button>
+      <button type="button" data-tipo="outro"><span class="tipo-icon">📦</span><span class="tipo-label">Outro Produto</span></button>
     </div>
-    <div class="tipo-hint" id="saveBancoTipoHint">⚠️ Escolha obrigatória: Fruta ou Legume</div>
+    <div class="tipo-hint" id="saveBancoTipoHint">⚠️ Escolha obrigatória: Fruta, Legume ou Outro Produto</div>
     <span class="tipo-label-title">2. Nome do artigo *</span>
     <input id="saveBancoName" type="text" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;font-weight:700">
     <div class="name-modal-actions">
@@ -625,12 +626,13 @@
 <div class="modal" id="bancoFrutaModal">
   <div style="background:#fff;border-radius:var(--r-xl);padding:20px;max-width:1100px;width:100%;max-height:92vh;overflow:auto">
     <div class="bf-modal-header">
-      <h3 style="margin:0;font-size:17px;font-weight:800">📚 Banco de Frutas e Legumes</h3>
+      <h3 style="margin:0;font-size:17px;font-weight:800">📚 Banco de Imagens</h3>
       <button id="fecharBancoFruta" class="btn btn-ghost btn-sm" type="button">✕</button>
     </div>
     <div class="bf-tabs" id="bfTabs">
       <button type="button" data-tipo="fruta" class="active">🍎 Frutas <span class="bf-count" id="bfCountFruta">0</span></button>
       <button type="button" data-tipo="legume">🥬 Legumes <span class="bf-count" id="bfCountLegume">0</span></button>
+      <button type="button" data-tipo="outro">📦 Outros <span class="bf-count" id="bfCountOutro">0</span></button>
     </div>
     <div class="bf-search-row"><input id="buscaBancoFruta" placeholder="🔍 Procurar…" autocapitalize="characters" spellcheck="false"></div>
     <div id="gradeBancoFruta" class="bf-grid"></div>
@@ -665,10 +667,11 @@
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
       <input id="imSearch" type="search" placeholder="🔍 Procurar imagem no Drive…" style="flex:1;min-width:180px">
-      <select id="imFilterTipo" style="width:auto;min-width:130px">
-        <option value="">Todas</option>
-        <option value="fruta">Frutas</option>
-        <option value="legume">Legumes</option>
+      <select id="imFilterTipo" style="width:auto;min-width:140px">
+        <option value="">Todas as pastas</option>
+        <option value="fruta">🍎 Frutas</option>
+        <option value="legume">🥬 Legumes</option>
+        <option value="outro">📦 Outros Produtos</option>
       </select>
     </div>
     <div id="imgMgrGrid" class="img-mgr-grid"><div class="empty-msg">A carregar imagens…</div></div>
