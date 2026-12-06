@@ -157,19 +157,21 @@
       }
     }
 
-    // 8. Nome do produto (metade esquerda da célula, acima do código de barras)
+    // 8. Nome do produto (metade esquerda da célula, acima do código de barras e da linha "Válido de")
+    var minY = tokens[tokens.length - 1].y;
     var leftLimit = colLeft + colWidth * 0.56;
     var nameTokens = tokens.filter(function (t) {
       var s = t.str.trim();
       if (!s) return false;
       if (t.x > leftLimit) return false;
+      if (t.y <= minY + 10) return false; // ignora toda a linha inferior ("Válido de ... a ...")
       if (/^V[áa]lido\s+de/i.test(s)) return false;
       if (/^Antes:/i.test(s)) return false;
       if (/^Pre[çc]o\s+por/i.test(s)) return false;
       if (/^IVA:/i.test(s)) return false;
       if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
       if (/^[\d\s]{5,}$/.test(s)) return false; // dígitos do código de barras
-      if (/^\d$/.test(s) && t.y < (tokens[tokens.length - 1].y + 28)) return false; // primeiro dígito isolado do EAN
+      if (/^\d$/.test(s) && t.y < (minY + 30)) return false; // primeiro dígito isolado do EAN
       if (/^\+0[.,]10/i.test(s)) return false;
       if (/^€$/.test(s) || /^[\d.,]+€?$/.test(s)) return false;
       return true;
@@ -400,7 +402,7 @@
           '</div>' +
           '<div class="pdf-imp-antes">' +
             '<label>Antes (€)</label>' +
-            '<input type="text" inputmode="decimal" class="pdf-antes-input' + (isWarn ? ' needs-fix' : '') + '" data-idx="' + i + '" value="' + esc(it.oldPrice) + '" placeholder="Sem Antes">' +
+            '<input type="text" inputmode="decimal" class="pdf-antes-input' + (isWarn ? ' needs-fix' : '') + '" data-idx="' + i + '" value="' + esc(it.oldPrice) + '" placeholder="—">' +
           '</div>' +
         '</div>'
       );
