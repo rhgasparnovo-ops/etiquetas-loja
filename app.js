@@ -3023,10 +3023,10 @@ function getPrintDimensions(format,baseDims){
 function construirPaginasA4(container,groups,amanhecerQueue){
   for(var i=0;i<amanhecerQueue.length;i+=21){
     var chunk = amanhecerQueue.slice(i,i+21);
-    var wrapper = document.createElement("div"); wrapper.className = "print-page-wrapper";
+    var wrapper = document.createElement("div"); wrapper.className = "print-page-wrapper is-amanhecer";
     var grid = document.createElement("div"); grid.className = "print-sheet-amanhecer";
-    chunk.forEach(function(data,idx){
-      var dims = {width:66,height: idx<3?38:40};
+    chunk.forEach(function(data){
+      var dims = {width:70,height:40};
       var c = buildLabelClone(data,dims,true);
       c.style.setProperty("width","66mm","important");
       c.style.setProperty("height",(idx<3?38:40)+"mm","important");
@@ -3172,11 +3172,11 @@ async function gerarPDFBlob(){
         try{ if(typeof im.decode === 'function'){ await im.decode(); } }catch(e){}
       }
     }
-    async function rl(el){
+    async function rl(el, isAmanhecer){
       el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
       el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
-      el.style.border = "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
-      el.style.overflow = "hidden"; el.style.setProperty("padding", "1.2mm 1.8mm", "important");
+      el.style.border = isAmanhecer ? "none" : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
+      el.style.overflow = "hidden"; el.style.setProperty("padding", isAmanhecer ? "2.2mm 3.2mm" : "1.2mm 1.8mm", "important");
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
       fitPrintCardClean(el);
@@ -3190,8 +3190,8 @@ async function gerarPDFBlob(){
       rz.removeChild(el);
       return du;
     }
-    var fp = true; var ARH = [38,40,40,40,40,40,40]; var ACW = 66, OFF = 6;
-    var BL = OFF + (198 - ACW*3)/2, BT = OFF;
+    var fp = true; var ARH = [40,40,40,40,40,40,40]; var ACW = 70;
+    var BL = 0, BT = 0;
     for(var i=0;i<aq.length;i+=21){
       var ch = aq.slice(i,i+21);
       if(!fp) doc.addPage(); fp = false;
@@ -3202,11 +3202,11 @@ async function gerarPDFBlob(){
           var idx = r*3+c; if(idx>=ch.length) break;
           var x = BL + c*ACW + (offsetX||0);
           var data = ch[idx];
-          var el = buildLabelClone(data,{width:66,height:rh},true);
-          el.style.width = "66mm"; el.style.height = rh+"mm";
+          var el = buildLabelClone(data,{width:70,height:rh},true);
+          el.style.width = "70mm"; el.style.height = rh+"mm";
           el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
-          var du = await rl(el);
-          doc.addImage(du,'JPEG',x,yr,66,rh);
+          var du = await rl(el, true);
+          doc.addImage(du,'JPEG',x,yr,70,rh);
         }
       }
     }
