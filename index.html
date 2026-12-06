@@ -389,7 +389,10 @@
 
       <section class="view view-fila">
         <div class="card">
-          <div class="card-h"><div class="ic">🖨️</div><h3>Fila de Impressão</h3><span class="badge" id="queueBadge">0</span></div>
+          <div class="card-h">
+            <div class="ic">🖨️</div><h3>Fila de Impressão</h3><span class="badge" id="queueBadge">0</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="importPdfFilaBtn" style="margin-left:auto">📄 Importar PDF Amanhecer</button>
+          </div>
           <div id="queueListContainer"><div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div></div>
         </div>
       </section>
@@ -454,6 +457,11 @@
             <button type="button" class="btn btn-primary btn-sm" id="addUserBtn">➕ Autorizar</button>
           </div>
           <div id="teamUsersList" class="team-users-list"><div class="empty-msg" style="padding:14px">A carregar equipa autorizada…</div></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><div class="ic">📄</div><h3>Importar Folheto PDF Amanhecer</h3></div>
+          <p class="cal-hint" style="margin-bottom:10px">Carregue o PDF oficial de etiquetas da Amanhecer para converter todas as etiquetas automaticamente para o design da sua loja, rever artigos sem preço "Antes" e enviar direto para a Fila de Impressão.</p>
+          <button class="btn btn-primary" id="importPdfAmanhecerBtn" type="button">📄 Importar PDF Oficial Amanhecer</button>
         </div>
         <div class="card">
           <div class="card-h"><div class="ic">🖼️</div><h3>Imagens do Drive (Editar &amp; Otimizar)</h3></div>
@@ -715,9 +723,66 @@
   </div>
 </div>
 
+<input type="file" id="pdfAmanhecerInput" accept="application/pdf,.pdf" hidden>
+
+<div class="modal" id="pdfImportModal">
+  <div class="modal-card pdf-imp-modal-card">
+    <div class="modal-head">
+      <h3>📄 Importar PDF Oficial Amanhecer</h3>
+      <button id="pdfImpCloseBtn" class="btn btn-ghost btn-sm" type="button">✕</button>
+    </div>
+    <div class="pdf-imp-controls">
+      <div class="pdf-imp-selects">
+        <div class="fld">
+          <label for="pdfImpFormat">Formato das etiquetas</label>
+          <select id="pdfImpFormat">
+            <option value="amanhecer" selected>⭐ Amanhecer · 70×38 mm (21/folha)</option>
+            <option value="50x30">🏷️ Mini · 50×30 mm</option>
+            <option value="80x60">🆕 6×8 · 80×60 mm</option>
+            <option value="90x45">🥩 Talho/Padaria · 90×45 mm</option>
+            <option value="125x80">🍎 Suporte · 125×80 mm</option>
+            <option value="100x70">🏷️ Cartaz · 100×70 mm</option>
+            <option value="A6">📄 A6 · 148×105 mm</option>
+            <option value="A5">📄 A5 · 210×148 mm</option>
+            <option value="A4">📢 Cartaz A4 · 210×297 mm</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label for="pdfImpStamp">Selo Promocional</label>
+          <select id="pdfImpStamp">
+            <option value="EM FOLHETO" selected>EM FOLHETO</option>
+            <option value="">Sem selo</option>
+            <option value="OPORTUNIDADE">OPORTUNIDADE</option>
+            <option value="SUPER PREÇO">SUPER PREÇO</option>
+            <option value="BAIXA PREÇO">BAIXA PREÇO</option>
+            <option value="DESCONTO">DESCONTO</option>
+            <option value="ANIVERSÁRIO">ANIVERSÁRIO</option>
+            <option value="PREÇO IMBATÍVEL">PREÇO IMBATÍVEL</option>
+            <option value="FIM DE SEMANA">FIM DE SEMANA</option>
+            <option value="NOVIDADE">NOVIDADE</option>
+            <option value="FRESCO">FRESCO</option>
+          </select>
+        </div>
+      </div>
+      <div id="pdfImpStats" class="pdf-imp-stats"></div>
+      <div class="pdf-imp-toolbar">
+        <input id="pdfImpSearch" type="search" placeholder="🔍 Filtrar artigo ou EAN…" autocapitalize="characters">
+        <button type="button" class="btn btn-soft btn-sm" id="pdfImpSelectAll">☑️ Todas / Nenhuma</button>
+        <button type="button" class="btn btn-ghost btn-sm pdf-warn-filter-btn" id="pdfImpFilterWarn" style="display:none">⚠️ Só sem Antes</button>
+      </div>
+    </div>
+    <div id="pdfImpList" class="pdf-imp-list"><div class="empty-msg">Selecione um ficheiro PDF…</div></div>
+    <div class="pdf-imp-footer">
+      <button type="button" class="btn btn-soft" id="pdfImpCancelBtn">Cancelar</button>
+      <button type="button" class="btn btn-success" id="pdfImpConfirmBtn" disabled>➕ Enviar para a Fila de Impressão</button>
+    </div>
+  </div>
+</div>
+
 <script src="./app.js" defer></script>
 <script src="./components/image-manager.js" defer></script>
 <script src="./components/header-ux.js" defer></script>
 <script src="./components/drive-tools.js" defer></script>
+<script src="./components/pdf-amanhecer.js" defer></script>
 </body>
 </html>

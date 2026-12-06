@@ -1266,6 +1266,44 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
 .team-admin-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:900;flex-shrink:0}
 .team-del-btn{min-height:36px!important;padding:0 12px!important;border-radius:10px!important;background:#fef2f2!important;color:#b91c1c!important;border:1px solid #fecaca!important;font-size:12px!important;font-weight:800!important;cursor:pointer;flex-shrink:0}
 .team-del-btn:hover{background:#fee2e2!important}
+/* === IMPORTADOR PDF OFICIAL AMANHECER === */
+.pdf-imp-modal-card{max-width:860px!important;width:96vw!important;max-height:92vh!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+.pdf-imp-controls{display:flex;flex-direction:column;gap:10px;padding-bottom:10px;border-bottom:1px solid #e2e8f0;flex-shrink:0}
+.pdf-imp-selects{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pdf-imp-stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pdf-stat-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#f1f5f9;color:#334155;font-size:12px;font-weight:700}
+.pdf-stat-pill.ok{background:#ecfdf5;color:#047857}
+.pdf-stat-pill.warn{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+.pdf-imp-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pdf-imp-toolbar input[type=search]{flex:1 1 200px;min-height:42px;padding:0 12px;border-radius:11px;border:1.5px solid #cbd5e1;font-size:14px}
+.pdf-warn-filter-btn.active{background:#f59e0b!important;color:#fff!important;border-color:#d97706!important}
+.pdf-imp-list{flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;min-height:180px}
+.pdf-imp-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #e2e8f0;transition:opacity .15s,border-color .15s}
+.pdf-imp-row.is-warn{border-color:#fbbf24;background:#fffbeb}
+.pdf-imp-row.is-off{opacity:.48;background:#f8fafc}
+.pdf-imp-chk{display:flex;align-items:center;cursor:pointer;flex-shrink:0}
+.pdf-imp-chk input{width:20px;height:20px;accent-color:var(--brand);cursor:pointer}
+.pdf-imp-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pdf-imp-title{font-size:13.5px;font-weight:800;color:#0f172a;line-height:1.25;word-break:break-word}
+.pdf-imp-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.pdf-price-tag{padding:2px 8px;border-radius:7px;background:#fef2f2;color:#b91c1c;font-size:12px;font-weight:900}
+.pdf-meta-chip{padding:2px 7px;border-radius:7px;background:#f1f5f9;color:#475569;font-size:11px;font-weight:700}
+.pdf-meta-chip.dep{background:#eff6ff;color:#1d4ed8}
+.pdf-warn-tag{padding:2px 8px;border-radius:7px;background:#fef3c7;color:#b45309;font-size:11px;font-weight:800;border:1px solid #fcd34d}
+.pdf-imp-antes{display:flex;flex-direction:column;gap:3px;flex-shrink:0;width:104px}
+.pdf-imp-antes label{font-size:10.5px;font-weight:800;color:#64748b;text-transform:uppercase}
+.pdf-antes-input{width:100%;height:38px;padding:0 8px;border-radius:9px;border:1.5px solid #cbd5e1;font-size:14px!important;font-weight:800;text-align:center;background:#fff}
+.pdf-antes-input.needs-fix{border-color:#f59e0b;background:#fffbeb}
+.pdf-imp-footer{display:flex;gap:10px;justify-content:flex-end;padding-top:10px;border-top:1px solid #e2e8f0;flex-shrink:0}
+@media (max-width:600px){
+  .pdf-imp-selects{grid-template-columns:1fr}
+  .pdf-imp-row{flex-wrap:wrap}
+  .pdf-imp-antes{width:100%;flex-direction:row;align-items:center;justify-content:space-between;padding-top:6px;border-top:1px dashed #e2e8f0}
+  .pdf-imp-antes-input{width:120px}
+  .pdf-imp-footer{flex-direction:column-reverse}
+  .pdf-imp-footer .btn{width:100%}
+}
+
 @media print{
   html,body{background:#ffffff!important;background-color:#ffffff!important;background-image:none!important;min-height:0!important;height:auto!important}
   #printZone,.print-page-wrapper,.print-sheet-amanhecer,.print-page-generic-grid{background:#ffffff!important;background-color:#ffffff!important;box-shadow:none!important}
