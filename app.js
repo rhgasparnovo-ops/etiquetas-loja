@@ -203,10 +203,36 @@ function parseJwt(token){ if(!token) return null; try{ var b=String(token).split
 function getStoredToken(){ try{ var t=localStorage.getItem(AUTH_KEY_JWT); var e=parseInt(localStorage.getItem(AUTH_KEY_EXP)||'0',10); if(!t||!e) return null; if(e-60<=Math.floor(Date.now()/1000)) return null; return t; }catch(e){ return null; } }
 function clearStoredToken(){ try{ localStorage.removeItem(AUTH_KEY_JWT); localStorage.removeItem(AUTH_KEY_EXP); localStorage.removeItem(AUTH_KEY_USER); }catch(e){} _currentUser=null; }
 function isAuthErrorMsg(msg){ return /Sem credenciais|Sessão inválida|Sessão expirada|Sessão corrompida|Conta revogada|Conta não autorizada/i.test(String(msg||'')); }
+function _resetLockLoginBtn(){
+  var lb = document.getElementById('lockGoogleLoginBtn');
+  if(lb){
+    lb.disabled = false;
+    var sp = lb.querySelector('span');
+    if(sp) sp.textContent = 'Entrar com Google';
+  }
+}
+function _setLockError(msg){
+  var el = document.getElementById('lockErrorMsg');
+  if(!el) return;
+  if(msg){
+    el.textContent = msg;
+    el.hidden = false;
+  } else {
+    el.textContent = '';
+    el.hidden = true;
+  }
+}
 function atualizarUICredenciais(needLogin){
   var card=document.getElementById('authCard'), t=document.getElementById('authTitle'), s=document.getElementById('authSub'), ic=document.getElementById('authIcon');
-  if(!card||!t||!s||!ic) return;
   var token=getStoredToken();
+  if(token){
+    document.body.classList.remove('auth-locked');
+    _setLockError('');
+    _resetLockLoginBtn();
+  } else {
+    document.body.classList.add('auth-locked');
+  }
+  if(!card||!t||!s||!ic) return;
   if(token){
     var info=_currentUser||(parseJwt(token)||{});
     card.classList.add('logged','logged-in');
@@ -256,10 +282,17 @@ async function _concluirLoginGoogle(payload){
     carregarTudo({manual:true});
   }catch(err){
     setStatus("Erro no login","error");
-    toast('Erro no login Google: '+err.message,'error',5500);
+    var errMsg = String((err && err.message) || 'Erro ao iniciar sessão');
+    if(/não autorizada|revogada/i.test(errMsg)){
+      _setLockError('🚫 ' + errMsg + '. Peça autorização ao administrador da loja.');
+    } else {
+      _setLockError('⚠️ ' + errMsg);
+    }
+    toast('Erro no login Google: '+errMsg,'error',5500);
   } finally {
     _loginInFlight = false;
     if(btn) btn.disabled = false;
+    _resetLockLoginBtn();
   }
 }
 window.handleCredentialResponse = async function(response){
@@ -274,6 +307,7 @@ function _garantirOAuthClient(){
       scope: 'openid email profile',
       callback: function(tokenResp){
         if(!tokenResp || tokenResp.error){
+          _resetLockLoginBtn();
           if(tokenResp && tokenResp.error !== 'access_denied'){
             toast('Login Google cancelado ou indisponível: '+(tokenResp.error_description||tokenResp.error),'warning');
           }
@@ -285,9 +319,11 @@ function _garantirOAuthClient(){
         }
       },
       error_callback: function(err){
+        _resetLockLoginBtn();
         setStatus("");
         if(err && err.type === 'popup_closed') return;
         if(err && err.type === 'popup_failed_to_open'){
+          _setLockError('⚠️ O browser bloqueou a janela do Google. Permita pop-ups para este site.');
           toast('O browser bloqueou a janela do Google. Permita pop-ups para este site.','warning',5500);
         }
       }

@@ -45,7 +45,26 @@
 <link rel="preload" href="./logo-amanhecer.png" as="image">
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body data-view="editor" data-format="normal">
+<body data-view="editor" data-format="normal" class="auth-locked">
+<div class="auth-lock-screen" id="authLockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="auth-lock-card">
+    <div class="auth-lock-logos">
+      <img src="logo-balcao.png" alt="Balcão Agrícola">
+      <div class="divider"></div>
+      <img src="logo-amanhecer.png" alt="Amanhecer">
+    </div>
+    <div class="auth-lock-badge">🔒 Acesso Exclusivo à Loja</div>
+    <h1 id="lockTitle">Etiquetas</h1>
+    <p class="auth-lock-sub">Esta página é privada e exclusiva para colaboradores autorizados. Entre com a sua conta Google da loja.</p>
+    <div class="auth-lock-err" id="lockErrorMsg" style="display:none"></div>
+    <button type="button" class="auth-google-btn auth-google-official" id="lockGoogleLoginBtn">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+      <span class="g-btn-spinner" aria-hidden="true"></span>
+      <span class="g-btn-text">Continuar com Google</span>
+    </button>
+    <p class="auth-lock-foot">Apenas emails autorizados podem aceder.</p>
+  </div>
+</div>
 <header class="app-header">
   <div class="hdr-inner">
     <div class="hdr-left">
@@ -422,6 +441,16 @@
       </section>
 
       <section class="view view-mais">
+        <div class="card">
+          <div class="card-h"><div class="ic">🔐</div><h3>Acessos Autorizados (Equipa)</h3></div>
+          <p class="cal-hint" style="margin-bottom:10px">Apenas os emails nesta lista podem entrar na aplicação. Adicione ou remova colaboradores facilmente a qualquer momento.</p>
+          <div class="team-add-row">
+            <input id="newUserEmail" type="email" placeholder="email.colega@gmail.com" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <input id="newUserName" type="text" placeholder="Nome (opcional)" autocomplete="off">
+            <button type="button" class="btn btn-primary btn-sm" id="addUserBtn">➕ Autorizar</button>
+          </div>
+          <div id="teamUsersList" class="team-users-list"><div class="empty-msg" style="padding:14px">A carregar equipa autorizada…</div></div>
+        </div>
         <div class="card">
           <div class="card-h"><div class="ic">🖼️</div><h3>Imagens do Drive (Editar &amp; Otimizar)</h3></div>
           <p class="cal-hint" style="margin-bottom:10px">Edite brilho, contraste, cor, remova fundos brancos e otimize as imagens guardadas no Google Drive para ocuparem menos espaço com máxima nitidez.</p>

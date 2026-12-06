@@ -1187,3 +1187,31 @@ body.mode-balcao .card-h h3{font-size:18px!important}
   .drive-filter-row .search-input-wrap{grid-column:auto}
   .db-card-actions{max-width:420px}
 }
+
+
+/* === ECRÃ DE ACESSO FECHADO (LOCK SCREEN) + GESTÃO DE EQUIPA AUTORIZADA === */
+.auth-lock-screen{display:none;position:fixed;inset:0;z-index:98000;background:linear-gradient(160deg,#fff5f6 0%,#f8fafc 55%,#f1f5f9 100%);padding:24px 16px;align-items:center;justify-content:center;overflow:auto}
+body.auth-locked .auth-lock-screen{display:flex!important}
+body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.auth-locked .floating-preview,body.auth-locked .floating-print,body.auth-locked .floating-pdf,body.auth-locked .floating-clear{display:none!important}
+.auth-lock-card{width:100%;max-width:410px;background:#fff;border-radius:22px;padding:28px 24px;border:1.5px solid #e2e8f0;box-shadow:0 24px 60px rgba(15,23,42,.12);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.auth-lock-logos{display:flex;align-items:center;justify-content:center;gap:14px;padding-bottom:6px}
+.auth-lock-logos img{height:40px;width:auto;object-fit:contain}
+.auth-lock-logos .divider{width:1.5px;height:30px;background:#e2e8f0}
+.auth-lock-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#fef2f2;color:var(--brand);border:1px solid #fecaca;font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.auth-lock-card h1{margin:0;font-size:24px;font-weight:900;color:#0f172a;letter-spacing:-.02em}
+.auth-lock-sub{margin:0;font-size:13.5px;line-height:1.5;color:#475569;font-weight:600}
+.auth-lock-err{width:100%;padding:11px 13px;border-radius:12px;background:#fef2f2;color:#b91c1c;border:1.5px solid #fecaca;font-size:13px;font-weight:800;line-height:1.35}
+.auth-lock-foot{margin:2px 0 0;font-size:11.5px;color:#94a3b8;font-weight:600}
+
+/* Cartão Equipa Autorizada em Mais */
+.team-add-row{display:grid;grid-template-columns:1.4fr 1fr auto;gap:8px;margin-bottom:12px}
+@media (max-width:640px){.team-add-row{grid-template-columns:1fr}}
+.team-users-list{display:flex;flex-direction:column;gap:8px}
+.team-user-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#f8fafc;border:1px solid #e2e8f0}
+.team-user-info{display:flex;flex-direction:column;min-width:0;gap:2px}
+.team-user-email{font-size:13px;font-weight:800;color:#0f172a;word-break:break-all}
+.team-user-name{font-size:11.5px;font-weight:600;color:#64748b}
+.team-admin-pill{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;font-size:11px;font-weight:900;flex-shrink:0}
+.team-del-btn{min-height:36px!important;padding:0 12px!important;border-radius:10px!important;background:#fef2f2!important;color:#b91c1c!important;border:1px solid #fecaca!important;font-size:12px!important;font-weight:800!important;cursor:pointer;flex-shrink:0}
+.team-del-btn:hover{background:#fee2e2!important}
+@media print{.auth-lock-screen{display:none!important}}
