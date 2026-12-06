@@ -1723,7 +1723,16 @@ function drawBarcode(svg,value){
     bits+="101";
     var tw=bits.length+22, ns="http://www.w3.org/2000/svg";
     svg.setAttribute("viewBox","0 0 "+tw+" 72"); svg.setAttribute("preserveAspectRatio","none");
-    for(var k=0;k<bits.length;k++){ if(bits[k]==="1"){ var r=document.createElementNS(ns,"rect"); r.setAttribute("x",k+11); r.setAttribute("y",0); r.setAttribute("width",1); r.setAttribute("height",62); r.setAttribute("fill","black"); svg.appendChild(r); } }
+    svg.setAttribute("shape-rendering","crispEdges");
+    for(var k=0;k<bits.length;){
+      if(bits[k]==="1"){
+        var run=1; while(k+run<bits.length && bits[k+run]==="1") run++;
+        var r=document.createElementNS(ns,"rect");
+        r.setAttribute("x",k+11); r.setAttribute("y",0); r.setAttribute("width",run); r.setAttribute("height",62); r.setAttribute("fill","#000000");
+        svg.appendChild(r);
+        k+=run;
+      } else { k++; }
+    }
     return;
   }
   if(/^\d{14}$/.test(clean)){ drawITF14(svg,clean); return; }
@@ -2511,16 +2520,18 @@ function autoFitFooterText(card){
   void footer.offsetHeight;
   var fw = footer.clientWidth; if(!fw) return;
   function totalWidth(){ var t = 0, n = 0; els.forEach(function(el){ if(el.style.display === "none") return; t += el.scrollWidth; n++; }); t += 2 * Math.max(0, n - 1); return t; }
-  var needed = totalWidth(); if(needed <= fw) return;
-  var ratio = (fw * 0.97) / needed; var baseSize = 0;
+  var needed = totalWidth();
+  var targetW = fw * 0.93;
+  if(needed <= targetW) return;
+  var ratio = targetW / needed; var baseSize = 0;
   els.forEach(function(el){ if(el.style.display === "none") return; var s = parseFloat(getComputedStyle(el).fontSize) || 0; if(s > baseSize) baseSize = s; });
   if(!baseSize) return;
   var newSize = Math.max(3, baseSize * ratio);
   els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
   void footer.offsetHeight;
   var tries = 0;
-  while(totalWidth() > fw - 1 && newSize > 3.2 && tries < 12){
-    newSize = Math.max(3.2, newSize * 0.93);
+  while(totalWidth() > targetW && newSize > 3.0 && tries < 14){
+    newSize = Math.max(3.0, newSize * 0.93);
     els.forEach(function(el){ if(el.style.display === "none") return; el.style.setProperty("font-size", newSize.toFixed(2) + "px", "important"); });
     void footer.offsetHeight;
     tries++;
@@ -3220,7 +3231,7 @@ async function gerarPDFBlob(){
       await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
       var w = el.offsetWidth||250, h = el.offsetHeight||144;
       var cv = await window.html2canvas(el,{ scale:PRINT_SCALE, backgroundColor:'#ffffff', useCORS:true, allowTaint:true, logging:false, imageTimeout:0, width:w, height:h, windowWidth:w, windowHeight:h });
-      var du = cv.toDataURL('image/jpeg',PDF_QUALITY);
+      var du = cv.toDataURL('image/png');
       rz.removeChild(el);
       return du;
     }
@@ -3242,7 +3253,7 @@ async function gerarPDFBlob(){
           el.style.width = "66mm"; el.style.height = rh+"mm";
           el.style.boxSizing = "border-box"; el.style.overflow = "hidden";
           var du = await rl(el, false);
-          doc.addImage(du,'JPEG',x,yr,66,rh);
+          doc.addImage(du,'PNG',x,yr,66,rh);
         }
       }
     }
@@ -3261,7 +3272,7 @@ async function gerarPDFBlob(){
           el2.style.width = "70mm"; el2.style.height = "40mm";
           el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
           var du2 = await rl(el2, true);
-          doc.addImage(du2,'JPEG',x2,yr2,70,40);
+          doc.addImage(du2,'PNG',x2,yr2,70,40);
         }
       }
     }
@@ -3289,7 +3300,7 @@ async function gerarPDFBlob(){
           el2.style.width = o.width+"mm"; el2.style.height = o.height+"mm";
           el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
           var du2 = await rl(el2);
-          doc.addImage(du2,'JPEG',xx,yy,o.width,o.height);
+          doc.addImage(du2,'PNG',xx,yy,o.width,o.height);
         }
       }
     }
