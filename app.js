@@ -4353,6 +4353,7 @@ document.addEventListener("change", function(e){
       var KEY = "balcao_santa_hat";
       var hdrBtn = document.getElementById("hdrSantaHatBtn");
       var pmBtn = document.getElementById("previewSantaHatBtn");
+      var pdfBtn = document.getElementById("pdfImpSantaHatBtn");
       var apply = function(on, silent){
         var active = !!on;
         document.body.classList.toggle("santa-hat-on", active);
@@ -4367,6 +4368,11 @@ document.addEventListener("change", function(e){
           pmBtn.setAttribute("aria-pressed", active ? "true" : "false");
           pmBtn.textContent = active ? "🎅 Natal: ON" : "🎅 Natal: OFF";
         }
+        if(pdfBtn){
+          pdfBtn.classList.toggle("active", active);
+          pdfBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          pdfBtn.textContent = active ? "🎅 Chapéu Pai Natal: ON" : "🎅 Chapéu Pai Natal: OFF";
+        }
         if(!silent && typeof toast === "function"){
           toast(active ? "🎅 Chapéu de Pai Natal ativado em todas as etiquetas!" : "Chapéu de Pai Natal removido das etiquetas.", active ? "success" : "info", 2200);
         }
@@ -4377,6 +4383,7 @@ document.addEventListener("change", function(e){
       var toggle = function(){ apply(!document.body.classList.contains("santa-hat-on"), false); };
       if(hdrBtn) hdrBtn.addEventListener("click", toggle);
       if(pmBtn) pmBtn.addEventListener("click", toggle);
+      if(pdfBtn) pdfBtn.addEventListener("click", toggle);
     })();
   }catch(err){}
 })();
