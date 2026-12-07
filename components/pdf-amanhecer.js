@@ -475,10 +475,18 @@
   }
 
   function openModal() {
-    // Sincronizar loja inicial com a loja atualmente selecionada no editor
-    var curStore = document.getElementById("store");
-    var impStore = document.getElementById("pdfImpStore");
-    if (curStore && impStore && curStore.value) impStore.value = curStore.value;
+    // Sincronizar época festiva inicial com a selecionada no editor
+    var curFest = document.getElementById("festiveSeason");
+    var curFestTxt = document.getElementById("festiveCustomText");
+    var impFest = document.getElementById("pdfImpFestive");
+    var impFestTxt = document.getElementById("pdfImpFestiveCustom");
+    if (curFest && impFest) {
+      impFest.value = curFest.value || "";
+      if (impFestTxt) {
+        impFestTxt.value = curFestTxt ? (curFestTxt.value || "") : "";
+        impFestTxt.style.display = (impFest.value === "custom") ? "" : "none";
+      }
+    }
     var m = document.getElementById("pdfImportModal");
     if (m) m.classList.add("show");
   }
@@ -490,14 +498,16 @@
   function sendToQueue() {
     var fmtSel = document.getElementById("pdfImpFormat");
     var stampSel = document.getElementById("pdfImpStamp");
-    var storeSel = document.getElementById("pdfImpStore");
+    var festSel = document.getElementById("pdfImpFestive");
+    var festTxtEl = document.getElementById("pdfImpFestiveCustom");
     var themeSel = document.getElementById("pdfImpTheme");
     var tplSel = document.getElementById("pdfImpTemplate");
     var customColorEl = document.getElementById("pdfImpCustomColor");
 
     var formato = (fmtSel && fmtSel.value) || "amanhecer_oficial";
     var stamp = stampSel ? stampSel.value : "EM FOLHETO";
-    var storeVal = (storeSel && storeSel.value) || (document.getElementById("store") && document.getElementById("store").value) || "GARCIA/PATAIAS";
+    var festiveVal = festSel ? (festSel.value || "") : "";
+    var festiveCustomVal = festTxtEl ? (festTxtEl.value || "").trim().toUpperCase() : "";
     var themeVal = (themeSel && themeSel.value) || "classic";
     var tplVal = (tplSel && tplSel.value) || "classic";
     var customColorVal = (customColorEl && customColorEl.value) || "#c8102e";
@@ -509,7 +519,9 @@
       var oldN = parsePtNum(it.oldPrice);
       var hasValidPromo = (oldN !== null && oldN > it.priceNum);
       var labelData = {
-        store: storeVal,
+        store: "",
+        festiveSeason: festiveVal,
+        festiveCustomText: festiveCustomVal,
         internalCode: it.internalCode || "",
         product: it.product,
         origem: "",
@@ -629,6 +641,13 @@
       searchEl.addEventListener("input", function () {
         _searchTerm = searchEl.value || "";
         renderList();
+      });
+    }
+    var impFestSel = document.getElementById("pdfImpFestive");
+    var impFestTxt = document.getElementById("pdfImpFestiveCustom");
+    if (impFestSel && impFestTxt) {
+      impFestSel.addEventListener("change", function () {
+        impFestTxt.style.display = (impFestSel.value === "custom") ? "" : "none";
       });
     }
 
