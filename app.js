@@ -4348,6 +4348,36 @@ document.addEventListener("change", function(e){
     setTimeout(fitPreviewCard,200); setTimeout(fitPreviewCard,600);
     setTimeout(function(){ var fb = document.getElementById('floatingPreviewBtn'); if(fb){ fb.classList.add('ready'); } },500);
     setTimeout(function(){ try{ warmUpServer(); }catch(e){} }, 200);
+    // 🎅 Modo Natal: Chapéu de Pai Natal no logótipo de todas as etiquetas (Editor, Impressão e PDF)
+    (function initSantaHatToggle(){
+      var KEY = "balcao_santa_hat";
+      var hdrBtn = document.getElementById("hdrSantaHatBtn");
+      var pmBtn = document.getElementById("previewSantaHatBtn");
+      var apply = function(on, silent){
+        var active = !!on;
+        document.body.classList.toggle("santa-hat-on", active);
+        try{ localStorage.setItem(KEY, active ? "1" : "0"); }catch(e){}
+        if(hdrBtn){
+          hdrBtn.classList.toggle("active", active);
+          hdrBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          hdrBtn.title = active ? "Chapéu de Pai Natal LIGADO (clique para retirar)" : "Chapéu de Pai Natal DESLIGADO (clique para colocar)";
+        }
+        if(pmBtn){
+          pmBtn.classList.toggle("active", active);
+          pmBtn.setAttribute("aria-pressed", active ? "true" : "false");
+          pmBtn.textContent = active ? "🎅 Natal: ON" : "🎅 Natal: OFF";
+        }
+        if(!silent && typeof toast === "function"){
+          toast(active ? "🎅 Chapéu de Pai Natal ativado em todas as etiquetas!" : "Chapéu de Pai Natal removido das etiquetas.", active ? "success" : "info", 2200);
+        }
+      };
+      var saved = false;
+      try{ saved = localStorage.getItem(KEY) === "1"; }catch(e){}
+      apply(saved, true);
+      var toggle = function(){ apply(!document.body.classList.contains("santa-hat-on"), false); };
+      if(hdrBtn) hdrBtn.addEventListener("click", toggle);
+      if(pmBtn) pmBtn.addEventListener("click", toggle);
+    })();
   }catch(err){}
 })();
 
