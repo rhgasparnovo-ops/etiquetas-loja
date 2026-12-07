@@ -142,6 +142,9 @@ input.input-error,select.input-error{border-color:var(--danger)!important;backgr
 .festive-ico{height:clamp(8.5px,2.9cqw,17px);width:auto;flex-shrink:0;display:block}
 .festive-txt{font-size:clamp(6.8px,2.55cqw,15px);font-weight:900;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;line-height:1;color:var(--fp-color,#b91c1c);-webkit-text-stroke:.25px currentColor}
 #festiveSeason,#pdfImpFestive{font-weight:700}
+.ean-copy-pill{cursor:pointer!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;transition:all .15s ease;user-select:none}
+.ean-copy-pill:hover{border-color:#2563eb!important;background:#eff6ff!important;color:#1d4ed8!important;transform:translateY(-0.5px)}
+.ean-copy-pill.copied{border-color:#16a34a!important;background:#dcfce7!important;color:#15803d!important}
 .header-store-container{flex:0 0 auto;text-align:right;overflow:visible;margin-right:0.5mm;margin-left:2mm;white-space:nowrap}
 .brand-logo{max-width:100%;max-height:85%;width:auto;height:auto;object-fit:contain;display:block;flex-shrink:0}
 .store-text{font-size:clamp(6px,2.1cqw,10px);font-weight:800;text-transform:uppercase;color:#0f172a;line-height:1;letter-spacing:-.01em;white-space:nowrap!important}

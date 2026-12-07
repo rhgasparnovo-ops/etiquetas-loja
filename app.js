@@ -1834,7 +1834,10 @@ function renderQueue(){
     var tipSave = jg ? "Já existe no Drive com este formato" : (state === 'format-changed' ? "Formato mudou — será criada NOVA etiqueta" : "Guardar este produto no Drive");
     var prClean = sanitizePrice(d.price).replace(/€\s*$/g, '').trim();
     var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
-    var ref = d.internalCode ? ('<span class="db-ref-pill">' + escapeHTML(String(d.internalCode).trim().toUpperCase()) + '</span>') : "";
+    var eanClean = String(d.ean || "").trim().toUpperCase();
+    var refClean = String(d.internalCode || "").trim().toUpperCase();
+    var ref = (refClean && refClean !== eanClean) ? ('<button type="button" class="db-ref-pill ean-copy-pill" data-copy-ean="' + escapeAttr(refClean) + '" title="Clique para copiar código">📋 ' + escapeHTML(refClean) + '</button>') : "";
+    var eanPill = eanClean ? ('<button type="button" class="db-ref-pill ean-copy-pill" data-copy-ean="' + escapeAttr(eanClean) + '" title="Clique para copiar código de barras">📋 ' + escapeHTML(eanClean) + '</button>') : "";
     var ivaShow = normIvaClient(d.iva||"");
     var ivaBadge = ivaShow ? ('<span class="iva-badge">IVA ' + escapeHTML(ivaShow) + '%</span>') : '';
     var thumbSrc = d.processedPhoto || d.originalPhoto || (d.fotoId ? thumbUrl(d.fotoId, 120) : '');
@@ -1849,7 +1852,7 @@ function renderQueue(){
           '<div class="q-meta">' +
             '<span class="db-price-pill">' + pr + '</span> ' +
             '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
-            ref + ' ' + ivaBadge + ' ' + stateBadge +
+            eanPill + ' ' + ref + ' ' + ivaBadge + ' ' + stateBadge +
           '</div>' +
         '</div>' +
       '</div>' +
@@ -2102,7 +2105,8 @@ function renderDb(){
             '<div class="q-meta">' +
               '<span class="db-price-pill">' + pr + '</span> ' +
               '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
-              (d.codigo ? '<span class="db-ref-pill">' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</span> ' : '') +
+              (d.ean ? '<button type="button" class="db-ref-pill ean-copy-pill" data-copy-ean="' + escapeAttr(String(d.ean).trim().toUpperCase()) + '" title="Clique para copiar código de barras">📋 ' + escapeHTML(String(d.ean).trim().toUpperCase()) + '</button> ' : '') +
+              (d.codigo && String(d.codigo).trim().toUpperCase() !== String(d.ean||"").trim().toUpperCase() ? '<button type="button" class="db-ref-pill ean-copy-pill" data-copy-ean="' + escapeAttr(String(d.codigo).trim().toUpperCase()) + '" title="Clique para copiar código">📋 ' + escapeHTML(String(d.codigo).trim().toUpperCase()) + '</button> ' : '') +
               ivaBadge +
               (dataCriacao ? '<span class="db-date-pill">' + escapeHTML(dataCriacao) + '</span>' : '') +
               stateBadges +
@@ -4414,6 +4418,48 @@ document.addEventListener("change", function(e){
       if(inp){
         inp.addEventListener("input", function(){ updateCard(); });
       }
+    })();
+    // 📋 Clique direto em qualquer código de barras (Fila, PDF Amanhecer, Drive) para copiar automaticamente
+    (function initCopyBarcodeClick(){
+      var copyText = function(txt){
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          return navigator.clipboard.writeText(txt).catch(function(){
+            var ta = document.createElement("textarea");
+            ta.value = txt; ta.setAttribute("readonly","");
+            ta.style.position = "fixed"; ta.style.opacity = "0";
+            document.body.appendChild(ta); ta.select();
+            try{ document.execCommand("copy"); }catch(e){}
+            document.body.removeChild(ta);
+          });
+        }
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.setAttribute("readonly","");
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); }catch(e){}
+        document.body.removeChild(ta);
+        return Promise.resolve();
+      };
+      document.addEventListener("click", function(e){
+        var btn = e.target && e.target.closest ? e.target.closest("[data-copy-ean]") : null;
+        if(!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var code = String(btn.getAttribute("data-copy-ean") || "").trim();
+        if(!code) return;
+        copyText(code).then(function(){
+          var orig = btn.dataset.origLabel || btn.textContent;
+          btn.dataset.origLabel = orig;
+          btn.classList.add("copied");
+          btn.textContent = "✅ Copiado!";
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function(){
+            btn.classList.remove("copied");
+            btn.textContent = orig;
+          }, 1200);
+          if(typeof toast === "function") toast("📋 Código " + code + " copiado!", "success", 2000);
+        });
+      });
     })();
   }catch(err){}
 })();
