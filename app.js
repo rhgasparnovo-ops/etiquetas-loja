@@ -3011,6 +3011,16 @@ function renderFestiveSlot(slotEl, season, customText){
   var txtEl = slotEl.querySelector('.festive-txt');
   if(txtEl) txtEl.textContent = label;
   slotEl.classList.add("show");
+  var pillEl = slotEl.querySelector('.festive-pill');
+  if(pillEl && txtEl && slotEl.clientWidth > 10){
+    var g = 0;
+    while(g < 18 && (pillEl.scrollWidth > slotEl.clientWidth + 0.5 || pillEl.offsetWidth > slotEl.clientWidth + 0.5)){
+      var cur = parseFloat(getComputedStyle(txtEl).fontSize) || 0;
+      if(!cur || cur <= 4.5) break;
+      txtEl.style.setProperty('font-size', Math.max(4.5, cur * 0.91).toFixed(2) + 'px', 'important');
+      g++; void slotEl.offsetHeight;
+    }
+  }
 }
 function displayStore(){ return ""; }
 function updateCardUnsafe(){
