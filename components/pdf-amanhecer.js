@@ -190,46 +190,102 @@
     // Deteção dupla e infalível de Taxa Volta: "+0,10 € DEPÓSITO" OU "SDR" no nome (ex: 50CSDR, 1L SDR, 1,5L SDR, 2L SDR, 33C SDR)
     var hasDeposit = hasDepositText || /\bSDR\b|\d+C\s*SDR|\d+[.,]?\d*\s*L\s*SDR|50CSDR/i.test(product);
 
-    // 9. Calcular capacity & capacityUnit para o preço/unidade ficar exato na etiqueta
-    var capacityUnit = "un";
-    var capacity = "1";
+    // 9. Calcular capacity & capacityUnit para o preço principal e preço/unidade ficarem 100% iguais ao PDF oficial
+    // Regra de ouro: NUNCA mostrar €/DOSE junto ao preço principal (apenas €/UN no preço principal e €/DOSE na referência).
+    // Artigos embalados (EAN > 8 dígitos) mostram sempre €/UN no preço principal; apenas artigos a granel/balança (PLU <= 8 dígitos) mostram €/KG no preço principal.
+    var isLooseWeightPlu = Boolean(ean && ean.length <= 8);
+    var capacityUnit = isLooseWeightPlu ? "peso" : "un";
+    var capacity = "";
+
     if (unitKind === "KG" && unitPriceNum && unitPriceNum > 0) {
       if (Math.abs(unitPriceNum - priceNum) < 0.02) {
-        capacityUnit = "peso";
-        capacity = "1";
+        if (isLooseWeightPlu) {
+          capacityUnit = "peso";
+          capacity = "1";
+        } else {
+          // Embalagem fixa de 1 KG (ex: Arroz 1KG, Iogurte 8x125G, Farinha 1KG): preço principal em €/UN e referência em €/KG
+          capacityUnit = "g";
+          capacity = "1000";
+        }
       } else {
         var grams = Math.round((priceNum / unitPriceNum) * 1000);
-        if (grams >= 1 && grams <= 50000) {
+        if (grams >= 1 && grams <= 100000) {
           capacityUnit = "g";
           capacity = String(grams);
         } else {
-          capacityUnit = "peso";
-          capacity = (priceNum / unitPriceNum).toFixed(3);
+          capacityUnit = "g";
+          capacity = String(Math.max(1, grams));
         }
       }
+    } else if (unitKind === "G") {
+      // Ex: "MOLHO BIG CRISPY CALVE 258G" -> Preço por G: € 0,01
+      var mGrName = product.match(/(\d+(?:[.,]\d+)?)\s*G(?:R)?\b/i);
+      var grVal = mGrName ? Math.round(parseFloat(mGrName[1].replace(",", "."))) : 0;
+      if (!grVal && unitPriceNum && unitPriceNum > 0) {
+        grVal = Math.round(priceNum / unitPriceNum);
+      }
+      capacityUnit = "g";
+      capacity = grVal > 0 ? String(grVal) : "";
     } else if (unitKind === "L" && unitPriceNum && unitPriceNum > 0) {
       if (Math.abs(unitPriceNum - priceNum) < 0.02) {
-        capacityUnit = "lt";
-        capacity = "1";
+        // Garrafa/pacote de 1 Litro: preço principal em €/UN e referência em €/LT
+        capacityUnit = "ml";
+        capacity = "1000";
       } else {
         var ml = Math.round((priceNum / unitPriceNum) * 1000);
-        if (ml >= 1 && ml <= 50000) {
+        if (ml >= 1 && ml <= 100000) {
           capacityUnit = "ml";
           capacity = String(ml);
         } else {
-          capacityUnit = "lt";
-          capacity = (priceNum / unitPriceNum).toFixed(2);
+          capacityUnit = "ml";
+          capacity = String(Math.max(1, ml));
         }
       }
+    } else if (unitKind === "CL") {
+      // Converter CL para ml para evitar erro de escala e garantir €/UN no preço principal + €/LT na referência
+      // Ex: "COCA COLA ORIGINAL 33C SDR" (330ml) ou "MONSTER RIO PUNCH 50C SDR" (500ml)
+      var mClName = product.match(/(\d+(?:[.,]\d+)?)\s*(?:CL|C)\b/i) || product.match(/\b(\d{2})\s*SDR\b/i);
+      var mlFromCl = mClName ? Math.round(parseFloat(mClName[1].replace(",", ".")) * 10) : 0;
+      if (!mlFromCl && unitPriceNum && unitPriceNum > 0) {
+        mlFromCl = Math.round((priceNum / unitPriceNum) * 10);
+      }
+      capacityUnit = "ml";
+      capacity = mlFromCl > 0 ? String(mlFromCl) : "";
     } else if (unitKind === "DOS" && unitPriceNum && unitPriceNum > 0) {
+      // Detergentes por dose (ex: Skip 54 doses): calcUnitInfo("dose") usa mainSuffix="€/UN" e refSuffix="€/DOSE"
+      var calcDoses = Math.max(1, Math.round(priceNum / unitPriceNum));
+      var mDoseName = product.match(/\b(\d{2,3})\s*D?\b/i);
+      if (mDoseName) {
+        var namedDoses = parseInt(mDoseName[1], 10);
+        if (namedDoses > 0 && Math.abs((priceNum / namedDoses) - unitPriceNum) <= 0.015) {
+          calcDoses = namedDoses;
+        }
+      }
       capacityUnit = "dose";
-      capacity = String(Math.max(1, Math.round(priceNum / unitPriceNum)));
+      capacity = String(calcDoses);
     } else if (unitKind === "UN" && unitPriceNum && unitPriceNum > 0) {
-      capacityUnit = "un";
-      capacity = String(Math.max(1, Math.round(priceNum / unitPriceNum)));
-    } else if (unitKind === "CL" && unitPriceNum && unitPriceNum > 0) {
-      capacityUnit = "cl";
-      capacity = String(Math.max(1, Math.round(priceNum / unitPriceNum)));
+      // Caso especial do ERP Amanhecer: ex "P DENT AMANH HERBAL 100ML" (1,19 € / Preço por UN: € 11,90 = 11,90 €/L)
+      var mMlErr = (unitPriceNum > priceNum * 1.5) ? product.match(/(\d+(?:[.,]\d+)?)\s*ML\b/i) : null;
+      if (mMlErr) {
+        var mlErrVal = Math.round(parseFloat(mMlErr[1].replace(",", ".")));
+        if (mlErrVal > 0 && Math.abs((priceNum / (mlErrVal / 1000)) - unitPriceNum) <= 0.2) {
+          capacityUnit = "ml";
+          capacity = String(mlErrVal);
+        } else {
+          capacityUnit = "un";
+          capacity = (priceNum / unitPriceNum).toFixed(3);
+        }
+      } else if (unitPriceNum > priceNum * 1.02) {
+        capacityUnit = "un";
+        capacity = (priceNum / unitPriceNum).toFixed(3);
+      } else {
+        capacityUnit = "un";
+        capacity = String(Math.max(1, Math.round(priceNum / unitPriceNum)));
+      }
+    } else {
+      // Sem preço por unidade no PDF ("Preço por :"): não inventar preço de referência
+      capacityUnit = isLooseWeightPlu ? "peso" : "un";
+      capacity = "";
     }
 
     // 10. Estado do "Antes": sinalizar se veio "Antes: -" ou se Antes <= Preço
