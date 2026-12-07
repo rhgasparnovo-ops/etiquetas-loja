@@ -1628,7 +1628,7 @@ function calcUnitInfo(capUnit){
     case "un": return {mainSuffix:"€/UN",refSuffix:"€/UN",normalizar:1};
     case "dz": return {mainSuffix:"€/DZ",refSuffix:"€/UN",normalizar:12};
     case "meia_dz": return {mainSuffix:"€/½DZ",refSuffix:"€/UN",normalizar:6};
-    case "dose": return {mainSuffix:"€/DOSE",refSuffix:"€/DOSE",normalizar:1};
+    case "dose": return {mainSuffix:"€/UN",refSuffix:"€/DOSE",normalizar:1};
     default: return {mainSuffix:"€/KG",refSuffix:"€/KG",normalizar:1};
   }
 }
