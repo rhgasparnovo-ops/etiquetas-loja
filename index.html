@@ -87,7 +87,7 @@
           </button>
         </div>
       </div>
-      <button type="button" class="hdr-tool-btn hdr-santa-btn" id="hdrSantaHatBtn" title="Ativar/Desativar Chapéu de Pai Natal nas etiquetas" aria-label="Chapéu de Pai Natal" aria-pressed="false">🎅</button>
+      <button type="button" class="hdr-tool-btn hdr-natal-btn" id="hdrNatalBtn" title="Ativar/Desativar insígnia Boas Festas nas etiquetas" aria-label="Insígnia Boas Festas" aria-pressed="false">🎄</button>
       <button type="button" class="hdr-tool-btn hdr-install-btn" id="installPwaBtn" style="display:none" title="Instalar App">📲</button>
       <button type="button" class="hdr-tool-btn hdr-mais-btn" id="openMaisBtn" title="Mais opções (Imagens, Diagnóstico, Email)" aria-label="Mais opções">⚙️</button>
     </div>
@@ -490,12 +490,13 @@
     <div class="col-preview">
       <section class="view view-preview">
         <div class="preview-shell">
-          <div class="preview-meta-bar"><span class="pm-fmt" id="pmFmt">⭐ Amanhecer</span><button type="button" class="pm-santa-btn" id="previewSantaHatBtn" title="Colocar ou retirar o Chapéu de Pai Natal no logótipo de todas as etiquetas" aria-pressed="false">🎅 Natal: OFF</button><span class="pm-dim" id="pmDim">70×38 mm</span></div>
+          <div class="preview-meta-bar"><span class="pm-fmt" id="pmFmt">⭐ Amanhecer</span><button type="button" class="pm-natal-btn" id="previewNatalBtn" title="Colocar ou retirar a insígnia Boas Festas no cabeçalho de todas as etiquetas" aria-pressed="false">🎄 Boas Festas: OFF</button><span class="pm-dim" id="pmDim">70×38 mm</span></div>
           <div class="preview-wrap">
             <div class="preview-scaler" id="previewScaler">
               <div class="label-card size-small" id="mainLabelCard" style="width:380px;height:214px">
                 <div class="header">
-                  <div class="logo-wrapper-unified"><span class="logo-santa-stage"><img class="brand-logo logo-unified" src="logo-unificado.png?v=30" loading="eager" decoding="async" alt="Balcão Agrícola | Amanhecer"><svg class="santa-hat-svg" viewBox="0 0 130 96" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 68 C21 24, 56 6, 94 19 C108 24, 115 36, 116 50 C104 42, 93 43, 87 52 C82 59, 85 66, 86 70 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 64 C27 30, 56 14, 91 22 C79 27, 60 36, 51 66 Z" fill="#ef4444" opacity="0.62"/><path d="M84 44 C95 38, 106 38, 114 48 C104 44, 94 46, 87 54 Z" fill="#991b1b" opacity="0.45"/><path d="M31 56 C35 31, 58 18, 84 25" fill="none" stroke="#ffffff" stroke-opacity="0.48" stroke-width="4.8" stroke-linecap="round"/><circle cx="114" cy="54" r="12.5" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2"/><circle cx="110" cy="50" r="4" fill="#f8fafc" opacity="0.9"/><path d="M10 68 C10 59, 20 56, 30 59 C38 55, 52 55, 62 58 C72 55, 84 57, 92 62 C98 66, 97 76, 88 79 C76 83, 62 81, 50 82 C38 83, 24 83, 15 79 C10 76, 10 72, 10 68 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2" stroke-linejoin="round"/></svg></span></div>
+                  <div class="logo-wrapper-unified"><img class="brand-logo logo-unified" src="logo-unificado.png?v=30" loading="eager" decoding="async" alt="Balcão Agrícola | Amanhecer"></div>
+                  <div class="header-natal-mid" aria-hidden="true"><span class="header-natal-badge"><svg class="natal-holly-svg" viewBox="0 0 36 22" xmlns="http://www.w3.org/2000/svg"><path d="M17 11 C13 4, 6 4, 2 8 C5 10, 4 13, 2 16 C7 18, 13 17, 17 11 Z" fill="#15803d"/><path d="M19 11 C23 4, 30 4, 34 8 C31 10, 32 13, 34 16 C29 18, 23 17, 19 11 Z" fill="#16a34a"/><circle cx="18" cy="10" r="2.6" fill="#dc2626"/><circle cx="15.8" cy="13.5" r="2.4" fill="#ef4444"/><circle cx="20.2" cy="13.5" r="2.4" fill="#b91c1c"/></svg><span class="natal-badge-txt">BOAS FESTAS</span></span></div>
                   <div class="header-store-container"><div class="store-text" id="cardStore">GARCIA | PATAIAS</div></div>
                 </div>
                 <div class="main-content">
@@ -800,7 +801,7 @@
         </div>
         <div class="fld">
           <label>Época de Natal</label>
-          <button type="button" class="pm-santa-btn" id="pdfImpSantaHatBtn" style="width:100%;justify-content:center;min-height:38px;font-size:12.5px" title="Ativar ou desativar o Chapéu de Pai Natal em todas as etiquetas" aria-pressed="false">🎅 Chapéu Pai Natal: OFF</button>
+          <button type="button" class="pm-natal-btn" id="pdfImpNatalBtn" style="width:100%;justify-content:center;min-height:38px;font-size:12.5px" title="Ativar ou desativar a insígnia Boas Festas em todas as etiquetas" aria-pressed="false">🎄 Boas Festas: OFF</button>
         </div>
       </div>
       <div id="pdfImpStats" class="pdf-imp-stats"></div>

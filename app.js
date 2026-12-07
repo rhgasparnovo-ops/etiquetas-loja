@@ -2913,6 +2913,15 @@ function fitPrintCardClean(card){
         gd++; void depWrap.offsetHeight;
       }
     }
+    // 4b. Ajustar insígnia Boas Festas no cabeçalho (se ativa) para nunca cortar em etiquetas estreitas
+    var natalMid = card.querySelector('.header-natal-mid'), natalBadge = natalMid ? natalMid.querySelector('.header-natal-badge') : null, natalTxt = natalBadge ? natalBadge.querySelector('.natal-badge-txt') : null;
+    if(natalMid && natalBadge && natalTxt && _vis(natalMid)){
+      var gn = 0;
+      while(gn < 18 && (natalBadge.scrollWidth > natalMid.clientWidth + 0.5 || natalBadge.offsetWidth > natalMid.clientWidth + 0.5)){
+        if(!shrinkEl(natalTxt, 0.90, 3.6)) break;
+        gn++; void natalMid.offsetHeight;
+      }
+    }
     var footer = card.querySelector('.footer-container');
     if(footer && _vis(footer)){
       var fEls = [footer.querySelector('.promo-text'), footer.querySelector('.print-date'), footer.querySelector('.promo-dates'), footer.querySelector('.iva-text')].filter(function(el){ return el && _vis(el) && el.textContent && el.textContent.trim(); });
@@ -4348,39 +4357,39 @@ document.addEventListener("change", function(e){
     setTimeout(fitPreviewCard,200); setTimeout(fitPreviewCard,600);
     setTimeout(function(){ var fb = document.getElementById('floatingPreviewBtn'); if(fb){ fb.classList.add('ready'); } },500);
     setTimeout(function(){ try{ warmUpServer(); }catch(e){} }, 200);
-    // 🎅 Modo Natal: Chapéu de Pai Natal no logótipo de todas as etiquetas (Editor, Impressão e PDF)
-    (function initSantaHatToggle(){
-      var KEY = "balcao_santa_hat";
-      var hdrBtn = document.getElementById("hdrSantaHatBtn");
-      var pmBtn = document.getElementById("previewSantaHatBtn");
-      var pdfBtn = document.getElementById("pdfImpSantaHatBtn");
+    // 🎄 Modo Natal: Insígnia "Boas Festas" + Azevinho centrada no cabeçalho de todas as etiquetas (Editor, Impressão e PDF)
+    (function initNatalBadgeToggle(){
+      var KEY = "balcao_natal_badge";
+      var hdrBtn = document.getElementById("hdrNatalBtn");
+      var pmBtn = document.getElementById("previewNatalBtn");
+      var pdfBtn = document.getElementById("pdfImpNatalBtn");
       var apply = function(on, silent){
         var active = !!on;
-        document.body.classList.toggle("santa-hat-on", active);
+        document.body.classList.toggle("natal-badge-on", active);
         try{ localStorage.setItem(KEY, active ? "1" : "0"); }catch(e){}
         if(hdrBtn){
           hdrBtn.classList.toggle("active", active);
           hdrBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          hdrBtn.title = active ? "Chapéu de Pai Natal LIGADO (clique para retirar)" : "Chapéu de Pai Natal DESLIGADO (clique para colocar)";
+          hdrBtn.title = active ? "Insígnia Boas Festas LIGADA (clique para retirar)" : "Insígnia Boas Festas DESLIGADA (clique para colocar)";
         }
         if(pmBtn){
           pmBtn.classList.toggle("active", active);
           pmBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          pmBtn.textContent = active ? "🎅 Natal: ON" : "🎅 Natal: OFF";
+          pmBtn.textContent = active ? "🎄 Boas Festas: ON" : "🎄 Boas Festas: OFF";
         }
         if(pdfBtn){
           pdfBtn.classList.toggle("active", active);
           pdfBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          pdfBtn.textContent = active ? "🎅 Chapéu Pai Natal: ON" : "🎅 Chapéu Pai Natal: OFF";
+          pdfBtn.textContent = active ? "🎄 Boas Festas: ON" : "🎄 Boas Festas: OFF";
         }
         if(!silent && typeof toast === "function"){
-          toast(active ? "🎅 Chapéu de Pai Natal ativado em todas as etiquetas!" : "Chapéu de Pai Natal removido das etiquetas.", active ? "success" : "info", 2200);
+          toast(active ? "🎄 Insígnia Boas Festas ativada em todas as etiquetas!" : "Insígnia Boas Festas removida das etiquetas.", active ? "success" : "info", 2200);
         }
       };
       var saved = false;
       try{ saved = localStorage.getItem(KEY) === "1"; }catch(e){}
       apply(saved, true);
-      var toggle = function(){ apply(!document.body.classList.contains("santa-hat-on"), false); };
+      var toggle = function(){ apply(!document.body.classList.contains("natal-badge-on"), false); };
       if(hdrBtn) hdrBtn.addEventListener("click", toggle);
       if(pmBtn) pmBtn.addEventListener("click", toggle);
       if(pdfBtn) pdfBtn.addEventListener("click", toggle);
