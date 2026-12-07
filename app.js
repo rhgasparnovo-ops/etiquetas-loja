@@ -2602,26 +2602,80 @@ function autoFitPromoArea(card){
   var pc = card.querySelector(".col-price"); if(!pc) return;
   var wrap = pc.querySelector(".price-wrapper"); if(!wrap) return;
   var badgeRow = wrap.querySelector(".promo-top-row"), badge = wrap.querySelector(".promo-tag"), oldPrice = wrap.querySelector(".old-price");
-  [badge,oldPrice].forEach(function(el){ if(!el) return; el.style.removeProperty("font-size"); el.style.removeProperty("padding"); el.style.removeProperty("letter-spacing"); });
-  if(badgeRow){ badgeRow.style.removeProperty("gap"); badgeRow.classList.remove("stacked"); }
+  var stampEl = wrap.querySelector(".promo-stamp"), priceEl = wrap.querySelector(".price");
+  [badge,oldPrice,stampEl,priceEl].forEach(function(el){
+    if(!el) return;
+    el.style.removeProperty("font-size");
+    el.style.removeProperty("padding");
+    el.style.removeProperty("letter-spacing");
+    el.style.removeProperty("margin-bottom");
+    el.style.removeProperty("line-height");
+  });
+  if(badgeRow){ badgeRow.style.removeProperty("gap"); badgeRow.style.removeProperty("margin-bottom"); badgeRow.classList.remove("stacked"); }
   void wrap.offsetHeight;
-  if(!badgeRow || badgeRow.style.display==="none" || !badge || !oldPrice) return;
   var pcStyle = window.getComputedStyle(pc);
   var availW = pc.clientWidth - parseFloat(pcStyle.paddingLeft||0) - parseFloat(pcStyle.paddingRight||0);
-  var isCut = function(){ var rr = badgeRow.getBoundingClientRect(); if(!rr.width||!rr.height) return false; return rr.width > availW + 0.5; };
-  if(!isCut()) return;
-  var MIN_TAG=9, MIN_OLD=8;
-  var g=0;
-  while(g<45 && isCut()){
-    var rr=badgeRow.getBoundingClientRect(); var ratio = Math.max(0.72, Math.min(0.96, availW/rr.width));
-    if(ratio>=0.97) break;
-    var bSize = parseFloat(getComputedStyle(badge).fontSize)||0, oSize = parseFloat(getComputedStyle(oldPrice).fontSize)||0;
-    if(bSize<=MIN_TAG && oSize<=MIN_OLD) break;
-    if(badge && bSize>MIN_TAG) badge.style.setProperty("font-size",Math.max(MIN_TAG,bSize*ratio).toFixed(2)+"px","important");
-    if(oldPrice && oSize>MIN_OLD) oldPrice.style.setProperty("font-size",Math.max(MIN_OLD,oSize*ratio).toFixed(2)+"px","important");
-    g++; void wrap.offsetHeight;
+  if(badgeRow && badgeRow.style.display!=="none" && badge && oldPrice){
+    var isCutW = function(){ var rr = badgeRow.getBoundingClientRect(); if(!rr.width||!rr.height) return false; return rr.width > availW + 0.5; };
+    if(isCutW()){
+      var MIN_TAG=9, MIN_OLD=8, g=0;
+      while(g<45 && isCutW()){
+        var rr=badgeRow.getBoundingClientRect(); var ratio = Math.max(0.72, Math.min(0.96, availW/rr.width));
+        if(ratio>=0.97) break;
+        var bSize = parseFloat(getComputedStyle(badge).fontSize)||0, oSize = parseFloat(getComputedStyle(oldPrice).fontSize)||0;
+        if(bSize<=MIN_TAG && oSize<=MIN_OLD) break;
+        if(badge && bSize>MIN_TAG) badge.style.setProperty("font-size",Math.max(MIN_TAG,bSize*ratio).toFixed(2)+"px","important");
+        if(oldPrice && oSize>MIN_OLD) oldPrice.style.setProperty("font-size",Math.max(MIN_OLD,oSize*ratio).toFixed(2)+"px","important");
+        g++; void wrap.offsetHeight;
+      }
+      if(isCutW()){ badgeRow.classList.add("stacked"); badgeRow.style.setProperty("gap","1px","important"); }
+    }
   }
-  if(isCut()){ badgeRow.classList.add("stacked"); badgeRow.style.setProperty("gap","1px","important"); }
+  // Proteção vertical/horizontal no preview (deteta corte superior causado por justify-content:center!)
+  var previewPriceOverflows = function(){
+    var pr = pc.getBoundingClientRect();
+    if(!pr.width || !pr.height) return false;
+    var items = [stampEl, badgeRow, badge, oldPrice, priceEl];
+    for(var i=0;i<items.length;i++){
+      var el = items[i];
+      if(!el || !_vis(el)) continue;
+      var cr = el.getBoundingClientRect();
+      if(!cr.width && !cr.height) continue;
+      if(cr.top < pr.top - 0.5 || cr.bottom > pr.bottom + 0.5 || cr.left < pr.left - 0.5 || cr.right > pr.right + 0.5) return true;
+    }
+    var sumH = 0;
+    [stampEl, badgeRow, priceEl].forEach(function(el){
+      if(!el || !_vis(el)) return;
+      var cs = getComputedStyle(el);
+      sumH += el.offsetHeight + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0);
+    });
+    return sumH > pc.clientHeight - 0.5;
+  };
+  if(previewPriceOverflows()){
+    if(stampEl && _vis(stampEl)){ stampEl.style.setProperty("padding","1px 6px","important"); stampEl.style.setProperty("margin-bottom","1px","important"); stampEl.style.setProperty("line-height","1.05","important"); }
+    if(badgeRow && _vis(badgeRow)){ badgeRow.style.setProperty("margin-bottom","1px","important"); badgeRow.style.setProperty("gap","3px","important"); }
+    if(badge && _vis(badge)) badge.style.setProperty("padding","1.5px 6px","important");
+    if(oldPrice && _vis(oldPrice)) oldPrice.style.setProperty("padding","1px 4px","important");
+    if(priceEl && _vis(priceEl)) priceEl.style.setProperty("line-height","0.92","important");
+    void wrap.offsetHeight;
+    var shrinkPrev = function(el, f, minPx){
+      if(!el || !_vis(el)) return false;
+      var cur = parseFloat(getComputedStyle(el).fontSize)||0;
+      if(!cur || cur<=minPx) return false;
+      el.style.setProperty("font-size", Math.max(minPx, cur*f).toFixed(2)+"px", "important");
+      return true;
+    };
+    var gv = 0;
+    while(gv < 28 && previewPriceOverflows()){
+      var anyV = false;
+      if(shrinkPrev(priceEl, 0.94, 8)) anyV = true;
+      if(shrinkPrev(badge, 0.94, 7)) anyV = true;
+      if(shrinkPrev(oldPrice, 0.94, 7)) anyV = true;
+      if(shrinkPrev(stampEl, 0.93, 6)) anyV = true;
+      if(!anyV) break;
+      gv++; void wrap.offsetHeight;
+    }
+  }
 }
 function autoFitDescription(card){
   if(!card) return;
@@ -2705,37 +2759,76 @@ function fitPrintCardClean(card){
           void pw.offsetHeight;
         }
       }
-      // 1c. Bloco completo do preço: só reduz se houver overflow REAL (> 1.5px)
+      // 1c. Bloco completo do preço: deteta QUALQUER corte (incluindo corte superior por justify-content:center!)
       var priceOverflows = function(){
         var cw = colPrice.clientWidth;
         var ch = colPrice.clientHeight;
         if(!cw || !ch) return false;
-        if(pw.scrollWidth > cw + 1.5 || pw.scrollHeight > ch + 1.5) return true;
-        if(colPrice.scrollWidth > cw + 1.5 || colPrice.scrollHeight > ch + 1.5) return true;
-        if(priceEl && _vis(priceEl) && priceEl.scrollWidth > pw.clientWidth + 1.5) return true;
+        var pr = colPrice.getBoundingClientRect();
+        if(pw.scrollWidth > cw + 1 || pw.scrollHeight > ch + 1) return true;
+        if(colPrice.scrollWidth > cw + 1 || colPrice.scrollHeight > ch + 1) return true;
+        if(priceEl && _vis(priceEl) && priceEl.scrollWidth > pw.clientWidth + 1) return true;
+        // Medição real de bounding rect para apanhar overflow acima do topo (justify-content:center no Chromium)
+        var checkEls = [stampEl, promoRow, promoTag, oldPrice, priceEl];
+        for(var ci = 0; ci < checkEls.length; ci++){
+          var ce = checkEls[ci];
+          if(!ce || !_vis(ce)) continue;
+          var cr = ce.getBoundingClientRect();
+          if(!cr.width && !cr.height) continue;
+          if(cr.top < pr.top - 0.4 || cr.bottom > pr.bottom + 0.4 || cr.left < pr.left - 0.5 || cr.right > pr.right + 0.5) return true;
+        }
+        // Soma real das alturas + margens dos filhos diretos visíveis de .price-wrapper
+        var sumH = 0;
+        [stampEl, promoRow, priceEl].forEach(function(ce){
+          if(!ce || !_vis(ce)) return;
+          var cs = getComputedStyle(ce);
+          sumH += ce.offsetHeight + (parseFloat(cs.marginTop)||0) + (parseFloat(cs.marginBottom)||0);
+        });
+        if(sumH > ch - 0.5) return true;
         return false;
       };
-      var guard = 0;
-      while(guard < 30 && priceOverflows()){
-        var any = false;
-        if(shrinkEl(priceEl, 0.93, 8.0)) any = true;
-        if(guard >= 6){
-          if(shrinkEl(promoTag, 0.94, 7.5)) any = true;
-          if(shrinkEl(oldPrice, 0.94, 7.0)) any = true;
-          if(shrinkEl(stampEl, 0.93, 6.0)) any = true;
+      // Passo 1: compactação inteligente de espaçamentos antes de reduzir o preço (mantém legibilidade máxima!)
+      if(priceOverflows()){
+        if(stampEl && _vis(stampEl)){
+          stampEl.style.setProperty('padding', '1px 6px', 'important');
+          stampEl.style.setProperty('margin-bottom', '1px', 'important');
+          stampEl.style.setProperty('line-height', '1.05', 'important');
         }
+        if(promoRow && _vis(promoRow)){
+          promoRow.style.setProperty('margin-bottom', '1px', 'important');
+          promoRow.style.setProperty('gap', '3px', 'important');
+        }
+        if(promoTag && _vis(promoTag)){
+          promoTag.style.setProperty('padding', '1.5px 6px', 'important');
+        }
+        if(oldPrice && _vis(oldPrice)){
+          oldPrice.style.setProperty('padding', '1px 4px', 'important');
+        }
+        if(priceEl && _vis(priceEl)){
+          priceEl.style.setProperty('line-height', '0.92', 'important');
+        }
+        void pw.offsetHeight;
+      }
+      // Passo 2: redução proporcional equilibrada de todo o bloco até caber 100% sem cortar 1px
+      var guard = 0;
+      while(guard < 34 && priceOverflows()){
+        var any = false;
+        if(shrinkEl(priceEl, 0.94, 7.5)) any = true;
+        if(shrinkEl(promoTag, 0.94, 7.0)) any = true;
+        if(shrinkEl(oldPrice, 0.94, 6.8)) any = true;
+        if(shrinkEl(stampEl, 0.93, 5.8)) any = true;
         if(!any){
-          if(shrinkEl(priceEl, 0.92, 6.0)) any = true;
-          if(shrinkEl(promoTag, 0.92, 6.0)) any = true;
-          if(shrinkEl(oldPrice, 0.92, 5.5)) any = true;
-          if(shrinkEl(stampEl, 0.92, 5.0)) any = true;
+          if(shrinkEl(priceEl, 0.92, 5.5)) any = true;
+          if(shrinkEl(promoTag, 0.92, 5.5)) any = true;
+          if(shrinkEl(oldPrice, 0.92, 5.2)) any = true;
+          if(shrinkEl(stampEl, 0.92, 4.8)) any = true;
         }
         if(!any) break;
         guard++; void pw.offsetHeight;
       }
     }
 
-    // 2. Ajustar coluna de descrição (.col-desc) sem apagar o font-size de impressão
+    // 2. Ajustar coluna de descrição (.col-desc) sem apagar o font-size de impressão (e detetando corte superior!)
     var colDesc = card.querySelector('.col-desc');
     var prodEl = colDesc ? colDesc.querySelector('.product') : null;
     var codeEl = colDesc ? colDesc.querySelector('.item-code') : null;
@@ -2752,14 +2845,33 @@ function fitPrintCardClean(card){
         var descOverflows = function(){
           if(colDesc.scrollHeight > colDesc.clientHeight + 0.8 || colDesc.scrollWidth > colDesc.clientWidth + 0.8) return true;
           if(_overflow(colDesc) || _overflowX(colDesc)) return true;
+          var dr = colDesc.getBoundingClientRect();
+          if(!dr.width || !dr.height) return false;
+          var dEls = [codeEl, prodEl, unitEl, extraEl];
+          var dSumH = 0;
+          for(var di = 0; di < dEls.length; di++){
+            var de = dEls[di];
+            if(!de || !_vis(de)) continue;
+            var der = de.getBoundingClientRect();
+            if(!der.width && !der.height) continue;
+            if(der.top < dr.top - 0.5 || der.bottom > dr.bottom + 0.5 || der.right > dr.right + 0.5) return true;
+            var dcs = getComputedStyle(de);
+            dSumH += de.offsetHeight + (parseFloat(dcs.marginTop)||0) + (parseFloat(dcs.marginBottom)||0);
+          }
+          if(dSumH > colDesc.clientHeight + 0.5) return true;
           return false;
         };
+        if(descOverflows()){
+          if(codeEl && _vis(codeEl)) codeEl.style.setProperty('margin-bottom', '1px', 'important');
+          colDesc.style.setProperty('gap', '0.5px', 'important');
+          void colDesc.offsetHeight;
+        }
         var g2 = 0;
         while(g2 < 35 && descOverflows()){
           var anyD = false;
-          if(shrinkEl(prodEl, 0.91, 5.0)) anyD = true;
-          if(shrinkEl(unitEl, 0.91, 4.5)) anyD = true;
-          if(shrinkEl(extraEl, 0.91, 4.5)) anyD = true;
+          if(shrinkEl(prodEl, 0.92, 5.0)) anyD = true;
+          if(shrinkEl(unitEl, 0.92, 4.5)) anyD = true;
+          if(shrinkEl(extraEl, 0.92, 4.5)) anyD = true;
           if(shrinkEl(codeEl, 0.92, 4.5)) anyD = true;
           if(!anyD) break;
           g2++; void colDesc.offsetHeight;
