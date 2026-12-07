@@ -1439,7 +1439,8 @@ function getFormData(){
   return {
     _id: currentFormId||'',
     presetSizes: $("presetSizes").value, customWidth: sanitizePrice($("customWidth").value), customHeight: sanitizePrice($("customHeight").value),
-    store: $("store").value, internalCode: $("internalCode").value.trim(), product: $("product").value.trim().toUpperCase(),
+    store: "", internalCode: $("internalCode").value.trim(), product: $("product").value.trim().toUpperCase(),
+    festiveSeason: $("festiveSeason") ? $("festiveSeason").value : "", festiveCustomText: $("festiveCustomText") ? $("festiveCustomText").value.trim().toUpperCase() : "",
     origem: $("origem").value.trim().toUpperCase(), categoria: $("categoria").value.trim().toUpperCase(), calibre: $("calibre").value.trim().toUpperCase(),
     price: sanitizePrice($("price").value), isPromoActive: $("isPromoActive").checked, oldPrice: sanitizePrice($("oldPrice").value),
     capacity: sanitizePrice($("capacity").value), capacityUnit: $("capacityUnit").value,
@@ -1477,7 +1478,15 @@ function setFormData(d){
   }
   $("customWidth").value = sanitizePrice(d.customWidth)||"70";
   $("customHeight").value = sanitizePrice(d.customHeight)||"38";
-  $("store").value = d.store||d.loja||"GARCIA/PATAIAS";
+  if($("store")) $("store").value = "";
+  if($("festiveSeason")){
+    var fs = d.festiveSeason || "";
+    $("festiveSeason").value = fs;
+    if($("festiveCustomText")){
+      $("festiveCustomText").value = d.festiveCustomText || "";
+      $("festiveCustomText").style.display = (fs === "custom") ? "" : "none";
+    }
+  }
   $("internalCode").value = d.internalCode||d.codigo||"";
   $("product").value = d.product||d.nome||"";
   $("origem").value = d.origem||""; $("categoria").value = d.categoria||""; $("calibre").value = d.calibre||"";
@@ -2913,13 +2922,13 @@ function fitPrintCardClean(card){
         gd++; void depWrap.offsetHeight;
       }
     }
-    // 4b. Ajustar insígnia Boas Festas no cabeçalho (se ativa) para nunca cortar em etiquetas estreitas
-    var natalMid = card.querySelector('.header-natal-mid'), natalBadge = natalMid ? natalMid.querySelector('.header-natal-badge') : null, natalTxt = natalBadge ? natalBadge.querySelector('.natal-badge-txt') : null;
-    if(natalMid && natalBadge && natalTxt && _vis(natalMid)){
+    // 4b. Ajustar insígnia de Época Festiva no cabeçalho (se ativa) para nunca cortar em nenhum formato
+    var festSlot = card.querySelector('.header-festive-slot'), festPill = festSlot ? festSlot.querySelector('.festive-pill') : null, festTxt = festPill ? festPill.querySelector('.festive-txt') : null;
+    if(festSlot && festPill && festTxt && _vis(festSlot)){
       var gn = 0;
-      while(gn < 18 && (natalBadge.scrollWidth > natalMid.clientWidth + 0.5 || natalBadge.offsetWidth > natalMid.clientWidth + 0.5)){
-        if(!shrinkEl(natalTxt, 0.90, 3.6)) break;
-        gn++; void natalMid.offsetHeight;
+      while(gn < 20 && (festPill.scrollWidth > festSlot.clientWidth + 0.5 || festPill.offsetWidth > festSlot.clientWidth + 0.5)){
+        if(!shrinkEl(festTxt, 0.90, 3.8)) break;
+        gn++; void festSlot.offsetHeight;
       }
     }
     var footer = card.querySelector('.footer-container');
@@ -2977,14 +2986,37 @@ function autoLayoutCard(card){
   if(!co()) return;
   card.style.setProperty("padding","1px 3px","important");
 }
-function displayStore(s){
-  var v = String(s||'').trim();
-  if(v === 'GARCIA/PATAIAS') return 'GARCIA | PATAIAS';
-  return v || 'GARCIA | PATAIAS';
+var FESTIVE_PRESETS = {
+  natal: { text: "BOAS FESTAS", color: "#b91c1c", svg: '<svg class="festive-ico" viewBox="0 0 36 22" xmlns="http://www.w3.org/2000/svg"><path d="M17 11 C13 4, 6 4, 2 8 C5 10, 4 13, 2 16 C7 18, 13 17, 17 11 Z" fill="#15803d"/><path d="M19 11 C23 4, 30 4, 34 8 C31 10, 32 13, 34 16 C29 18, 23 17, 19 11 Z" fill="#16a34a"/><circle cx="18" cy="10" r="2.7" fill="#dc2626"/><circle cx="15.8" cy="13.6" r="2.5" fill="#ef4444"/><circle cx="20.2" cy="13.6" r="2.5" fill="#b91c1c"/></svg>' },
+  ano_novo: { text: "FELIZ ANO NOVO", color: "#b45309", svg: '<svg class="festive-ico" viewBox="0 0 30 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 2 L17.4 8.5 L24 9.2 L19 13.5 L20.5 20 L15 16.5 L9.5 20 L11 13.5 L6 9.2 L12.6 8.5 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" stroke-linejoin="round"/><circle cx="4.5" cy="5.5" r="1.8" fill="#fbbf24"/><circle cx="25.5" cy="5.5" r="1.8" fill="#fbbf24"/></svg>' },
+  pascoa: { text: "FELIZ PÁSCOA", color: "#7c3aed", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><ellipse cx="13" cy="14" rx="7.5" ry="9.5" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/><path d="M6.2 12.5 Q13 15.5 19.8 12.5" fill="none" stroke="#ec4899" stroke-width="1.8"/><path d="M6.8 17 Q13 14.5 19.2 17" fill="none" stroke="#f59e0b" stroke-width="1.8"/><circle cx="13" cy="9" r="1.5" fill="#7c3aed"/></svg>' },
+  namorados: { text: "DIA DOS NAMORADOS", color: "#be123c", svg: '<svg class="festive-ico" viewBox="0 0 26 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 21.5 C13 21.5 3 15 3 8.2 C3 4.8 5.7 2.5 8.8 2.5 C10.8 2.5 12.3 3.6 13 5.1 C13.7 3.6 15.2 2.5 17.2 2.5 C20.3 2.5 23 4.8 23 8.2 C23 15 13 21.5 13 21.5 Z" fill="#e11d48" stroke="#9f1239" stroke-width="1.3"/></svg>' },
+  mae: { text: "DIA DA MÃE", color: "#be185d", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="7" r="4" fill="#ec4899"/><circle cx="18.7" cy="11.2" r="4" fill="#f472b6"/><circle cx="16.5" cy="17.8" r="4" fill="#ec4899"/><circle cx="9.5" cy="17.8" r="4" fill="#f472b6"/><circle cx="7.3" cy="11.2" r="4" fill="#ec4899"/><circle cx="13" cy="13" r="3.4" fill="#fbbf24" stroke="#b45309" stroke-width="1"/></svg>' },
+  pai: { text: "DIA DO PAI", color: "#1d4ed8", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M13 2.5 L15.9 9.2 L23.2 9.9 L17.6 14.6 L19.3 21.8 L13 18 L6.7 21.8 L8.4 14.6 L2.8 9.9 L10.1 9.2 Z" fill="#2563eb" stroke="#1e40af" stroke-width="1.3" stroke-linejoin="round"/></svg>' },
+  verao: { text: "BOM VERÃO", color: "#d97706", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><circle cx="13" cy="13" r="5.5" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/><g stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><line x1="13" y1="2.5" x2="13" y2="5.2"/><line x1="13" y1="20.8" x2="13" y2="23.5"/><line x1="2.5" y1="13" x2="5.2" y2="13"/><line x1="20.8" y1="13" x2="23.5" y2="13"/><line x1="5.6" y1="5.6" x2="7.5" y2="7.5"/><line x1="18.5" y1="18.5" x2="20.4" y2="20.4"/><line x1="20.4" y1="5.6" x2="18.5" y2="7.5"/><line x1="7.5" y1="18.5" x2="5.6" y2="20.4"/></g></svg>' },
+  aniversario: { text: "ANIVERSÁRIO", color: "#c8102e", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M13 2.5 L15.8 9.4 L23 10.2 L17.5 14.9 L19.2 22 L13 18.2 L6.8 22 L8.5 14.9 L3 10.2 L10.2 9.4 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.2" stroke-linejoin="round"/><circle cx="13" cy="13" r="2.2" fill="#fde047"/></svg>' },
+  custom: { text: "", color: "#c8102e", svg: '<svg class="festive-ico" viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M13 3 L15.5 9.8 L22.5 11.5 L15.5 13.8 L13 21 L10.5 13.8 L3.5 11.5 L10.5 9.8 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.1" stroke-linejoin="round"/></svg>' }
+};
+function renderFestiveSlot(slotEl, season, customText){
+  if(!slotEl) return;
+  var key = String(season || "").trim();
+  var preset = FESTIVE_PRESETS[key];
+  var label = key === "custom" ? String(customText || "").trim().toUpperCase() : (preset ? preset.text : "");
+  if(!preset || !label){
+    slotEl.innerHTML = "";
+    slotEl.classList.remove("show");
+    return;
+  }
+  slotEl.innerHTML = '<span class="festive-pill" style="--fp-color:' + preset.color + '">' + preset.svg + '<span class="festive-txt"></span></span>';
+  var txtEl = slotEl.querySelector('.festive-txt');
+  if(txtEl) txtEl.textContent = label;
+  slotEl.classList.add("show");
 }
+function displayStore(){ return ""; }
 function updateCardUnsafe(){
   try{
-    var storeVal = $("store").value || "GARCIA/PATAIAS";
+    var festiveVal = $("festiveSeason") ? $("festiveSeason").value : "";
+    var festiveCustomVal = $("festiveCustomText") ? $("festiveCustomText").value.trim().toUpperCase() : "";
     var productVal = ($("product").value||"").trim().toUpperCase();
     var codeVal = ($("internalCode").value||"").trim().toUpperCase();
     var barcodeToDraw = ($("ean").value||"").trim().toUpperCase();
@@ -3006,7 +3038,7 @@ function updateCardUnsafe(){
     if(fv === "amanhecer_oficial"){ card.style.width="404px"; card.style.height="231px"; applySizeClass(card,70,40); }
     else if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
-    $("cardStore").textContent = displayStore(storeVal);
+    renderFestiveSlot($("cardFestiveSlot"), festiveVal, festiveCustomVal);
     try{ var pmF=$("pmFmt"), pmD=$("pmDim"); if(pmF) pmF.textContent = fmtLabel(fv); if(pmD) pmD.textContent = dims.width + "×" + dims.height + " mm"; updateReadyChecklist(); }catch(e){}
     setProductText($("cardProduct"), productVal || "NOME DO PRODUTO");
     if(codeVal){ $("cardCode").style.display = "block"; $("cardCode").textContent = codeVal; } else { $("cardCode").style.display = "none"; }
@@ -3069,7 +3101,7 @@ function populateClone(clone, d){
   applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e', d.labelTemplate || 'classic', d.labelStamp || '');
   if(isFPitem) clone.classList.add('layout-fruit-promo'); else clone.classList.remove('layout-fruit-promo');
   clone.classList.toggle('layout-a4-poster', frItem === 'A4');
-  var st = clone.querySelector('.store-text'); if(st){ st.textContent = displayStore(d.store || "GARCIA/PATAIAS"); st.style.setProperty('white-space','nowrap','important'); if(st.parentElement){ st.parentElement.style.setProperty('white-space','nowrap','important'); st.parentElement.style.setProperty('flex','0 0 auto','important'); } }
+  renderFestiveSlot(clone.querySelector('.header-festive-slot'), d.festiveSeason || '', d.festiveCustomText || '');
   var prod = clone.querySelector('.product'); if(prod) setProductText(prod, String(d.product||'').toUpperCase() || 'NOME DO PRODUTO');
   var codeEl = clone.querySelector('.item-code');
   if(codeEl){ if(d.internalCode){ codeEl.style.display = 'block'; codeEl.textContent = String(d.internalCode).toUpperCase(); } else { codeEl.style.display = 'none'; codeEl.textContent = ''; } }
@@ -4069,7 +4101,9 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   $("infoExtraTipo").value = ""; updateInfoExtraVisibility();
   globalOriginalPhoto = ""; globalProcessedPhoto = "";
   $("photo").value = ""; if($("autoRemoveBg")) $("autoRemoveBg").checked = true; if($("useAI")) $("useAI").checked = true;
-  $("store").value = "GARCIA/PATAIAS";
+  if($("store")) $("store").value = "";
+  if($("festiveSeason")) $("festiveSeason").value = "";
+  if($("festiveCustomText")){ $("festiveCustomText").value = ""; $("festiveCustomText").style.display = "none"; }
   $("customWidth").value = "70"; $("customHeight").value = "38";
   $("presetSizes").value = "amanhecer";
   $("customDimensionsRow").style.display = "none";
@@ -4357,42 +4391,19 @@ document.addEventListener("change", function(e){
     setTimeout(fitPreviewCard,200); setTimeout(fitPreviewCard,600);
     setTimeout(function(){ var fb = document.getElementById('floatingPreviewBtn'); if(fb){ fb.classList.add('ready'); } },500);
     setTimeout(function(){ try{ warmUpServer(); }catch(e){} }, 200);
-    // 🎄 Modo Natal: Insígnia "Boas Festas" + Azevinho centrada no cabeçalho de todas as etiquetas (Editor, Impressão e PDF)
-    (function initNatalBadgeToggle(){
-      var KEY = "balcao_natal_badge";
-      var hdrBtn = document.getElementById("hdrNatalBtn");
-      var pmBtn = document.getElementById("previewNatalBtn");
-      var pdfBtn = document.getElementById("pdfImpNatalBtn");
-      var apply = function(on, silent){
-        var active = !!on;
-        document.body.classList.toggle("natal-badge-on", active);
-        try{ localStorage.setItem(KEY, active ? "1" : "0"); }catch(e){}
-        if(hdrBtn){
-          hdrBtn.classList.toggle("active", active);
-          hdrBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          hdrBtn.title = active ? "Insígnia Boas Festas LIGADA (clique para retirar)" : "Insígnia Boas Festas DESLIGADA (clique para colocar)";
-        }
-        if(pmBtn){
-          pmBtn.classList.toggle("active", active);
-          pmBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          pmBtn.textContent = active ? "🎄 Boas Festas: ON" : "🎄 Boas Festas: OFF";
-        }
-        if(pdfBtn){
-          pdfBtn.classList.toggle("active", active);
-          pdfBtn.setAttribute("aria-pressed", active ? "true" : "false");
-          pdfBtn.textContent = active ? "🎄 Boas Festas: ON" : "🎄 Boas Festas: OFF";
-        }
-        if(!silent && typeof toast === "function"){
-          toast(active ? "🎄 Insígnia Boas Festas ativada em todas as etiquetas!" : "Insígnia Boas Festas removida das etiquetas.", active ? "success" : "info", 2200);
-        }
-      };
-      var saved = false;
-      try{ saved = localStorage.getItem(KEY) === "1"; }catch(e){}
-      apply(saved, true);
-      var toggle = function(){ apply(!document.body.classList.contains("natal-badge-on"), false); };
-      if(hdrBtn) hdrBtn.addEventListener("click", toggle);
-      if(pmBtn) pmBtn.addEventListener("click", toggle);
-      if(pdfBtn) pdfBtn.addEventListener("click", toggle);
+    // Seletor de Época Festiva no Editor
+    (function initFestiveEditor(){
+      var sel = document.getElementById("festiveSeason");
+      var inp = document.getElementById("festiveCustomText");
+      if(sel){
+        sel.addEventListener("change", function(){
+          if(inp) inp.style.display = (sel.value === "custom") ? "" : "none";
+          updateCard();
+        });
+      }
+      if(inp){
+        inp.addEventListener("input", function(){ updateCard(); });
+      }
     })();
   }catch(err){}
 })();

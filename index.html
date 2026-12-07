@@ -87,7 +87,6 @@
           </button>
         </div>
       </div>
-      <button type="button" class="hdr-tool-btn hdr-natal-btn" id="hdrNatalBtn" title="Ativar/Desativar insígnia Boas Festas nas etiquetas" aria-label="Insígnia Boas Festas" aria-pressed="false">🎄</button>
       <button type="button" class="hdr-tool-btn hdr-install-btn" id="installPwaBtn" style="display:none" title="Instalar App">📲</button>
       <button type="button" class="hdr-tool-btn hdr-mais-btn" id="openMaisBtn" title="Mais opções (Imagens, Diagnóstico, Email)" aria-label="Mais opções">⚙️</button>
     </div>
@@ -231,13 +230,21 @@
           </div>
 
           <div class="fld">
-            <label>Loja</label>
-            <div class="seg-group" id="storeQuickPills">
-              <button type="button" class="seg-btn active" data-store="GARCIA/PATAIAS">GARCIA | PATAIAS</button>
-              <button type="button" class="seg-btn" data-store="GARCIA">GARCIA</button>
-              <button type="button" class="seg-btn" data-store="PATAIAS">PATAIAS</button>
-            </div>
-            <select id="store" style="display:none"><option value="GARCIA/PATAIAS" selected>GARCIA | PATAIAS</option><option value="GARCIA">GARCIA</option><option value="PATAIAS">PATAIAS</option></select>
+            <label for="festiveSeason">Época Festiva (opcional)</label>
+            <select id="festiveSeason">
+              <option value="" selected>— Nenhuma (Desligado)</option>
+              <option value="natal">🎄 Boas Festas (Natal)</option>
+              <option value="ano_novo">🥂 Feliz Ano Novo</option>
+              <option value="pascoa">🐣 Feliz Páscoa</option>
+              <option value="namorados">❤️ Dia dos Namorados</option>
+              <option value="mae">🌸 Dia da Mãe</option>
+              <option value="pai">⭐ Dia do Pai</option>
+              <option value="verao">☀️ Bom Verão</option>
+              <option value="aniversario">🎉 Aniversário</option>
+              <option value="custom">✏️ Mensagem Personalizada…</option>
+            </select>
+            <input id="festiveCustomText" type="text" maxlength="28" placeholder="Ex.: SANTOS POPULARES, BLACK FRIDAY…" style="display:none;margin-top:6px" autocapitalize="characters">
+            <input id="store" type="hidden" value="">
           </div>
 
           <div class="fld">
@@ -490,14 +497,13 @@
     <div class="col-preview">
       <section class="view view-preview">
         <div class="preview-shell">
-          <div class="preview-meta-bar"><span class="pm-fmt" id="pmFmt">⭐ Amanhecer</span><button type="button" class="pm-natal-btn" id="previewNatalBtn" title="Colocar ou retirar a insígnia Boas Festas no cabeçalho de todas as etiquetas" aria-pressed="false">🎄 Boas Festas: OFF</button><span class="pm-dim" id="pmDim">70×38 mm</span></div>
+          <div class="preview-meta-bar"><span class="pm-fmt" id="pmFmt">⭐ Amanhecer</span><span class="pm-dim" id="pmDim">70×38 mm</span></div>
           <div class="preview-wrap">
             <div class="preview-scaler" id="previewScaler">
               <div class="label-card size-small" id="mainLabelCard" style="width:380px;height:214px">
                 <div class="header">
                   <div class="logo-wrapper-unified"><img class="brand-logo logo-unified" src="logo-unificado.png?v=30" loading="eager" decoding="async" alt="Balcão Agrícola | Amanhecer"></div>
-                  <div class="header-natal-mid" aria-hidden="true"><span class="header-natal-badge"><svg class="natal-holly-svg" viewBox="0 0 36 22" xmlns="http://www.w3.org/2000/svg"><path d="M17 11 C13 4, 6 4, 2 8 C5 10, 4 13, 2 16 C7 18, 13 17, 17 11 Z" fill="#15803d"/><path d="M19 11 C23 4, 30 4, 34 8 C31 10, 32 13, 34 16 C29 18, 23 17, 19 11 Z" fill="#16a34a"/><circle cx="18" cy="10" r="2.6" fill="#dc2626"/><circle cx="15.8" cy="13.5" r="2.4" fill="#ef4444"/><circle cx="20.2" cy="13.5" r="2.4" fill="#b91c1c"/></svg><span class="natal-badge-txt">BOAS FESTAS</span></span></div>
-                  <div class="header-store-container"><div class="store-text" id="cardStore">GARCIA | PATAIAS</div></div>
+                  <div class="header-festive-slot" id="cardFestiveSlot" aria-hidden="true"></div>
                 </div>
                 <div class="main-content">
                   <div class="col-desc">
@@ -733,12 +739,20 @@
     <div class="pdf-imp-controls">
       <div class="pdf-imp-selects pdf-imp-selects-pro">
         <div class="fld">
-          <label for="pdfImpStore">Loja</label>
-          <select id="pdfImpStore">
-            <option value="GARCIA/PATAIAS" selected>GARCIA | PATAIAS</option>
-            <option value="GARCIA">GARCIA</option>
-            <option value="PATAIAS">PATAIAS</option>
+          <label for="pdfImpFestive">Época Festiva</label>
+          <select id="pdfImpFestive">
+            <option value="" selected>— Nenhuma (Desligado)</option>
+            <option value="natal">🎄 Boas Festas (Natal)</option>
+            <option value="ano_novo">🥂 Feliz Ano Novo</option>
+            <option value="pascoa">🐣 Feliz Páscoa</option>
+            <option value="namorados">❤️ Dia dos Namorados</option>
+            <option value="mae">🌸 Dia da Mãe</option>
+            <option value="pai">⭐ Dia do Pai</option>
+            <option value="verao">☀️ Bom Verão</option>
+            <option value="aniversario">🎉 Aniversário</option>
+            <option value="custom">✏️ Personalizada…</option>
           </select>
+          <input id="pdfImpFestiveCustom" type="text" maxlength="28" placeholder="Mensagem festiva…" style="display:none;margin-top:5px" autocapitalize="characters">
         </div>
         <div class="fld">
           <label for="pdfImpFormat">Formato das etiquetas</label>
@@ -798,10 +812,6 @@
             </select>
             <input type="color" id="pdfImpCustomColor" value="#c8102e" title="Cor livre personalizada" class="pdf-color-picker">
           </div>
-        </div>
-        <div class="fld">
-          <label>Época de Natal</label>
-          <button type="button" class="pm-natal-btn" id="pdfImpNatalBtn" style="width:100%;justify-content:center;min-height:38px;font-size:12.5px" title="Ativar ou desativar a insígnia Boas Festas em todas as etiquetas" aria-pressed="false">🎄 Boas Festas: OFF</button>
         </div>
       </div>
       <div id="pdfImpStats" class="pdf-imp-stats"></div>
