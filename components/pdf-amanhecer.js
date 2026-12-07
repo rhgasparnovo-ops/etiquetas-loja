@@ -456,7 +456,7 @@
               '<span class="pdf-price-tag">' + esc(it.price) + ' €</span>' +
               (it.unitHint ? '<span class="pdf-meta-chip">' + esc(it.unitHint) + '</span>' : '') +
               '<span class="pdf-meta-chip">IVA ' + esc(it.iva) + '%</span>' +
-              (it.ean ? '<span class="pdf-meta-chip">' + esc(it.ean) + '</span>' : '') +
+              (it.ean ? '<button type="button" class="pdf-meta-chip ean-copy-pill" data-copy-ean="' + esc(it.ean) + '" title="Clique para copiar código de barras">📋 ' + esc(it.ean) + '</button>' : '') +
               (it.depositFee ? '<span class="pdf-meta-chip dep">♻️ Acresce 0,10 € Volta</span>' : '') +
               warnTag +
             '</div>' +
