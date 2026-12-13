@@ -3141,7 +3141,6 @@ function updateCardUnsafe(){
     document.body.classList.toggle("is-gift-mode", isGift);
     card.classList.toggle("layout-a4-poster", fv === "A4");
     var gp = $("giftModePanel"); if(gp) gp.style.display = isGift ? "" : "none";
-    var gfb = $("giftFillSheetBtn"); if(gfb) gfb.textContent = (fv === "oferta_a6") ? "🎁 Adicionar 1 folha A4 cheia à Fila (4 cartões A6)" : "🎁 Adicionar 1 folha A4 cheia à Fila (21 etiquetas)";
     if(fv === "amanhecer_oficial" || fv === "oferta_70x40"){ card.style.width="404px"; card.style.height="231px"; applySizeClass(card,70,40); }
     else if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }

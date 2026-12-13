@@ -1366,7 +1366,7 @@ html.auth-pre-ok #authLockScreen{display:none!important}
 
 /* === 🎁 ETIQUETAS DE OFERTA / MIMO AO CLIENTE (isoladas, não afetam etiquetas de preço) === */
 .gift-mode-panel{margin:10px 0 4px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fffdf7,#fef9ee);border:1.5px solid #e6cfa0}
-/* Quando em modo Ofertas & Mimos, esconder todos os campos de preço/código/desconto/extras */
+/* Quando em modo Ofertas & Mimos, esconder todos os campos de preço/código/desconto/extras (mantendo Concluir limpo) */
 body.is-gift-mode .view-editor > .card:first-child #giftModePanel ~ *{display:none!important}
 body.is-gift-mode .view-editor > .card:not(:first-child):not(:last-child){display:none!important}
 body.is-gift-mode #saveDbAndQueueBtn,body.is-gift-mode #saveDbBtn{display:none!important}
