@@ -498,13 +498,16 @@ body[data-view="fila"] .floating-clear{display:flex}
   #printZone .print-sheet-amanhecer .label-card:nth-child(1),#printZone .print-sheet-amanhecer .label-card:nth-child(2),#printZone .print-sheet-amanhecer .label-card:nth-child(3){height:38mm!important}
   #printZone .print-sheet-amanhecer .label-card:nth-child(n+4){height:40mm!important}
   .print-sheet-amanhecer-oficial{display:grid!important;grid-template-columns:70mm 70mm 70mm!important;grid-template-rows:repeat(7,40mm)!important;width:210mm!important;height:280mm!important;gap:0!important;margin:0!important;padding:0!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card{width:70mm!important;height:40mm!important;border:1px dashed #94a3b8!important;padding:1.1mm 1.8mm!important;--header-h:13.5%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card{width:70mm!important;height:40mm!important;border:1px dashed #94a3b8!important;padding:1.4mm 1.8mm 0.4mm 1.8mm!important;--header-h:13.5%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card:nth-child(-n+3){padding-top:4.5mm!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card:nth-child(3n+1){padding-left:4.5mm!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card:nth-child(3n){padding-right:4.5mm!important}
   body.no-picotado #printZone .print-sheet-amanhecer-oficial .label-card{border:none!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .footer-container{height:9%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .barcode-container{height:12.5%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:11.5%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container{height:74%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:68%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .footer-container{height:7.8%!important;padding:0.5px 1px 0 1px!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important;background:#ffffff!important;border-radius:1.5px;padding:0.5px 2px;box-sizing:border-box}
+  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
   .print-page-generic-grid{display:grid!important;justify-content:center!important}
@@ -1364,13 +1367,16 @@ html.auth-pre-ok #authLockScreen{display:none!important}
 /* Otimização idêntica na captura de PDF (#printZone.measure) para Amanhecer Oficial 70×40 mm */
 #printZone.measure .print-sheet-amanhecer-oficial{display:grid!important;grid-template-columns:70mm 70mm 70mm!important;grid-template-rows:repeat(7,40mm)!important;width:210mm!important;height:280mm!important;gap:0!important;margin:0!important;padding:0!important}
 #printZone.measure .print-page-wrapper.is-amanhecer-oficial{width:210mm!important;height:280mm!important;margin:0!important;padding:0!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card{width:70mm!important;height:40mm!important;border:1px dashed #94a3b8!important;padding:1.1mm 1.8mm!important;--header-h:13.5%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card{width:70mm!important;height:40mm!important;border:1px dashed #94a3b8!important;padding:1.4mm 1.8mm 0.4mm 1.8mm!important;--header-h:13.5%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card:nth-child(-n+3){padding-top:4.5mm!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card:nth-child(3n+1){padding-left:4.5mm!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card:nth-child(3n){padding-right:4.5mm!important}
 body.no-picotado #printZone.measure .print-sheet-amanhecer-oficial .label-card{border:none!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .footer-container{height:9%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .barcode-container{height:12.5%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:11.5%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container{height:74%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:68%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .footer-container{height:7.8%!important;padding:0.5px 1px 0 1px!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important;background:#ffffff!important;border-radius:1.5px;padding:0.5px 2px;box-sizing:border-box}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
 

@@ -3404,24 +3404,40 @@ async function gerarPDFBlob(){
         try{ if(typeof im.decode === 'function'){ await im.decode(); } }catch(e){}
       }
     }
-    async function rl(el, isAmanhecer){
+    async function rl(el, isAmanhecer, edgeOpts){
       var noPicotado = document.body.classList.contains("no-picotado");
+      var eo = edgeOpts || {};
       el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
       el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
       el.style.border = isAmanhecer ? (noPicotado ? "none" : "1px dashed #94a3b8") : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
-      el.style.overflow = "hidden"; el.style.setProperty("padding", "1.1mm 1.8mm", "important");
+      el.style.overflow = "hidden";
       if(isAmanhecer){
+        var pTop = eo.topRow ? "4.5mm" : "1.4mm";
+        var pRight = eo.rightCol ? "4.5mm" : "1.8mm";
+        var pBottom = "0.4mm";
+        var pLeft = eo.leftCol ? "4.5mm" : "1.8mm";
+        el.style.setProperty("padding", pTop + " " + pRight + " " + pBottom + " " + pLeft, "important");
         el.style.setProperty("--header-h", "13.5%", "important");
-        var ft = el.querySelector(".footer-container"); if(ft) ft.style.setProperty("height", "9%", "important");
+        var ft = el.querySelector(".footer-container");
+        if(ft){ ft.style.setProperty("height", "7.8%", "important"); ft.style.setProperty("padding", "0.5px 1px 0 1px", "important"); }
         var bc = el.querySelector(".barcode-container");
         if(bc){
           var hasDep = !!(el.querySelector(".deposit-row.show"));
-          bc.style.setProperty("height", hasDep ? "11.5%" : "12.5%", "important");
-          var svgWrap = bc.querySelector(".svg-container"); if(svgWrap) svgWrap.style.setProperty("height", "74%", "important");
-          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "68%", "important");
+          bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
+          var svgWrap = bc.querySelector(".svg-container");
+          if(svgWrap){
+            svgWrap.style.setProperty("height", "78%", "important");
+            svgWrap.style.setProperty("background", "#ffffff", "important");
+            svgWrap.style.setProperty("border-radius", "1.5px", "important");
+            svgWrap.style.setProperty("padding", "0.5px 2px", "important");
+            svgWrap.style.setProperty("box-sizing", "border-box", "important");
+          }
+          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "76%", "important");
         }
         var prd = el.querySelector(".product"); if(prd) prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important");
         var prc = el.querySelector(".price"); if(prc) prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important");
+      } else {
+        el.style.setProperty("padding", "1.2mm 1.8mm", "important");
       }
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
@@ -3472,7 +3488,7 @@ async function gerarPDFBlob(){
           var el2 = buildLabelClone(data2,{width:70,height:40},true);
           el2.style.width = "70mm"; el2.style.height = "40mm";
           el2.style.boxSizing = "border-box"; el2.style.overflow = "hidden";
-          var du2 = await rl(el2, true);
+          var du2 = await rl(el2, true, { topRow: r2 === 0, leftCol: c2 === 0, rightCol: c2 === 2 });
           doc.addImage(du2,'PNG',x2,yr2,70,40);
         }
       }
