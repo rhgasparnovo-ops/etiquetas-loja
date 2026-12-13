@@ -1387,21 +1387,21 @@ body.is-gift-mode #saveDbAndQueueBtn,body.is-gift-mode #saveDbBtn{display:none!i
 .gift-orn-line{width:clamp(10px,4.5cqw,28px);height:1px;background:#c9a24b;display:inline-block}
 /* Estilo B: Fita & Laço de Presente */
 .gift-wrap-fita{width:100%;height:100%;box-sizing:border-box;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
-.gift-fita-bar{width:100%;height:24%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;padding:0 6%;box-sizing:border-box}
+.gift-fita-bar{width:100%;height:26%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;padding:0 5%;box-sizing:border-box}
 .gift-fita-goldline{position:absolute;bottom:2px;left:0;right:0;height:1.2px;background:rgba(253,224,71,.78)}
 .gift-fita-bar .gift-sub{color:#ffffff!important;text-shadow:0 1px 1.5px rgba(0,0,0,.22)}
-.gift-fita-medal{margin-top:clamp(-12px,-3.2cqw,-6px);z-index:2;background:#ffffff;border:1.5px solid var(--g-accent,#991b1b);border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1.5px 4px rgba(15,23,42,.14);flex-shrink:0}
+.gift-fita-medal{margin-top:clamp(-15px,-4cqw,-8px);z-index:2;background:#ffffff;border:1.6px solid var(--g-accent,#991b1b);border-radius:999px;padding:2.5px 10px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1.5px 4px rgba(15,23,42,.15);flex-shrink:0}
 /* Estilo C: Botânico Minimalista */
-.gift-wrap-botanico{width:100%;height:100%;box-sizing:border-box;background:#ffffff;padding:3.8% 5.5% 2.6%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
-.gift-bot-corner{position:absolute;width:clamp(26px,13cqw,68px);height:clamp(26px,13cqw,68px);pointer-events:none;z-index:1}
+.gift-wrap-botanico{width:100%;height:100%;box-sizing:border-box;background:#ffffff;padding:3.4% 5% 2.4%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
+.gift-bot-corner{position:absolute;width:clamp(32px,16cqw,82px);height:clamp(32px,16cqw,82px);pointer-events:none;z-index:1}
 .gift-bot-corner.tl{top:-1px;left:-1px}
 .gift-bot-corner.br{bottom:-1px;right:-1px;transform:rotate(180deg)}
 /* Tipografia e Logótipo comum nos 3 estilos */
-.gift-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;width:100%;padding:0 4%;box-sizing:border-box;z-index:2;min-height:0;flex:1 1 auto}
-.gift-sub{font-size:clamp(5.5px,1.95cqw,11px);font-weight:900;letter-spacing:.15em;text-transform:uppercase;line-height:1.1;color:var(--g-sub,#a17a26);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.gift-title{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(12px,5.8cqw,32px);line-height:1.05;color:var(--g-accent,#881337);max-width:100%;word-break:break-word}
-.gift-msg{font-size:clamp(6.2px,2.35cqw,13px);font-weight:600;color:#334155;line-height:1.22;max-width:94%;word-break:break-word}
-.gift-ico-svg{height:clamp(10px,4.2cqw,22px);width:auto;display:block}
+.gift-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;width:100%;padding:0 3%;box-sizing:border-box;z-index:2;min-height:0;flex:1 1 auto}
+.gift-sub{font-size:clamp(7.5px,2.75cqw,15px);font-weight:900;letter-spacing:.10em;text-transform:uppercase;line-height:1.1;color:var(--g-sub,#a17a26);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gift-title{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(14px,6.4cqw,36px);line-height:1.04;color:var(--g-accent,#881337);max-width:100%;word-break:break-word}
+.gift-msg{font-size:clamp(7.2px,2.7cqw,14.5px);font-weight:700;color:#334155;line-height:1.2;max-width:95%;word-break:break-word}
+.gift-ico-svg{height:clamp(16px,6.2cqw,34px);width:auto;display:block}
 .gift-logo-foot{width:88%;padding-top:2.5px;margin-top:1px;border-top:0.8px solid rgba(148,163,184,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:2;height:18%}
 .gift-wrap-luxo .gift-logo-foot{border-top-color:rgba(201,162,75,.5)}
 .gift-wrap-fita .gift-logo-foot{border-top:none;padding-bottom:3px;height:20%}
