@@ -97,11 +97,11 @@ const TIMEOUT_HEAVY = 90000;
 const WRITE_FNS = ['guardarProduto','apagarProduto','apagarTodosProdutos','apagarProdutosLote','guardarProdutosLote','uploadFoto','uploadBancoFruta','substituirFotoBanco','sincronizarBancoFruta','sincronizarBancoIncremental','apagarDuplicados','enviarEtiquetasEmail','repararPartilhas','terminarSessao'];
 const HEAVY_FNS = ['repararPartilhas','otimizarBancoFruta','sincronizarBancoFruta'];
 
-const FORMATOS_CONHECIDOS = ['amanhecer','amanhecer_oficial','50x30','80x60','90x45','125x80','frutaPromo125x80','100x70','A6','frutaPromoA6','A5','frutaPromoA5','A4','custom'];
+const FORMATOS_CONHECIDOS = ['amanhecer','amanhecer_oficial','50x30','80x60','90x45','125x80','frutaPromo125x80','100x70','A6','frutaPromoA6','A5','frutaPromoA5','A4','custom','oferta_70x40','oferta_a6'];
 
-const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer',amanhecer_oficial:'⭐ Amanhecer Oficial (picotado)','50x30':'🏷️ Mini 50×30','80x60':'🆕 6×8','90x45':'🥩 Talho/Padaria 90×45','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80','100x70':'🏷️ Cartaz 100×70',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5',frutaPromoA5:'💡 A5 Leve 2+',A4:'📢 Cartaz A4',custom:'⚙️ Personalizado'};
+const FORMAT_LABELS = {amanhecer:'⭐ Amanhecer',amanhecer_oficial:'⭐ Amanhecer Oficial (picotado)','50x30':'🏷️ Mini 50×30','80x60':'🆕 6×8','90x45':'🥩 Talho/Padaria 90×45','125x80':'🍎 Suporte 125×80',frutaPromo125x80:'💡 Leve 2+ 125×80','100x70':'🏷️ Cartaz 100×70',A6:'📄 A6',frutaPromoA6:'💡 A6 Leve 2+',A5:'📄 A5',frutaPromoA5:'💡 A5 Leve 2+',A4:'📢 Cartaz A4',custom:'⚙️ Personalizado',oferta_70x40:'🎁 Etiqueta Oferta 70×40',oferta_a6:'🎁 Cartão Oferta A6'};
 function fmtLabel(v){ return FORMAT_LABELS[v]||v||'—'; }
-function fmtShort(v){ if(!v) return 'Amanhecer'; if(v==='amanhecer') return 'Amanhecer'; if(v==='amanhecer_oficial') return 'Amanhecer Oficial'; if(v==='50x30') return 'Mini 50×30'; if(v==='80x60') return '6×8'; if(v==='90x45') return 'Talho 90×45'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; if(v==='frutaPromoA5') return 'Leve2+ A5'; if(v==='A4') return 'Cartaz A4'; return v; }
+function fmtShort(v){ if(!v) return 'Amanhecer Oficial'; if(v==='amanhecer') return 'Amanhecer'; if(v==='amanhecer_oficial') return 'Amanhecer Oficial'; if(v==='oferta_70x40') return '🎁 Oferta 70×40'; if(v==='oferta_a6') return '🎁 Oferta A6'; if(v==='50x30') return 'Mini 50×30'; if(v==='80x60') return '6×8'; if(v==='90x45') return 'Talho 90×45'; if(v==='125x80') return 'Sup.125×80'; if(v==='frutaPromo125x80') return 'Leve2+ 125×80'; if(v==='frutaPromoA6') return 'Leve2+ A6'; if(v==='frutaPromoA5') return 'Leve2+ A5'; if(v==='A4') return 'Cartaz A4'; return v; }
 function fmtClass(v){ if(v==='frutaPromo125x80'||v==='frutaPromoA6'||v==='frutaPromoA5') return 'fruit'; if(['80x60','90x45','A6','A5','A4','100x70','125x80'].indexOf(v)>-1) return 'large'; return ''; }
 function fmtPillClass(v){
   if(v==='frutaPromo125x80' || v==='frutaPromoA6' || v==='frutaPromoA5') return 'pill-fruit';
@@ -1443,6 +1443,11 @@ function getFormData(){
     presetSizes: $("presetSizes").value, customWidth: sanitizePrice($("customWidth").value), customHeight: sanitizePrice($("customHeight").value),
     store: "", internalCode: $("internalCode").value.trim(), product: $("product").value.trim().toUpperCase(),
     festiveSeason: $("festiveSeason") ? $("festiveSeason").value : "", festiveCustomText: $("festiveCustomText") ? $("festiveCustomText").value.trim().toUpperCase() : "",
+    giftSeason: $("giftSeason") ? $("giftSeason").value : "natal",
+    giftStyle: $("giftStyle") ? $("giftStyle").value : "luxo",
+    giftBadge: $("giftBadge") ? $("giftBadge").value.trim() : "",
+    giftTitle: $("giftTitle") ? $("giftTitle").value.trim() : "",
+    giftMessage: $("giftMessage") ? $("giftMessage").value.trim() : "",
     origem: $("origem").value.trim().toUpperCase(), categoria: $("categoria").value.trim().toUpperCase(), calibre: $("calibre").value.trim().toUpperCase(),
     price: sanitizePrice($("price").value), isPromoActive: $("isPromoActive").checked, oldPrice: sanitizePrice($("oldPrice").value),
     capacity: sanitizePrice($("capacity").value), capacityUnit: $("capacityUnit").value,
@@ -1490,6 +1495,14 @@ function setFormData(d){
       $("festiveCustomText").style.display = (fs === "custom") ? "" : "none";
     }
   }
+  if($("giftSeason") && d.giftSeason) $("giftSeason").value = d.giftSeason;
+  if($("giftStyle") && d.giftStyle){
+    $("giftStyle").value = d.giftStyle;
+    document.querySelectorAll('#giftStylePills .seg-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.gstyle === d.giftStyle); });
+  }
+  if($("giftBadge") && d.giftBadge !== undefined) $("giftBadge").value = d.giftBadge;
+  if($("giftTitle") && d.giftTitle !== undefined) $("giftTitle").value = d.giftTitle;
+  if($("giftMessage") && d.giftMessage !== undefined) $("giftMessage").value = d.giftMessage;
   $("internalCode").value = d.internalCode||d.codigo||"";
   $("product").value = d.product||d.nome||"";
   $("origem").value = d.origem||""; $("categoria").value = d.categoria||""; $("calibre").value = d.calibre||"";
@@ -1573,6 +1586,7 @@ function setValidationState(){
   var price=parsePrice($("price").value), oldPrice=parsePrice($("oldPrice").value), promoPrice=parsePrice($("promoPrice").value);
   var ean=normalizeBarcode($("ean").value), errors=[];
   var fv=$("presetSizes").value, isFP=isFruitPromoFormat(fv);
+  if(isGiftFormat(fv)){ setStatus(""); return; }
   var iva = getIvaValue();
 
   if($("price").value.trim()&&price===null){ errors.push("O preço não é válido."); markFieldError("price",true); }
@@ -1592,10 +1606,11 @@ function setValidationState(){
   if(errors.length) setStatus(errors[0],"error"); else setStatus("");
 }
 
-function isLargeFormat(v){ return ["80x60","90x45","125x80","A6","A5","A4","100x70","frutaPromo125x80","frutaPromoA6","frutaPromoA5"].indexOf(v)>-1; }
+function isLargeFormat(v){ return ["80x60","90x45","125x80","A6","A5","A4","100x70","frutaPromo125x80","frutaPromoA6","frutaPromoA5","oferta_a6"].indexOf(v)>-1; }
 function isFruitPromoFormat(v){ return v==="frutaPromo125x80"||v==="frutaPromoA6"||v==="frutaPromoA5"; }
+function isGiftFormat(v){ return v==="oferta_70x40"||v==="oferta_a6"; }
 function getDimensionsFor(fv,cw,ch){
-  var m={amanhecer:[70,38],amanhecer_oficial:[70,40],"50x30":[50,30],"80x60":[80,60],"90x45":[90,45],"125x80":[125,80],A6:[148,105],A5:[210,148],A4:[210,297],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105],frutaPromoA5:[210,148]};
+  var m={amanhecer:[70,38],amanhecer_oficial:[70,40],oferta_70x40:[70,40],oferta_a6:[148,105],"50x30":[50,30],"80x60":[80,60],"90x45":[90,45],"125x80":[125,80],A6:[148,105],A5:[210,148],A4:[210,297],"100x70":[100,70],frutaPromo125x80:[125,80],frutaPromoA6:[148,105],frutaPromoA5:[210,148]};
   var w,h;
   if(fv==="custom"){ w=parseFloat(cw)||70; h=parseFloat(ch)||38; }
   else { w=(m[fv]&&m[fv][0])||70; h=(m[fv]&&m[fv][1])||38; }
@@ -1889,7 +1904,10 @@ function addToQueue(){
   }
   if($("appStatus").dataset.type === "error"){ toast("Corrija os erros.","error"); return; }
   var data = getFormData();
-  if(!data.product && !data.price && !data.internalCode){ toast("Preencha os dados.","warning"); return; }
+  if(isGiftFormat(data.presetSizes)){
+    data.product = ("🎁 " + (data.giftTitle || "OFERTA ESPECIAL")).toUpperCase();
+    data.price = "";
+  } else if(!data.product && !data.price && !data.internalCode){ toast("Preencha os dados.","warning"); return; }
   var fmt = data.presetSizes || 'amanhecer';
   if(editingQueueIndex !== null && printQueue[editingQueueIndex]){
     printQueue[editingQueueIndex].data = data;
@@ -3029,6 +3047,64 @@ function renderFestiveSlot(slotEl, season, customText){
     }
   }
 }
+var GIFT_THEMES = {
+  natal: { badge: "OFERTA DE NATAL", title: "Boas Festas", msg: "Com votos de um Feliz Natal e um Próspero Ano Novo!", accent: "#991b1b", subC: "#15803d", ribbon: "linear-gradient(90deg,#991b1b 0%,#dc2626 50%,#991b1b 100%)", leaf1: "#15803d", leaf2: "#16a34a", dot: "#dc2626", svg: '<svg class="gift-ico-svg" viewBox="0 0 40 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 12 C14 3.5, 6 3, 1.5 8.5 C5 10.5, 4 14, 1.5 17.5 C7 20, 14 19, 19 12 Z" fill="#15803d" stroke="#14532d" stroke-width="1.2"/><path d="M21 12 C26 3.5, 34 3, 38.5 8.5 C35 10.5, 36 14, 38.5 17.5 C33 20, 26 19, 21 12 Z" fill="#16a34a" stroke="#14532d" stroke-width="1.2"/><circle cx="20" cy="10.2" r="3.2" fill="#dc2626" stroke="#7f1d1d" stroke-width="0.9"/><circle cx="17.2" cy="14.6" r="3" fill="#ef4444" stroke="#7f1d1d" stroke-width="0.9"/><circle cx="22.8" cy="14.6" r="3" fill="#b91c1c" stroke="#7f1d1d" stroke-width="0.9"/></svg>' },
+  ano_novo: { badge: "OFERTA ESPECIAL", title: "Feliz Ano Novo", msg: "Desejamos-lhe um novo ano repleto de saúde, alegria e sucesso!", accent: "#92400e", subC: "#b45309", ribbon: "linear-gradient(90deg,#92400e 0%,#d97706 50%,#92400e 100%)", leaf1: "#d97706", leaf2: "#f59e0b", dot: "#fbbf24", svg: '<svg class="gift-ico-svg" viewBox="0 0 34 26" xmlns="http://www.w3.org/2000/svg"><path d="M17 2 L19.8 9.2 L27.2 10 L21.5 14.8 L23.3 22.2 L17 18.2 L10.7 22.2 L12.5 14.8 L6.8 10 L14.2 9.2 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.4" stroke-linejoin="round"/><path d="M5 4 L5.9 6.6 L8.5 7.4 L5.9 8.2 L5 10.8 L4.1 8.2 L1.5 7.4 L4.1 6.6 Z" fill="#f59e0b"/></svg>' },
+  reis: { badge: "MIMO DE REIS", title: "Feliz Dia de Reis", msg: "Uma doce lembrança para celebrar esta tradição tão especial!", accent: "#92400e", subC: "#7c3aed", ribbon: "linear-gradient(90deg,#78350f 0%,#d97706 50%,#78350f 100%)", leaf1: "#b45309", leaf2: "#f59e0b", dot: "#7c3aed", svg: '<svg class="gift-ico-svg" viewBox="0 0 34 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 19 L6 7 L12 13 L17 4 L22 13 L28 7 L30 19 Z" fill="#fbbf24" stroke="#92400e" stroke-width="1.5" stroke-linejoin="round"/><circle cx="17" cy="14" r="2.2" fill="#dc2626"/><circle cx="10.5" cy="15.5" r="1.8" fill="#2563eb"/><circle cx="23.5" cy="15.5" r="1.8" fill="#16a34a"/></svg>' },
+  namorados: { badge: "COM TODO O CARINHO", title: "Dia dos Namorados", msg: "Um mimo especial para celebrar o amor e a amizade!", accent: "#be123c", subC: "#e11d48", ribbon: "linear-gradient(90deg,#9f1239 0%,#e11d48 50%,#9f1239 100%)", leaf1: "#e11d48", leaf2: "#fb7185", dot: "#be123c", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 26" xmlns="http://www.w3.org/2000/svg"><path d="M14 23.2 C14 23.2 2.8 16 2.8 8.6 C2.8 4.8 5.8 2.2 9.2 2.2 C11.4 2.2 13.1 3.4 14 5.2 C14.9 3.4 16.6 2.2 18.8 2.2 C22.2 2.2 25.2 4.8 25.2 8.6 C25.2 16 14 23.2 14 23.2 Z" fill="#e11d48" stroke="#881337" stroke-width="1.5"/></svg>' },
+  carnaval: { badge: "OFERTA FESTIVA", title: "Bom Carnaval", msg: "Um pequeno mimo para alegrar ainda mais a sua festa!", accent: "#7c3aed", subC: "#d97706", ribbon: "linear-gradient(90deg,#6d28d9 0%,#ec4899 50%,#f59e0b 100%)", leaf1: "#7c3aed", leaf2: "#ec4899", dot: "#f59e0b", svg: '<svg class="gift-ico-svg" viewBox="0 0 34 22" xmlns="http://www.w3.org/2000/svg"><path d="M3 11 C3 5, 11 4, 17 8 C23 4, 31 5, 31 11 C31 17, 23 19, 17 15 C11 19, 3 17, 3 11 Z" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.4"/><ellipse cx="11" cy="11" rx="3.2" ry="2.2" fill="#ffffff"/><ellipse cx="23" cy="11" rx="3.2" ry="2.2" fill="#ffffff"/><circle cx="17" cy="6.5" r="2" fill="#fbbf24"/></svg>' },
+  pai: { badge: "OFERTA ESPECIAL", title: "Feliz Dia do Pai", msg: "Uma pequena oferta para celebrar o melhor pai do mundo!", accent: "#1d4ed8", subC: "#1e40af", ribbon: "linear-gradient(90deg,#1e3a8a 0%,#2563eb 50%,#1e3a8a 100%)", leaf1: "#1d4ed8", leaf2: "#3b82f6", dot: "#fbbf24", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M14 2.4 L17.2 9.8 L25.2 10.6 L19.1 15.8 L20.9 23.6 L14 19.4 L7.1 23.6 L8.9 15.8 L2.8 10.6 L10.8 9.8 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.5" stroke-linejoin="round"/></svg>' },
+  pascoa: { badge: "MIMO DE PÁSCOA", title: "Feliz Páscoa", msg: "Uma doce lembrança para adoçar a sua Páscoa. Obrigado pela preferência!", accent: "#6d28d9", subC: "#7c3aed", ribbon: "linear-gradient(90deg,#5b21b6 0%,#7c3aed 50%,#5b21b6 100%)", leaf1: "#7c3aed", leaf2: "#a78bfa", dot: "#ec4899", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><ellipse cx="14" cy="14.5" rx="8.5" ry="10.8" fill="#ede9fe" stroke="#5b21b6" stroke-width="1.8"/><path d="M6.2 12.2 L9.5 14.8 L14 11.5 L18.5 14.8 L21.8 12.2" fill="none" stroke="#db2777" stroke-width="2"/><path d="M6.6 18.2 Q14 21 21.4 18.2" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>' },
+  mae: { badge: "COM TODO O CARINHO", title: "Feliz Dia da Mãe", msg: "Um pequeno gesto de carinho neste dia tão especial!", accent: "#be185d", subC: "#db2777", ribbon: "linear-gradient(90deg,#9d174d 0%,#db2777 50%,#9d174d 100%)", leaf1: "#ec4899", leaf2: "#f472b6", dot: "#fbbf24", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="7" r="4.5" fill="#ec4899"/><circle cx="20.6" cy="11.8" r="4.5" fill="#f472b6"/><circle cx="18.1" cy="19.5" r="4.5" fill="#ec4899"/><circle cx="9.9" cy="19.5" r="4.5" fill="#f472b6"/><circle cx="7.4" cy="11.8" r="4.5" fill="#ec4899"/><circle cx="14" cy="14" r="3.9" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/></svg>' },
+  crianca: { badge: "MIMINHO ESPECIAL", title: "Feliz Dia da Criança", msg: "Uma pequena surpresa cheia de cor e alegria!", accent: "#0284c7", subC: "#ea580c", ribbon: "linear-gradient(90deg,#0284c7 0%,#06b6d4 50%,#0284c7 100%)", leaf1: "#0284c7", leaf2: "#38bdf8", dot: "#f59e0b", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><ellipse cx="11" cy="11" rx="6" ry="7.5" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/><ellipse cx="18.5" cy="12.5" rx="5.5" ry="7" fill="#fbbf24" stroke="#b45309" stroke-width="1.2"/><path d="M11 18.5 Q10 23 13 26 M18.5 19.5 Q19.5 23 17 26" fill="none" stroke="#64748b" stroke-width="1.3"/></svg>' },
+  santos: { badge: "FESTAS POPULARES", title: "Bons Santos Populares", msg: "Um pequeno mimo para celebrar as nossas festas tradicionais!", accent: "#15803d", subC: "#dc2626", ribbon: "linear-gradient(90deg,#15803d 0%,#16a34a 50%,#15803d 100%)", leaf1: "#15803d", leaf2: "#22c55e", dot: "#dc2626", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="10" r="7.5" fill="#16a34a" stroke="#14532d" stroke-width="1.3"/><path d="M9 17 L19 17 L17.5 25 L10.5 25 Z" fill="#b45309" stroke="#78350f" stroke-width="1.3"/><circle cx="14" cy="9" r="2.2" fill="#dc2626"/></svg>' },
+  verao: { badge: "BOAS FÉRIAS", title: "Bom Verão", msg: "Desejamos-lhe excelentes dias de sol e descanso. Obrigado!", accent: "#b45309", subC: "#0284c7", ribbon: "linear-gradient(90deg,#d97706 0%,#f59e0b 50%,#d97706 100%)", leaf1: "#f59e0b", leaf2: "#fbbf24", dot: "#0284c7", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.6"/><g stroke="#d97706" stroke-width="2.2" stroke-linecap="round"><line x1="14" y1="2.2" x2="14" y2="5.4"/><line x1="14" y1="22.6" x2="14" y2="25.8"/><line x1="2.2" y1="14" x2="5.4" y2="14"/><line x1="22.6" y1="14" x2="25.8" y2="14"/></g></svg>' },
+  halloween: { badge: "DOÇURA OU TRAVESSURA", title: "Feliz Halloween", msg: "Uma pequena doçura para celebrar esta noite especial!", accent: "#c2410c", subC: "#7c3aed", ribbon: "linear-gradient(90deg,#9a3412 0%,#ea580c 50%,#9a3412 100%)", leaf1: "#ea580c", leaf2: "#fb923c", dot: "#7c3aed", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 26" xmlns="http://www.w3.org/2000/svg"><ellipse cx="14" cy="15" rx="10" ry="8.5" fill="#ea580c" stroke="#9a3412" stroke-width="1.4"/><rect x="12.6" y="3.5" width="2.8" height="4" rx="1" fill="#15803d"/><polygon points="9,12 12,14 9,15" fill="#fef08a"/><polygon points="19,12 16,14 19,15" fill="#fef08a"/><path d="M9.5 18 Q14 21 18.5 18" fill="none" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/></svg>' },
+  obrigado: { badge: "OFERTA AO CLIENTE", title: "Muito Obrigado", msg: "Uma pequena oferta para agradecer a sua confiança e preferência!", accent: "#15803d", subC: "#15803d", ribbon: "linear-gradient(90deg,#166534 0%,#16a34a 50%,#166534 100%)", leaf1: "#15803d", leaf2: "#22c55e", dot: "#dc2626", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><rect x="4" y="12" width="20" height="13" rx="2" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/><rect x="3" y="8" width="22" height="5" rx="1.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.3"/><rect x="12.2" y="8" width="3.6" height="17" fill="#fbbf24"/></svg>' },
+  custom: { badge: "OFERTA ESPECIAL", title: "Para Si", msg: "Obrigado pela sua preferência!", accent: "#b91c1c", subC: "#b91c1c", ribbon: "linear-gradient(90deg,#991b1b 0%,#dc2626 50%,#991b1b 100%)", leaf1: "#15803d", leaf2: "#16a34a", dot: "#dc2626", svg: '<svg class="gift-ico-svg" viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg"><path d="M14 2.8 L16.9 10.2 L24.6 12.2 L16.9 14.8 L14 22.8 L11.1 14.8 L3.4 12.2 L11.1 10.2 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.3"/></svg>' }
+};
+function renderGiftLayer(layerEl, d){
+  if(!layerEl) return;
+  var key = (d && d.giftSeason && GIFT_THEMES[d.giftSeason]) ? d.giftSeason : "natal";
+  var style = (d && d.giftStyle) ? d.giftStyle : "luxo";
+  var th = GIFT_THEMES[key] || GIFT_THEMES.natal;
+  var badge = (d && d.giftBadge !== undefined && d.giftBadge !== "") ? d.giftBadge : th.badge;
+  var title = (d && d.giftTitle !== undefined && d.giftTitle !== "") ? d.giftTitle : th.title;
+  var msg = (d && d.giftMessage !== undefined && d.giftMessage !== "") ? d.giftMessage : th.msg;
+  var logoHtml = '<div class="gift-logo-foot"><img src="logo-unificado.png?v=53" loading="eager" decoding="async" alt="Balcão Agrícola | Amanhecer"></div>';
+  if(style === "fita"){
+    layerEl.innerHTML =
+      '<div class="gift-wrap-fita" style="--g-accent:' + th.accent + ';--g-sub:' + th.subC + '">' +
+        '<div class="gift-fita-bar" style="background:' + th.ribbon + '"><span class="gift-sub">' + escapeHTML(badge) + '</span><span class="gift-fita-goldline"></span></div>' +
+        '<div class="gift-fita-medal">' + th.svg + '</div>' +
+        '<div class="gift-body"><div class="gift-title" style="color:#0f172a">' + escapeHTML(title) + '</div>' + (msg ? '<div class="gift-msg">' + escapeHTML(msg) + '</div>' : '') + '</div>' +
+        logoHtml +
+      '</div>';
+  } else if(style === "botanico"){
+    var cornerSvg = '<svg class="gift-bot-corner {{POS}}" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><path d="M2 2 C18 4, 28 14, 34 26 C20 26, 8 18, 2 2 Z" fill="' + th.leaf1 + '" opacity="0.88"/><path d="M2 2 C6 18, 16 28, 28 36 C14 34, 4 22, 2 2 Z" fill="' + th.leaf2 + '" opacity="0.72"/><circle cx="15" cy="14" r="3.4" fill="' + th.dot + '"/><circle cx="21" cy="11" r="2.5" fill="' + th.dot + '" opacity="0.85"/><circle cx="11" cy="21" r="2.5" fill="' + th.dot + '" opacity="0.85"/></svg>';
+    layerEl.innerHTML =
+      '<div class="gift-wrap-botanico" style="--g-accent:' + th.accent + ';--g-sub:' + th.subC + '">' +
+        cornerSvg.replace('{{POS}}','tl') + cornerSvg.replace('{{POS}}','br') +
+        (badge ? '<div class="gift-sub" style="z-index:2">' + escapeHTML(badge) + '</div>' : '') +
+        '<div class="gift-body"><div class="gift-title">' + escapeHTML(title) + '</div>' + (msg ? '<div class="gift-msg">' + escapeHTML(msg) + '</div>' : '') + '</div>' +
+        logoHtml +
+      '</div>';
+  } else {
+    layerEl.innerHTML =
+      '<div class="gift-wrap-luxo" style="--g-accent:' + th.accent + ';--g-sub:#a17a26">' +
+        '<div class="gift-luxo-outer"><div class="gift-luxo-inner">' +
+          '<span class="gift-corner-star tl">✦</span><span class="gift-corner-star tr">✦</span><span class="gift-corner-star bl">✦</span><span class="gift-corner-star br">✦</span>' +
+          '<div class="gift-orn-row"><span class="gift-orn-line"></span>' + th.svg + '<span class="gift-orn-line"></span></div>' +
+          '<div class="gift-body">' +
+            (badge ? '<div class="gift-sub">' + escapeHTML(badge) + '</div>' : '') +
+            '<div class="gift-title">' + escapeHTML(title) + '</div>' +
+            (msg ? '<div class="gift-msg">' + escapeHTML(msg) + '</div>' : '') +
+          '</div>' +
+          logoHtml +
+        '</div></div>' +
+      '</div>';
+  }
+}
 function displayStore(){ return ""; }
 function updateCardUnsafe(){
   try{
@@ -3044,6 +3120,7 @@ function updateCardUnsafe(){
     var fv = $("presetSizes").value;
     var isAmanhecer = fv === "amanhecer";
     var isFP = isFruitPromoFormat(fv);
+    var isGift = isGiftFormat(fv);
     var dims = getDimensions();
     var capUnit = $("capacityUnit").value;
     var capNum = parseFloat($("capacity").value)||0;
@@ -3051,10 +3128,18 @@ function updateCardUnsafe(){
     card.style.removeProperty("transform");
     applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor, currentLabelTemplate, currentLabelStamp);
     if(isFP) card.classList.add("layout-fruit-promo"); else card.classList.remove("layout-fruit-promo");
+    card.classList.toggle("layout-gift-card", isGift);
     card.classList.toggle("layout-a4-poster", fv === "A4");
-    if(fv === "amanhecer_oficial"){ card.style.width="404px"; card.style.height="231px"; applySizeClass(card,70,40); }
+    var gp = $("giftModePanel"); if(gp) gp.style.display = isGift ? "" : "none";
+    var gfb = $("giftFillSheetBtn"); if(gfb) gfb.textContent = (fv === "oferta_a6") ? "🎁 Adicionar 1 folha A4 cheia à Fila (4 cartões A6)" : "🎁 Adicionar 1 folha A4 cheia à Fila (21 etiquetas)";
+    if(fv === "amanhecer_oficial" || fv === "oferta_70x40"){ card.style.width="404px"; card.style.height="231px"; applySizeClass(card,70,40); }
     else if(isAmanhecer){ card.style.width="380px"; card.style.height="214px"; applySizeClass(card,70,38); }
     else { var pw = dims.width*4, ph = dims.height*4; var ratio = pw/ph; if(pw>500){ pw=500; ph=pw/ratio; } if(ph>380){ ph=380; pw=ph*ratio; } card.style.width = pw+"px"; card.style.height = ph+"px"; applySizeClass(card,dims.width,dims.height); }
+    if(isGift){
+      renderGiftLayer($("cardGiftLayer"), getFormData());
+      try{ var pmF0=$("pmFmt"), pmD0=$("pmDim"); if(pmF0) pmF0.textContent = fmtLabel(fv); if(pmD0) pmD0.textContent = dims.width + "×" + dims.height + " mm"; updateReadyChecklist(); }catch(e){}
+      return;
+    }
     renderFestiveSlot($("cardFestiveSlot"), festiveVal, festiveCustomVal);
     try{ var pmF=$("pmFmt"), pmD=$("pmDim"); if(pmF) pmF.textContent = fmtLabel(fv); if(pmD) pmD.textContent = dims.width + "×" + dims.height + " mm"; updateReadyChecklist(); }catch(e){}
     setProductText($("cardProduct"), productVal || "NOME DO PRODUTO");
@@ -3115,9 +3200,15 @@ function updateCardUnsafe(){
 function populateClone(clone, d){
   var frItem = d.presetSizes || d.formato || 'amanhecer';
   var isFPitem = isFruitPromoFormat(frItem);
+  var isGiftItem = isGiftFormat(frItem);
   applyLabelTheme(clone, d.labelTheme || 'classic', d.labelCustomColor || '#c8102e', d.labelTemplate || 'classic', d.labelStamp || '');
   if(isFPitem) clone.classList.add('layout-fruit-promo'); else clone.classList.remove('layout-fruit-promo');
+  clone.classList.toggle('layout-gift-card', isGiftItem);
   clone.classList.toggle('layout-a4-poster', frItem === 'A4');
+  if(isGiftItem){
+    renderGiftLayer(clone.querySelector('.gift-card-layer'), d);
+    return;
+  }
   renderFestiveSlot(clone.querySelector('.header-festive-slot'), d.festiveSeason || '', d.festiveCustomText || '');
   var prod = clone.querySelector('.product'); if(prod) setProductText(prod, String(d.product||'').toUpperCase() || 'NOME DO PRODUTO');
   var codeEl = clone.querySelector('.item-code');
@@ -3229,7 +3320,8 @@ function getPrintDimensions(format,baseDims){
 function construirPaginasA4(container,groups,amanhecerQueue){
   var aqNormal = [], aqOficial = [];
   amanhecerQueue.forEach(function(d){
-    if((d.presetSizes || d.formato) === 'amanhecer_oficial') aqOficial.push(d);
+    var pf = d.presetSizes || d.formato;
+    if(pf === 'amanhecer_oficial' || pf === 'oferta_70x40') aqOficial.push(d);
     else aqNormal.push(d);
   });
   for(var i=0;i<aqNormal.length;i+=21){
@@ -3270,7 +3362,7 @@ function construirPaginasA4(container,groups,amanhecerQueue){
   }
   var byDims = {};
   groups.forEach(function(g){
-    if(g.format === "amanhecer" || g.format === "amanhecer_oficial") return;
+    if(g.format === "amanhecer" || g.format === "amanhecer_oficial" || g.format === "oferta_70x40") return;
     var first = g.items[0];
     var baseDims = getDimensionsFor(g.format,first.customWidth,first.customHeight);
     var dims = getPrintDimensions(g.format,baseDims);
@@ -3343,7 +3435,7 @@ async function triggerPrint(){
   getSelectedQueueItems().forEach(function(q){ var f = _fmtDoItem(q, ef); for(var i = 0; i < q.copies; i++) items.push({data: q.data, format: f}); });
   var groups = _agruparItensPorFormato(items);
   var aq = [];
-  groups.forEach(function(g){ if(g.format === "amanhecer" || g.format === "amanhecer_oficial") g.items.forEach(function(d){ aq.push(d); }); });
+  groups.forEach(function(g){ if(g.format === "amanhecer" || g.format === "amanhecer_oficial" || g.format === "oferta_70x40") g.items.forEach(function(d){ aq.push(d); }); });
   var totalCards = items.length;
   var stepEl = document.getElementById('printStep');
   var pctEl  = document.getElementById('printPct');
@@ -3403,7 +3495,7 @@ async function gerarPDFBlob(){
   var aq = [], aqOf = [];
   groups.forEach(function(g){
     if(g.format === "amanhecer") g.items.forEach(function(d){ aq.push(d); });
-    else if(g.format === "amanhecer_oficial") g.items.forEach(function(d){ aqOf.push(d); });
+    else if(g.format === "amanhecer_oficial" || g.format === "oferta_70x40") g.items.forEach(function(d){ aqOf.push(d); });
   });
   var rz = document.createElement("div");
   rz.style.cssText = "position:fixed;top:0;left:0;width:260mm;background:#fff;padding:0;margin:0;z-index:-1;opacity:0.01;overflow:visible;pointer-events:none;";
@@ -3428,31 +3520,41 @@ async function gerarPDFBlob(){
       el.style.border = isAmanhecer ? (noPicotado ? "none" : "1.5px dashed #334155") : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
       el.style.overflow = "hidden";
       if(isAmanhecer){
-        var pTop = eo.topRow ? "3mm" : "1.6mm";
-        var pRight = eo.rightCol ? "4.5mm" : "1.8mm";
-        var pBottom = "0.4mm";
-        var pLeft = eo.leftCol ? "4.5mm" : "1.8mm";
-        el.style.setProperty("padding", pTop + " " + pRight + " " + pBottom + " " + pLeft, "important");
-        el.style.setProperty("--header-h", "13.5%", "important");
-        var ft = el.querySelector(".footer-container");
-        if(ft){ ft.style.setProperty("height", "7.8%", "important"); ft.style.setProperty("padding", "0.5px 1px 0 1px", "important"); }
-        var bc = el.querySelector(".barcode-container");
-        if(bc){
-          var hasDep = !!(el.querySelector(".deposit-row.show"));
-          bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
-          var svgWrap = bc.querySelector(".svg-container");
-          if(svgWrap){ svgWrap.style.setProperty("height", "78%", "important"); }
-          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "78%", "important");
-          var eanTxt = bc.querySelector(".ean-text"); if(eanTxt){ eanTxt.style.setProperty("color", "#000000", "important"); eanTxt.style.setProperty("font-weight", "900", "important"); eanTxt.style.setProperty("font-size", "clamp(5.8px,1.7cqw,8.5px)", "important"); }
+        if(el.classList.contains("layout-gift-card")){
+          el.style.setProperty("padding", "0", "important");
+          var gw = el.querySelector(".gift-wrap-luxo,.gift-wrap-botanico");
+          if(gw){
+            if(eo.topRow) gw.style.setProperty("padding-top", "3mm", "important");
+            if(eo.leftCol) gw.style.setProperty("padding-left", "4.2mm", "important");
+            if(eo.rightCol) gw.style.setProperty("padding-right", "4.2mm", "important");
+          }
+        } else {
+          var pTop = eo.topRow ? "3mm" : "1.6mm";
+          var pRight = eo.rightCol ? "4.5mm" : "1.8mm";
+          var pBottom = "0.4mm";
+          var pLeft = eo.leftCol ? "4.5mm" : "1.8mm";
+          el.style.setProperty("padding", pTop + " " + pRight + " " + pBottom + " " + pLeft, "important");
+          el.style.setProperty("--header-h", "13.5%", "important");
+          var ft = el.querySelector(".footer-container");
+          if(ft){ ft.style.setProperty("height", "7.8%", "important"); ft.style.setProperty("padding", "0.5px 1px 0 1px", "important"); }
+          var bc = el.querySelector(".barcode-container");
+          if(bc){
+            var hasDep = !!(el.querySelector(".deposit-row.show"));
+            bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
+            var svgWrap = bc.querySelector(".svg-container");
+            if(svgWrap){ svgWrap.style.setProperty("height", "78%", "important"); }
+            var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "78%", "important");
+            var eanTxt = bc.querySelector(".ean-text"); if(eanTxt){ eanTxt.style.setProperty("color", "#000000", "important"); eanTxt.style.setProperty("font-weight", "900", "important"); eanTxt.style.setProperty("font-size", "clamp(5.8px,1.7cqw,8.5px)", "important"); }
+          }
+          var prd = el.querySelector(".product"); if(prd){ prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important"); prd.style.setProperty("color", "#000000", "important"); }
+          var prc = el.querySelector(".price"); if(prc){ prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important"); prc.style.setProperty("color", "#000000", "important"); }
+          var uni = el.querySelector(".price .unit-inline"); if(uni){ uni.style.setProperty("color", "#0f172a", "important"); uni.style.setProperty("font-weight", "900", "important"); }
+          var up = el.querySelector(".unit-price-text"); if(up){ up.style.setProperty("color", "#b91c1c", "important"); up.style.setProperty("font-weight", "900", "important"); }
+          var op = el.querySelector(".old-price"); if(op){ op.style.setProperty("color", "#000000", "important"); }
+          el.querySelectorAll(".promo-text,.print-date,.iva-text").forEach(function(fe){ fe.style.setProperty("color", "#000000", "important"); fe.style.setProperty("font-weight", "800", "important"); });
         }
-        var prd = el.querySelector(".product"); if(prd){ prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important"); prd.style.setProperty("color", "#000000", "important"); }
-        var prc = el.querySelector(".price"); if(prc){ prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important"); prc.style.setProperty("color", "#000000", "important"); }
-        var uni = el.querySelector(".price .unit-inline"); if(uni){ uni.style.setProperty("color", "#0f172a", "important"); uni.style.setProperty("font-weight", "900", "important"); }
-        var up = el.querySelector(".unit-price-text"); if(up){ up.style.setProperty("color", "#b91c1c", "important"); up.style.setProperty("font-weight", "900", "important"); }
-        var op = el.querySelector(".old-price"); if(op){ op.style.setProperty("color", "#000000", "important"); }
-        el.querySelectorAll(".promo-text,.print-date,.iva-text").forEach(function(fe){ fe.style.setProperty("color", "#000000", "important"); fe.style.setProperty("font-weight", "800", "important"); });
       } else {
-        el.style.setProperty("padding", "1.2mm 1.8mm", "important");
+        el.style.setProperty("padding", el.classList.contains("layout-gift-card") ? "0" : "1.2mm 1.8mm", "important");
       }
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
@@ -3541,7 +3643,7 @@ async function gerarPDFBlob(){
     }
     var byDims = {};
     groups.forEach(function(g){
-      if(g.format === "amanhecer" || g.format === "amanhecer_oficial") return;
+      if(g.format === "amanhecer" || g.format === "amanhecer_oficial" || g.format === "oferta_70x40") return;
       var first = g.items[0];
       var bd = getDimensionsFor(g.format,first.customWidth,first.customHeight);
       var dd = getPrintDimensions(g.format,bd);
@@ -4561,6 +4663,49 @@ document.addEventListener("change", function(e){
       try{ var v = localStorage.getItem(KEY); if(v === "0") saved = false; }catch(e){}
       apply(saved, true);
       if(btn) btn.addEventListener("click", function(){ apply(document.body.classList.contains("no-picotado"), false); });
+    })();
+    // 🎁 Controlos das Etiquetas de Oferta / Mimo ao Cliente
+    (function initGiftModeControls(){
+      var gSel = document.getElementById("giftSeason");
+      var gBadge = document.getElementById("giftBadge");
+      var gTitle = document.getElementById("giftTitle");
+      var gMsg = document.getElementById("giftMessage");
+      var gStyle = document.getElementById("giftStyle");
+      var gPills = document.getElementById("giftStylePills");
+      var gFill = document.getElementById("giftFillSheetBtn");
+      if(gSel){
+        gSel.addEventListener("change", function(){
+          var th = GIFT_THEMES[gSel.value];
+          if(th && gSel.value !== "custom"){
+            if(gBadge) gBadge.value = th.badge;
+            if(gTitle) gTitle.value = th.title;
+            if(gMsg) gMsg.value = th.msg;
+          }
+          updateCard();
+        });
+      }
+      [gBadge, gTitle, gMsg].forEach(function(inp){ if(inp) inp.addEventListener("input", function(){ updateCard(); }); });
+      if(gPills && gStyle){
+        gPills.addEventListener("click", function(e){
+          var b = e.target.closest(".seg-btn"); if(!b || !b.dataset.gstyle) return;
+          gStyle.value = b.dataset.gstyle;
+          gPills.querySelectorAll(".seg-btn").forEach(function(x){ x.classList.toggle("active", x === b); });
+          updateCard();
+        });
+      }
+      if(gFill){
+        gFill.addEventListener("click", function(){
+          var data = getFormData();
+          if(!isGiftFormat(data.presetSizes)) return;
+          var qty = (data.presetSizes === "oferta_a6") ? 4 : 21;
+          data.product = ("🎁 " + (data.giftTitle || "OFERTA ESPECIAL")).toUpperCase();
+          data.price = "";
+          printQueue.push({ qid: gerarQid(), data: data, copies: qty, selected: true, addedAt: Date.now() });
+          renderQueue();
+          toast("🎁 Folha A4 cheia (" + qty + " etiquetas de oferta) adicionada à Fila!", "success", 3200);
+          setTimeout(function(){ document.body.dataset.view = 'fila'; _navButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.view === 'fila'); }); window.scrollTo({top:0,behavior:'smooth'}); }, 220);
+        });
+      }
     })();
   }catch(err){}
 })();

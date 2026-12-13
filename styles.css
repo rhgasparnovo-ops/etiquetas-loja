@@ -1364,6 +1364,60 @@ body.auth-locked .app-header,body.auth-locked .main,body.auth-locked .bnav,body.
 /* Sem flash do ecrã de login quando já há sessão válida guardada */
 html.auth-pre-ok #authLockScreen{display:none!important}
 
+/* === 🎁 ETIQUETAS DE OFERTA / MIMO AO CLIENTE (isoladas, não afetam etiquetas de preço) === */
+.gift-mode-panel{margin:10px 0 4px;padding:12px;border-radius:12px;background:linear-gradient(180deg,#fffdf7,#fef9ee);border:1.5px solid #e6cfa0}
+.gift-panel-head{display:flex;flex-direction:column;gap:2px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed #e2cfa8}
+.gift-panel-head span{font-size:13px;font-weight:900;color:#881337}
+.gift-panel-head small{font-size:11px;color:#64748b;font-weight:600}
+.gift-card-layer{display:none!important}
+.label-card.layout-gift-card{padding:0!important;background:#fff!important}
+.label-card.layout-gift-card > :not(.gift-card-layer){display:none!important}
+.label-card.layout-gift-card .gift-card-layer{display:flex!important;width:100%;height:100%;box-sizing:border-box;position:relative;overflow:hidden;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+/* Estilo A: Dourado & Creme Luxo */
+.gift-wrap-luxo{width:100%;height:100%;box-sizing:border-box;background:radial-gradient(circle at 50% 35%,#fffefb 0%,#f8f1e1 100%);padding:3.2% 3.6%;display:flex}
+.gift-luxo-outer{width:100%;height:100%;border:1.5px solid #c9a24b;border-radius:5px;padding:1.6%;box-sizing:border-box;display:flex}
+.gift-luxo-inner{width:100%;height:100%;border:0.9px solid rgba(201,162,75,.6);border-radius:3px;padding:2.8% 5% 2.2%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
+.gift-corner-star{position:absolute;color:#c9a24b;font-size:clamp(6px,2.2cqw,12px);line-height:1;pointer-events:none}
+.gift-corner-star.tl{top:2px;left:4px}.gift-corner-star.tr{top:2px;right:4px}.gift-corner-star.bl{bottom:2px;left:4px}.gift-corner-star.br{bottom:2px;right:4px}
+.gift-orn-row{display:flex;align-items:center;justify-content:center;gap:5px;flex-shrink:0}
+.gift-orn-line{width:clamp(10px,4.5cqw,28px);height:1px;background:#c9a24b;display:inline-block}
+/* Estilo B: Fita & Laço de Presente */
+.gift-wrap-fita{width:100%;height:100%;box-sizing:border-box;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
+.gift-fita-bar{width:100%;height:24%;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0;padding:0 6%;box-sizing:border-box}
+.gift-fita-goldline{position:absolute;bottom:2px;left:0;right:0;height:1.2px;background:rgba(253,224,71,.78)}
+.gift-fita-bar .gift-sub{color:#ffffff!important;text-shadow:0 1px 1.5px rgba(0,0,0,.22)}
+.gift-fita-medal{margin-top:clamp(-12px,-3.2cqw,-6px);z-index:2;background:#ffffff;border:1.5px solid var(--g-accent,#991b1b);border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1.5px 4px rgba(15,23,42,.14);flex-shrink:0}
+/* Estilo C: Botânico Minimalista */
+.gift-wrap-botanico{width:100%;height:100%;box-sizing:border-box;background:#ffffff;padding:3.8% 5.5% 2.6%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;position:relative}
+.gift-bot-corner{position:absolute;width:clamp(26px,13cqw,68px);height:clamp(26px,13cqw,68px);pointer-events:none;z-index:1}
+.gift-bot-corner.tl{top:-1px;left:-1px}
+.gift-bot-corner.br{bottom:-1px;right:-1px;transform:rotate(180deg)}
+/* Tipografia e Logótipo comum nos 3 estilos */
+.gift-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;width:100%;padding:0 4%;box-sizing:border-box;z-index:2;min-height:0;flex:1 1 auto}
+.gift-sub{font-size:clamp(5.5px,1.95cqw,11px);font-weight:900;letter-spacing:.15em;text-transform:uppercase;line-height:1.1;color:var(--g-sub,#a17a26);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.gift-title{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;font-size:clamp(12px,5.8cqw,32px);line-height:1.05;color:var(--g-accent,#881337);max-width:100%;word-break:break-word}
+.gift-msg{font-size:clamp(6.2px,2.35cqw,13px);font-weight:600;color:#334155;line-height:1.22;max-width:94%;word-break:break-word}
+.gift-ico-svg{height:clamp(10px,4.2cqw,22px);width:auto;display:block}
+.gift-logo-foot{width:88%;padding-top:2.5px;margin-top:1px;border-top:0.8px solid rgba(148,163,184,.45);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:2;height:18%}
+.gift-wrap-luxo .gift-logo-foot{border-top-color:rgba(201,162,75,.5)}
+.gift-wrap-fita .gift-logo-foot{border-top:none;padding-bottom:3px;height:20%}
+.gift-logo-foot img{height:92%;max-height:100%;width:auto;max-width:86%;object-fit:contain;display:block}
+/* Margens seguras de impressora para oferta_70x40 (mantendo 70×40 exatos!) */
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card{padding:0!important}
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(-n+3) .gift-wrap-luxo,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(-n+3) .gift-wrap-luxo,
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(-n+3) .gift-wrap-botanico,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(-n+3) .gift-wrap-botanico{padding-top:3mm!important}
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n+1) .gift-wrap-luxo,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n+1) .gift-wrap-luxo,
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n+1) .gift-wrap-botanico,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n+1) .gift-wrap-botanico{padding-left:4.2mm!important}
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n) .gift-wrap-luxo,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n) .gift-wrap-luxo,
+#printZone .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n) .gift-wrap-botanico,
+#printZone.measure .print-sheet-amanhecer-oficial .label-card.layout-gift-card:nth-child(3n) .gift-wrap-botanico{padding-right:4.2mm!important}
+
 /* Botão opcional de Picotado na Fila de Impressão */
 .fila-import-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fila-picotado-btn{white-space:nowrap;font-weight:800;border:1px solid #cbd5e1;transition:all .15s ease}
