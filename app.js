@@ -82,7 +82,7 @@ const IMG_B64_FALLBACK_LIMIT = 2 * 1024 * 1024;
 
 const IMG_LABEL_CANVAS = 1000;
 
-const PRINT_SCALE = 4, PDF_QUALITY = 0.98;
+const PRINT_SCALE = 5, PDF_QUALITY = 0.99;
 const NO_RETRY_FNS = ['enviarEtiquetasEmail','otimizarBancoFruta','apagarTodosProdutos'];
 const FILA_BACKUP_KEY = 'balcao_fila_backup_v1';
 const SYNC_EAN_KEY = 'balcao_sync_ean';
@@ -3426,10 +3426,15 @@ async function gerarPDFBlob(){
           bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
           var svgWrap = bc.querySelector(".svg-container");
           if(svgWrap){ svgWrap.style.setProperty("height", "78%", "important"); }
-          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "76%", "important");
+          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "78%", "important");
+          var eanTxt = bc.querySelector(".ean-text"); if(eanTxt){ eanTxt.style.setProperty("color", "#000000", "important"); eanTxt.style.setProperty("font-weight", "900", "important"); eanTxt.style.setProperty("font-size", "clamp(5.8px,1.7cqw,8.5px)", "important"); }
         }
-        var prd = el.querySelector(".product"); if(prd) prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important");
-        var prc = el.querySelector(".price"); if(prc) prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important");
+        var prd = el.querySelector(".product"); if(prd){ prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important"); prd.style.setProperty("color", "#000000", "important"); }
+        var prc = el.querySelector(".price"); if(prc){ prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important"); prc.style.setProperty("color", "#000000", "important"); }
+        var uni = el.querySelector(".price .unit-inline"); if(uni){ uni.style.setProperty("color", "#0f172a", "important"); uni.style.setProperty("font-weight", "900", "important"); }
+        var up = el.querySelector(".unit-price-text"); if(up){ up.style.setProperty("color", "#b91c1c", "important"); up.style.setProperty("font-weight", "900", "important"); }
+        var op = el.querySelector(".old-price"); if(op){ op.style.setProperty("color", "#000000", "important"); }
+        el.querySelectorAll(".promo-text,.print-date,.iva-text").forEach(function(fe){ fe.style.setProperty("color", "#000000", "important"); fe.style.setProperty("font-weight", "800", "important"); });
       } else {
         el.style.setProperty("padding", "1.2mm 1.8mm", "important");
       }
@@ -3440,6 +3445,40 @@ async function gerarPDFBlob(){
       try{ await garantirImagensProntas(el); }catch(e){}
       fitPrintCardClean(el);
       await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
+      // Converter SVG do código de barras para canvas pixel-exato (0% anti-aliasing -> leitura instantânea no POS!)
+      try{
+        var bcSvg = el.querySelector(".barcode-container.show .svg-container svg");
+        if(bcSvg){
+          var vb = (bcSvg.getAttribute("viewBox") || "").split(/\s+/).map(Number);
+          var rects = bcSvg.querySelectorAll("rect");
+          if(vb.length === 4 && vb[2] > 0 && vb[3] > 0 && rects.length > 0){
+            var cssW = Math.max(80, Math.round(bcSvg.getBoundingClientRect().width || 160));
+            var cssH = Math.max(16, Math.round(bcSvg.getBoundingClientRect().height || 24));
+            var modPx = Math.max(2, Math.floor((cssW * PRINT_SCALE) / vb[2]));
+            var cvW = Math.round(vb[2] * modPx);
+            var cvH = Math.round(cssH * PRINT_SCALE);
+            var bCv = document.createElement("canvas");
+            bCv.width = cvW; bCv.height = cvH;
+            bCv.style.width = cssW + "px"; bCv.style.height = cssH + "px";
+            bCv.style.display = "block"; bCv.style.imageRendering = "pixelated";
+            var bCtx = bCv.getContext("2d");
+            bCtx.imageSmoothingEnabled = false;
+            bCtx.fillStyle = "#000000";
+            for(var ri = 0; ri < rects.length; ri++){
+              var rx = parseFloat(rects[ri].getAttribute("x") || 0);
+              var ry = parseFloat(rects[ri].getAttribute("y") || 0);
+              var rw = parseFloat(rects[ri].getAttribute("width") || 0);
+              var rh = parseFloat(rects[ri].getAttribute("height") || 0);
+              var pxX = Math.round(rx * modPx);
+              var pxW = Math.max(modPx, Math.round(rw * modPx));
+              var pxY = Math.round((ry / vb[3]) * cvH);
+              var pxH = Math.round((rh / vb[3]) * cvH);
+              bCtx.fillRect(pxX, pxY, pxW, pxH);
+            }
+            bcSvg.parentNode.replaceChild(bCv, bcSvg);
+          }
+        }
+      }catch(e){}
       var w = el.offsetWidth||250, h = el.offsetHeight||144;
       var cv = await window.html2canvas(el,{ scale:PRINT_SCALE, backgroundColor:'#ffffff', useCORS:true, allowTaint:true, logging:false, imageTimeout:0, width:w, height:h, windowWidth:w, windowHeight:h });
       var du = cv.toDataURL('image/png');

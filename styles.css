@@ -507,9 +507,14 @@ body[data-view="fila"] .floating-clear{display:flex}
   #printZone .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:78%!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .ean-text{color:#000000!important;font-size:clamp(5.8px,1.7cqw,8.5px)!important;font-weight:900!important;letter-spacing:.04em}
+  #printZone .print-sheet-amanhecer-oficial .label-card .product{color:#000000!important;font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .price{color:#000000!important;font-size:clamp(24px,11.2cqw,58px)!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .price .unit-inline{color:#0f172a!important;font-weight:900!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .old-price{color:#000000!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .unit-price-text{color:#b91c1c!important;font-weight:900!important}
+  #printZone .print-sheet-amanhecer-oficial .label-card .promo-text,#printZone .print-sheet-amanhecer-oficial .label-card .print-date,#printZone .print-sheet-amanhecer-oficial .label-card .iva-text{color:#000000!important;font-weight:800!important}
   .print-page-generic-grid{display:grid!important;justify-content:center!important}
   .iva-text{color:#000!important}
 }
@@ -1376,9 +1381,14 @@ body.no-picotado #printZone.measure .print-sheet-amanhecer-oficial .label-card{b
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:78%!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .ean-text{color:#000000!important;font-size:clamp(5.8px,1.7cqw,8.5px)!important;font-weight:900!important;letter-spacing:.04em}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .product{color:#000000!important;font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .price{color:#000000!important;font-size:clamp(24px,11.2cqw,58px)!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .price .unit-inline{color:#0f172a!important;font-weight:900!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .old-price{color:#000000!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .unit-price-text{color:#b91c1c!important;font-weight:900!important}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .promo-text,#printZone.measure .print-sheet-amanhecer-oficial .label-card .print-date,#printZone.measure .print-sheet-amanhecer-oficial .label-card .iva-text{color:#000000!important;font-weight:800!important}
 
 /* Códigos de barras sempre vetoriais nítidos sem tremer na impressão e PDF */
 .barcode-container svg,.barcode-container svg rect{shape-rendering:crispEdges!important}
