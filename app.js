@@ -3425,13 +3425,7 @@ async function gerarPDFBlob(){
           var hasDep = !!(el.querySelector(".deposit-row.show"));
           bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
           var svgWrap = bc.querySelector(".svg-container");
-          if(svgWrap){
-            svgWrap.style.setProperty("height", "78%", "important");
-            svgWrap.style.setProperty("background", "#ffffff", "important");
-            svgWrap.style.setProperty("border-radius", "1.5px", "important");
-            svgWrap.style.setProperty("padding", "0.5px 2px", "important");
-            svgWrap.style.setProperty("box-sizing", "border-box", "important");
-          }
+          if(svgWrap){ svgWrap.style.setProperty("height", "78%", "important"); }
           var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "76%", "important");
         }
         var prd = el.querySelector(".product"); if(prd) prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important");

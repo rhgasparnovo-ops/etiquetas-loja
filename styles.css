@@ -506,7 +506,7 @@ body[data-view="fila"] .floating-clear{display:flex}
   #printZone .print-sheet-amanhecer-oficial .label-card .footer-container{height:7.8%!important;padding:0.5px 1px 0 1px!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
-  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important;background:#ffffff!important;border-radius:1.5px;padding:0.5px 2px;box-sizing:border-box}
+  #printZone .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
   #printZone .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
@@ -1375,7 +1375,7 @@ body.no-picotado #printZone.measure .print-sheet-amanhecer-oficial .label-card{b
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .footer-container{height:7.8%!important;padding:0.5px 1px 0 1px!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .barcode-container{height:15.5%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card:has(.deposit-row.show) .barcode-container.show{height:14.2%!important}
-#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important;background:#ffffff!important;border-radius:1.5px;padding:0.5px 2px;box-sizing:border-box}
+#printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container{height:78%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .svg-container svg{width:76%!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .product{font-size:clamp(10px,3.6cqw,22px)!important;line-height:1.04!important}
 #printZone.measure .print-sheet-amanhecer-oficial .label-card .price{font-size:clamp(24px,11.2cqw,58px)!important}
