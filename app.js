@@ -136,7 +136,16 @@ function updateReadyChecklist(){
   var hasName = !!String(($("product")&&$("product").value)||'').trim();
   var hasPrice = parsePrice(($("price")&&$("price").value)||'') !== null;
   var hasIva = !!getIvaValue();
-  var fmt = fmtShort(($("presetSizes")&&$("presetSizes").value)||'amanhecer');
+  var fvNow = ($("presetSizes")&&$("presetSizes").value)||'amanhecer_oficial';
+  var fmt = fmtShort(fvNow);
+  if(isGiftFormat(fvNow)){
+    var gTit = String(($("giftTitle")&&$("giftTitle").value)||'').trim();
+    el.innerHTML =
+      '<span class="rc-pill ok">✓ ' + escapeHTML(fmt) + '</span>' +
+      '<span class="rc-pill ok">✓ ' + escapeHTML(gTit || 'Oferta') + '</span>' +
+      '<span class="rc-pill ok">✓ Pronta a imprimir</span>';
+    return;
+  }
   el.innerHTML =
     '<span class="rc-pill ok">✓ ' + escapeHTML(fmt) + '</span>' +
     '<button type="button" class="rc-pill ' + (hasName?'ok':'miss') + '" data-focus-id="product">' + (hasName?'✓ Nome':'⚠️ Falta nome') + '</button>' +
@@ -3129,6 +3138,7 @@ function updateCardUnsafe(){
     applyLabelTheme(card, currentLabelTheme, currentLabelCustomColor, currentLabelTemplate, currentLabelStamp);
     if(isFP) card.classList.add("layout-fruit-promo"); else card.classList.remove("layout-fruit-promo");
     card.classList.toggle("layout-gift-card", isGift);
+    document.body.classList.toggle("is-gift-mode", isGift);
     card.classList.toggle("layout-a4-poster", fv === "A4");
     var gp = $("giftModePanel"); if(gp) gp.style.display = isGift ? "" : "none";
     var gfb = $("giftFillSheetBtn"); if(gfb) gfb.textContent = (fv === "oferta_a6") ? "🎁 Adicionar 1 folha A4 cheia à Fila (4 cartões A6)" : "🎁 Adicionar 1 folha A4 cheia à Fila (21 etiquetas)";
