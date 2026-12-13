@@ -3405,10 +3405,24 @@ async function gerarPDFBlob(){
       }
     }
     async function rl(el, isAmanhecer){
+      var noPicotado = document.body.classList.contains("no-picotado");
       el.style.transform = "none"; el.style.position = "relative"; el.style.display = "flex";
       el.style.boxSizing = "border-box"; el.style.boxShadow = "none"; el.style.borderRadius = "0";
-      el.style.border = isAmanhecer ? "1px dashed #94a3b8" : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
-      el.style.overflow = "hidden"; el.style.setProperty("padding", isAmanhecer ? "2.2mm 3.2mm" : "1.2mm 1.8mm", "important");
+      el.style.border = isAmanhecer ? (noPicotado ? "none" : "1px dashed #94a3b8") : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
+      el.style.overflow = "hidden"; el.style.setProperty("padding", "1.1mm 1.8mm", "important");
+      if(isAmanhecer){
+        el.style.setProperty("--header-h", "13.5%", "important");
+        var ft = el.querySelector(".footer-container"); if(ft) ft.style.setProperty("height", "9%", "important");
+        var bc = el.querySelector(".barcode-container");
+        if(bc){
+          var hasDep = !!(el.querySelector(".deposit-row.show"));
+          bc.style.setProperty("height", hasDep ? "11.5%" : "12.5%", "important");
+          var svgWrap = bc.querySelector(".svg-container"); if(svgWrap) svgWrap.style.setProperty("height", "74%", "important");
+          var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "68%", "important");
+        }
+        var prd = el.querySelector(".product"); if(prd) prd.style.setProperty("font-size", "clamp(10px,3.6cqw,22px)", "important");
+        var prc = el.querySelector(".price"); if(prc) prc.style.setProperty("font-size", "clamp(24px,11.2cqw,58px)", "important");
+      }
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
       fitPrintCardClean(el);
