@@ -227,9 +227,11 @@ function atualizarUICredenciais(needLogin){
   var token=getStoredToken();
   if(token){
     document.body.classList.remove('auth-locked');
+    document.documentElement.classList.add('auth-pre-ok');
     _setLockError('');
     _resetLockLoginBtn();
   } else {
+    document.documentElement.classList.remove('auth-pre-ok');
     document.body.classList.add('auth-locked');
   }
   if(!card||!t||!s||!ic) return;
@@ -1459,7 +1461,8 @@ function getFormData(){
 function setFormData(d){
   if(!d) return;
   currentFormId = d._id||null;
-  var fv = d.presetSizes||d.formato||"amanhecer";
+  var fv = d.presetSizes||d.formato||"amanhecer_oficial";
+  if(fv === "amanhecer") fv = "amanhecer_oficial";
   var selPreset = $("presetSizes");
   var opt = selPreset.querySelector('option[value="'+fv+'"]');
   if(opt){
@@ -4118,8 +4121,8 @@ document.getElementById('clearBtn').addEventListener("click", async function(){
   if($("store")) $("store").value = "";
   if($("festiveSeason")) $("festiveSeason").value = "";
   if($("festiveCustomText")){ $("festiveCustomText").value = ""; $("festiveCustomText").style.display = "none"; }
-  $("customWidth").value = "70"; $("customHeight").value = "38";
-  $("presetSizes").value = "amanhecer";
+  $("customWidth").value = "70"; $("customHeight").value = "40";
+  $("presetSizes").value = "amanhecer_oficial";
   $("customDimensionsRow").style.display = "none";
   currentLabelTheme = 'classic'; currentLabelCustomColor = '#c8102e'; currentLabelTemplate = 'classic'; currentLabelStamp = '';
   editingId = null; editingCode = null; editingFormato = null;
@@ -4460,6 +4463,28 @@ document.addEventListener("change", function(e){
           if(typeof toast === "function") toast("📋 Código " + code + " copiado!", "success", 2000);
         });
       });
+    })();
+    // ✂️ Botão opcional de linhas de corte (Picotado) na Fila de Impressão
+    (function initPicotadoToggle(){
+      var KEY = "balcao_picotado";
+      var btn = document.getElementById("togglePicotadoBtn");
+      var apply = function(on, silent){
+        var active = !!on;
+        document.body.classList.toggle("no-picotado", !active);
+        try{ localStorage.setItem(KEY, active ? "1" : "0"); }catch(e){}
+        if(btn){
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.textContent = active ? "✂️ Picotado: LIGADO" : "✂️ Picotado: DESLIGADO";
+        }
+        if(!silent && typeof toast === "function"){
+          toast(active ? "✂️ Linhas de recorte (picotado) ATIVADAS na impressão/PDF." : "Linhas de recorte (picotado) DESATIVADAS — ideal para papel pré-picotado!", "info", 2400);
+        }
+      };
+      var saved = true;
+      try{ var v = localStorage.getItem(KEY); if(v === "0") saved = false; }catch(e){}
+      apply(saved, true);
+      if(btn) btn.addEventListener("click", function(){ apply(document.body.classList.contains("no-picotado"), false); });
     })();
   }catch(err){}
 })();
