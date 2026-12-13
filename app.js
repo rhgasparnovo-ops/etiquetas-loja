@@ -82,7 +82,7 @@ const IMG_B64_FALLBACK_LIMIT = 2 * 1024 * 1024;
 
 const IMG_LABEL_CANVAS = 1000;
 
-const PRINT_SCALE = 5, PDF_QUALITY = 0.99;
+const PRINT_SCALE = ((typeof navigator !== 'undefined' && navigator.deviceMemory && navigator.deviceMemory <= 4) ? 3.5 : 4.5), PDF_QUALITY = 0.99;
 const NO_RETRY_FNS = ['enviarEtiquetasEmail','otimizarBancoFruta','apagarTodosProdutos'];
 const FILA_BACKUP_KEY = 'balcao_fila_backup_v1';
 const SYNC_EAN_KEY = 'balcao_sync_ean';
@@ -3316,7 +3316,19 @@ function _agruparItensPorFormato(items){
 async function _waitForImages(container){
   var imgs = Array.from(container.querySelectorAll("img"));
   if(!imgs.length) return;
-  await Promise.all(imgs.map(function(img){ return _waitImageReady(img); }));
+  // Deduplicar URLs idênticas (ex: 315 cópias do mesmo logótipo) para não bloquear PCs lentos
+  var seen = {};
+  var uniqueImgs = [];
+  for(var i = 0; i < imgs.length; i++){
+    var im = imgs[i];
+    if(im.complete && im.naturalWidth > 0) continue;
+    var s = im.getAttribute("src") || "";
+    if(s && seen[s]) continue;
+    if(s) seen[s] = true;
+    uniqueImgs.push(im);
+  }
+  if(!uniqueImgs.length) return;
+  await Promise.all(uniqueImgs.map(function(img){ return _waitImageReady(img); }));
 }
 async function triggerPrint(){
   if(printInProgress) return;
@@ -3324,7 +3336,7 @@ async function triggerPrint(){
   printInProgress = true;
   var ov = $("proPrintOverlay");
   ov.classList.add("show"); ov.style.display = "flex";
-  var safetyTimer = setTimeout(function(){ if(printInProgress){ cleanupAfterPrint(); toast("Impressão cancelada (timeout)", "warning"); } }, 40000);
+  var safetyTimer = setTimeout(function(){ if(printInProgress){ cleanupAfterPrint(); toast("Impressão cancelada (timeout)", "warning"); } }, 120000);
   var pz = $("printZone"); pz.innerHTML = ""; pz.classList.add("measure");
   var ef = $("presetSizes").value;
   var items = [];
@@ -3342,24 +3354,28 @@ async function triggerPrint(){
     var frag = document.createDocumentFragment();
     construirPaginasA4(frag, groups, aq);
     pz.appendChild(frag);
-    setProgress("A ajustar layout…", 45);
+    setProgress("A pré-carregar imagens…", 30);
+    try{ await Promise.race([ _preloadPrintImages(pz), new Promise(function(r){ setTimeout(r, 12000); }) ]); }catch(e){}
+    try{ await Promise.race([ _waitForImages(pz), new Promise(function(r){ setTimeout(r, 4000); }) ]); }catch(e){}
+    setProgress("A otimizar layout…", 45);
     await new Promise(function(r){ requestAnimationFrame(r); });
-    var cards = pz.querySelectorAll(".label-card");
-    var totalC = cards.length;
-    for(var i = 0; i < totalC; i++){
-      var card = cards[i];
-      fitPrintCardClean(card);
-      if(i % 10 === 0){ var pct = 45 + (i / Math.max(1,totalC)) * 15; setProgress("A ajustar " + i + "/" + totalC + "…", pct); await new Promise(function(r){ requestAnimationFrame(r); }); }
+    // Ajustar apenas cartões visíveis e apenas 1 vez, em lotes suaves (fluido em qualquer PC!)
+    var allCards = pz.querySelectorAll(".label-card");
+    var visCards = [];
+    for(var k = 0; k < allCards.length; k++){
+      if(allCards[k].style.visibility !== "hidden") visCards.push(allCards[k]);
     }
-    setProgress("A pré-carregar imagens…", 65);
-    try{ await Promise.race([ _preloadPrintImages(pz), new Promise(function(r){ setTimeout(r, 20000); }) ]); }catch(e){}
-    setProgress("A aguardar renderização…", 88);
-    try{ await Promise.race([ _waitForImages(pz), new Promise(function(r){ setTimeout(r, 5000); }) ]); }catch(e){}
-    for(var j = 0; j < cards.length; j++){
-      fitPrintCardClean(cards[j]);
+    var totalC = visCards.length;
+    for(var i = 0; i < totalC; i++){
+      fitPrintCardClean(visCards[i]);
+      if((i + 1) % 15 === 0 || i === totalC - 1){
+        var pct = 45 + ((i + 1) / Math.max(1, totalC)) * 50;
+        setProgress("A preparar " + (i + 1) + "/" + totalC + "…", pct);
+        await new Promise(function(r){ setTimeout(r, 0); });
+      }
     }
     setProgress("A abrir impressão…", 98);
-    await new Promise(function(r){ setTimeout(r, 200); });
+    await new Promise(function(r){ requestAnimationFrame(r); });
     clearTimeout(safetyTimer);
     try{ window.print(); }catch(e){}
     if(_printCleanupTimer) clearTimeout(_printCleanupTimer);
@@ -3441,10 +3457,7 @@ async function gerarPDFBlob(){
       rz.appendChild(el);
       try{ await garantirImagensProntas(el); }catch(e){}
       fitPrintCardClean(el);
-      await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,120); }); });
-      try{ await garantirImagensProntas(el); }catch(e){}
-      fitPrintCardClean(el);
-      await new Promise(function(r){ requestAnimationFrame(function(){ setTimeout(r,60); }); });
+      await new Promise(function(r){ requestAnimationFrame(r); });
       // Converter SVG do código de barras para canvas pixel-exato (0% anti-aliasing -> leitura instantânea no POS!)
       try{
         var bcSvg = el.querySelector(".barcode-container.show .svg-container svg");
