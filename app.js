@@ -3412,7 +3412,7 @@ async function gerarPDFBlob(){
       el.style.border = isAmanhecer ? (noPicotado ? "none" : "1.5px dashed #334155") : "1px solid #222"; el.style.margin = "0"; el.style.visibility = "visible"; el.style.opacity = "1";
       el.style.overflow = "hidden";
       if(isAmanhecer){
-        var pTop = "1.6mm";
+        var pTop = eo.topRow ? "3mm" : "1.6mm";
         var pRight = eo.rightCol ? "4.5mm" : "1.8mm";
         var pBottom = "0.4mm";
         var pLeft = eo.leftCol ? "4.5mm" : "1.8mm";
