@@ -3357,6 +3357,13 @@ function construirPaginasA4(container,groups,amanhecerQueue){
   for(var i2=0;i2<aqOficial.length;i2+=21){
     var chunk2 = aqOficial.slice(i2,i2+21);
     var wrapper2 = document.createElement("div"); wrapper2.className = "print-page-wrapper is-amanhecer-oficial";
+    var pageTheme = (chunk2[0] && chunk2[0].labelTheme) || '';
+    var pageBgMap = { 'promo-yellow':'#fef08a', 'fresh-green':'#f0fdf4', 'ocean-blue':'#eff6ff', 'warm-orange':'#fff7ed', 'gourmet-dark':'#fffbeb' };
+    if(pageBgMap[pageTheme]){
+      wrapper2.style.setProperty("background", pageBgMap[pageTheme], "important");
+      wrapper2.style.setProperty("background-color", pageBgMap[pageTheme], "important");
+      wrapper2.style.setProperty("height", "296.5mm", "important");
+    }
     var grid2 = document.createElement("div"); grid2.className = "print-sheet-amanhecer-oficial";
     chunk2.forEach(function(data){
       var dims2 = {width:70,height:40};
@@ -3636,9 +3643,16 @@ async function gerarPDFBlob(){
       }
     }
     // 2. Formato Amanhecer Oficial (70x40 picotado — 0mm margem, 210x280mm exatos)
+    var pdfBgRgb = { 'promo-yellow':[254,240,138], 'fresh-green':[240,253,244], 'ocean-blue':[239,246,255], 'warm-orange':[255,247,237], 'gourmet-dark':[255,251,235] };
     for(var i2=0;i2<aqOf.length;i2+=21){
       var ch2 = aqOf.slice(i2,i2+21);
       if(!fp) doc.addPage(); fp = false;
+      var th2 = (ch2[0] && ch2[0].labelTheme) || '';
+      if(pdfBgRgb[th2]){
+        var rgb2 = pdfBgRgb[th2];
+        doc.setFillColor(rgb2[0], rgb2[1], rgb2[2]);
+        doc.rect(0, 0, 210, 297, 'F');
+      }
       var y2 = (offsetY||0);
       for(var r2=0;r2<7;r2++){
         var yr2 = y2; y2 += 40;
