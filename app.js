@@ -1816,12 +1816,24 @@ function getQueueItemState(item){
 function getSelectedQueueItems(){
   return printQueue.filter(function(it){ return it && it.selected !== false; });
 }
+var _queueSearchQuery = "";
+function _normQueueSearch(s){
+  return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
 function renderQueue(){
   var c = $("queueListContainer");
   var qb = $("queueBadge"); if(qb) qb.textContent = printQueue.length;
   var bb = $("bnQueueBadge"); if(bb) bb.textContent = printQueue.length || "";
   var dnb = $("dnQueueBadge"); if(dnb) dnb.textContent = printQueue.length || "";
   try{ localStorage.setItem(FILA_BACKUP_KEY, JSON.stringify(printQueue)); }catch(e){}
+  var searchWrap = $("queueSearchWrap"), searchInp = $("queueSearchInput"), searchCnt = $("queueSearchCount"), searchClr = $("queueSearchClear");
+  if(searchWrap) searchWrap.style.display = printQueue.length > 0 ? "flex" : "none";
+  if(printQueue.length === 0){
+    _queueSearchQuery = "";
+    if(searchInp) searchInp.value = "";
+    if(searchCnt){ searchCnt.textContent = ""; searchCnt.classList.remove("show"); }
+    if(searchClr) searchClr.style.display = "none";
+  }
   if(!c) return;
   if(printQueue.length === 0){
     c.innerHTML = '<div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div>';
@@ -1832,6 +1844,19 @@ function renderQueue(){
   var allSelected = (selCount === printQueue.length);
   var selCopies = selItems.reduce(function(s,it){ return s + (parseInt(it.copies)||1); },0);
   var uniqueFmts = new Set(selItems.map(function(it){ return (it.data && it.data.presetSizes) || 'amanhecer'; })).size;
+  var qNorm = _normQueueSearch(_queueSearchQuery);
+  var filteredEntries = [];
+  printQueue.forEach(function(item, i){
+    if(!qNorm){ filteredEntries.push({ item: item, idx: i }); return; }
+    var d = item.data || {};
+    var hay = _normQueueSearch([d.product, d.ean, d.internalCode, d.price, d.oldPrice].filter(Boolean).join(" "));
+    if(hay.indexOf(qNorm) !== -1) filteredEntries.push({ item: item, idx: i });
+  });
+  if(searchCnt){
+    if(qNorm){ searchCnt.textContent = filteredEntries.length + " de " + printQueue.length; searchCnt.classList.add("show"); }
+    else { searchCnt.textContent = ""; searchCnt.classList.remove("show"); }
+  }
+  if(searchClr) searchClr.style.display = qNorm ? "inline-flex" : "none";
   c.innerHTML =
     '<div class="queue-kpi-bar">' +
       '<div class="queue-kpi"><strong>' + selCount + '/' + printQueue.length + '</strong><span>Selecionadas</span></div>' +
@@ -1843,7 +1868,13 @@ function renderQueue(){
       '<span class="q-sel-info">' + (selCount === 0 ? 'Nenhuma etiqueta selecionada' : (allSelected ? 'Todas selecionadas (<strong>' + selCopies + '</strong> ' + (selCopies===1?'etiqueta':'etiquetas') + ')' : '<strong>' + selCount + '</strong> de ' + printQueue.length + ' selecionadas (<strong>' + selCopies + '</strong> ' + (selCopies===1?'etiqueta':'etiquetas') + ')')) + '</span>' +
     '</div>';
   var list = document.createElement('div');
-  printQueue.forEach(function(item,i){
+  if(filteredEntries.length === 0){
+    list.innerHTML = '<div class="empty-msg">Nenhuma etiqueta encontrada para <b>' + escapeHTML(_queueSearchQuery.trim()) + '</b>.</div>';
+    c.appendChild(list);
+    return;
+  }
+  filteredEntries.forEach(function(entry){
+    var item = entry.item, i = entry.idx;
     var d = item.data || {};
     var isSel = (item.selected !== false);
     var fr = d.presetSizes || d.formato || 'amanhecer';
@@ -1860,7 +1891,22 @@ function renderQueue(){
     var ic = jg ? "✅" : "💾";
     var tipSave = jg ? "Já existe no Drive com este formato" : (state === 'format-changed' ? "Formato mudou — será criada NOVA etiqueta" : "Guardar este produto no Drive");
     var prClean = sanitizePrice(d.price).replace(/€\s*$/g, '').trim();
+    var prNum = parseFloat(prClean.replace(',', '.'));
     var pr = prClean ? (escapeHTML(prClean) + " €") : "S/ preço";
+    var oldClean = sanitizePrice(d.oldPrice).replace(/€\s*$/g, '').trim();
+    var oldNum = parseFloat(oldClean.replace(',', '.'));
+    var priceHtml = '<span class="db-price-pill">' + pr + '</span>';
+    if(isFinite(oldNum) && oldNum > 0 && isFinite(prNum) && oldNum > prNum){
+      var pct = Math.floor(((oldNum - prNum) / oldNum) * 100);
+      var oldFmt = oldNum.toLocaleString("pt-PT", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      priceHtml =
+        '<span class="q-price-group">' +
+          '<span class="q-old-price-pill" title="Preço antes">' + escapeHTML(oldFmt) + ' €</span>' +
+          '<span class="q-price-arrow" aria-hidden="true">→</span>' +
+          '<span class="db-price-pill" title="Novo preço">' + pr + '</span>' +
+          '<span class="q-discount-pill" title="Desconto">-' + pct + '%</span>' +
+        '</span>';
+    }
     var eanClean = String(d.ean || "").trim().toUpperCase();
     var refClean = String(d.internalCode || "").trim().toUpperCase();
     var ref = (refClean && refClean !== eanClean) ? ('<button type="button" class="db-ref-pill ean-copy-pill" data-copy-ean="' + escapeAttr(refClean) + '" title="Clique para copiar código">📋 ' + escapeHTML(refClean) + '</button>') : "";
@@ -1877,7 +1923,7 @@ function renderQueue(){
         '<div class="list-item-info">' +
           '<div class="db-title-row"><span class="db-name">' + escapeHTML(d.product || "Sem Nome") + '</span></div>' +
           '<div class="q-meta">' +
-            '<span class="db-price-pill">' + pr + '</span> ' +
+            priceHtml + ' ' +
             '<span class="fmt-badge ' + fmtClass(fr) + '">' + escapeHTML(fmtShort(fr)) + '</span> ' +
             eanPill + ' ' + ref + ' ' + ivaBadge + ' ' + stateBadge +
           '</div>' +
@@ -4690,6 +4736,32 @@ document.addEventListener("change", function(e){
       try{ var v = localStorage.getItem(KEY); if(v === "0") saved = false; }catch(e){}
       apply(saved, true);
       if(btn) btn.addEventListener("click", function(){ apply(document.body.classList.contains("no-picotado"), false); });
+    })();
+    // 🔍 Pesquisa rápida na Fila de Impressão
+    (function initQueueSearch(){
+      var inp = document.getElementById("queueSearchInput");
+      var clr = document.getElementById("queueSearchClear");
+      if(inp){
+        inp.addEventListener("input", function(){
+          _queueSearchQuery = inp.value || "";
+          renderQueue();
+        });
+        inp.addEventListener("keydown", function(e){
+          if(e.key === "Escape" && inp.value){
+            e.preventDefault();
+            inp.value = "";
+            _queueSearchQuery = "";
+            renderQueue();
+          }
+        });
+      }
+      if(clr){
+        clr.addEventListener("click", function(){
+          if(inp){ inp.value = ""; inp.focus(); }
+          _queueSearchQuery = "";
+          renderQueue();
+        });
+      }
     })();
     // 🎁 Controlos das Etiquetas de Oferta / Mimo ao Cliente
     (function initGiftModeControls(){

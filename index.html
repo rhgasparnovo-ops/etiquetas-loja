@@ -48,7 +48,7 @@
 <script src="https://cdn.jsdelivr.net/npm/localforage@1.10.0/dist/localforage.min.js"></script>
 <script src="https://accounts.google.com/gsi/client?hl=pt-PT" async defer></script>
 <link rel="preload" href="./logo-unificado.png?v=53" as="image">
-<link rel="stylesheet" href="./styles.css?v=59">
+<link rel="stylesheet" href="./styles.css?v=60">
 </head>
 <body data-view="editor" data-format="normal" class="auth-locked">
 <div class="auth-lock-screen" id="authLockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
@@ -442,6 +442,12 @@
           <div class="fila-import-bar">
             <button type="button" class="btn btn-ghost fila-import-btn" id="importPdfFilaBtn">📄 Importar PDF Oficial Amanhecer</button>
             <button type="button" class="btn btn-soft btn-sm fila-picotado-btn active" id="togglePicotadoBtn" title="Mostrar ou ocultar as linhas tracejadas de recorte nas etiquetas Amanhecer Oficial (70×40 mm)" aria-pressed="true">✂️ Picotado: LIGADO</button>
+          </div>
+          <div class="q-search-wrap" id="queueSearchWrap" style="display:none">
+            <span class="q-search-ico" aria-hidden="true">🔍</span>
+            <input type="search" id="queueSearchInput" class="q-search-input" placeholder="Pesquisar etiqueta por nome, código de barras ou referência…" autocomplete="off" spellcheck="false" aria-label="Pesquisar etiqueta na fila">
+            <span class="q-search-count" id="queueSearchCount"></span>
+            <button type="button" id="queueSearchClear" class="q-search-clear" title="Limpar pesquisa" aria-label="Limpar pesquisa" style="display:none">✕</button>
           </div>
           <div id="queueListContainer"><div class="empty-msg">A fila está vazia.<br>Preencha os dados no editor e clique em <b>➕ Adicionar à Fila</b>.</div></div>
         </div>

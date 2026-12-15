@@ -1462,3 +1462,20 @@ body.no-picotado #printZone.measure .print-sheet-amanhecer-oficial .label-card{b
   #printZone .promo-text,#printZone .print-date,#printZone .promo-dates,#printZone .iva-text{color:#000000!important}
   .auth-lock-screen{display:none!important}
 }
+
+/* === FILA DE IMPRESSÃO: PREÇO ANTES / NOVO / % + PESQUISA RÁPIDA === */
+.q-search-wrap{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0 12px;padding:0 12px;min-height:44px;background:#ffffff;border:1.5px solid var(--line,#e2e8f0);border-radius:14px;box-shadow:0 2px 6px rgba(15,23,42,.04);transition:border-color .18s,box-shadow .18s;box-sizing:border-box}
+.q-search-wrap:focus-within{border-color:var(--brand,#c8102e);box-shadow:0 0 0 3px rgba(200,16,46,.12),0 4px 12px rgba(15,23,42,.06)}
+.q-search-ico{font-size:15px;line-height:1;opacity:.65;flex-shrink:0}
+.q-search-input{flex:1 1 auto;min-width:0;border:none!important;background:transparent!important;outline:none!important;box-shadow:none!important;font-size:13.5px;font-weight:700;color:var(--ink,#0f172a);padding:9px 0!important;min-height:0!important}
+.q-search-input::placeholder{color:var(--ink-3,#64748b);font-weight:600}
+.q-search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.q-search-count{font-size:11px;font-weight:800;color:var(--ink-3,#64748b);background:var(--surface-2,#f1f5f9);padding:3px 9px;border-radius:999px;white-space:nowrap;flex-shrink:0;display:none}
+.q-search-count.show{display:inline-flex;align-items:center}
+.q-search-clear{width:28px;height:28px;border-radius:999px;border:none;background:var(--surface-2,#f1f5f9);color:var(--ink-2,#334155);font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:all .15s}
+.q-search-clear:hover{background:#fee2e2;color:#b91c1c}
+.q-price-group{display:inline-flex!important;align-items:center;flex-wrap:wrap;gap:5px;padding:2px 4px 2px 3px;background:#fff8f8;border:1px solid #fecdd3;border-radius:999px}
+.q-old-price-pill{display:inline-flex!important;align-items:center;padding:2px 7px;border-radius:999px;background:#f1f5f9;color:#64748b;font-size:11.5px;font-weight:800;text-decoration:line-through;text-decoration-color:#ef4444;text-decoration-thickness:1.6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.q-price-arrow{font-size:11px;font-weight:900;color:#94a3b8;line-height:1}
+.q-discount-pill{display:inline-flex!important;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#e11d48 0%,#b91c1c 100%);color:#ffffff;font-size:11.5px;font-weight:900;letter-spacing:-.01em;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(185,28,28,.28);white-space:nowrap}
+@media (max-width:480px){.q-search-wrap{padding:0 10px;min-height:42px}.q-search-input{font-size:13px}.q-old-price-pill,.q-discount-pill{font-size:11px}}
