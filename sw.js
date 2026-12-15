@@ -1,4 +1,4 @@
-const CACHE = 'balcao-v58';
+const CACHE = 'balcao-v59';
 const URLS = [
   './',
   './index.html',

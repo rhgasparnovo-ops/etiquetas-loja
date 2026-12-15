@@ -2969,9 +2969,12 @@ function fitPrintCardClean(card){
     if(footer && _vis(footer)){
       var fEls = [footer.querySelector('.promo-text'), footer.querySelector('.print-date'), footer.querySelector('.promo-dates'), footer.querySelector('.iva-text')].filter(function(el){ return el && _vis(el) && el.textContent && el.textContent.trim(); });
       var footerOverflows = function(){
-        if(footer.scrollWidth > footer.clientWidth + 0.5) return true;
+        if(footer.scrollWidth > footer.clientWidth + 0.5 || footer.scrollHeight > footer.clientHeight + 0.5) return true;
+        var fr = footer.getBoundingClientRect();
         for(var fi = 0; fi < fEls.length; fi++){
+          var fcr = fEls[fi].getBoundingClientRect();
           if(fEls[fi].scrollWidth > fEls[fi].clientWidth + 0.5) return true;
+          if(fr.width && (fcr.right > fr.right + 0.5 || fcr.bottom > fr.bottom + 0.5)) return true;
         }
         return false;
       };
@@ -2984,7 +2987,7 @@ function fitPrintCardClean(card){
       }
     }
 
-    // 5. Verificação global do cartão inteiro (garante 0px de corte no fundo/direita)
+    // 5. Verificação global do cartão inteiro (garante 0px de corte no fundo/direita/topo)
     var cardOverflows = function(){
       var cr = card.getBoundingClientRect();
       if(!cr.height || !cr.width) return false;
@@ -2994,7 +2997,7 @@ function fitPrintCardClean(card){
         if(!_vis(k)) continue;
         var kr = k.getBoundingClientRect();
         if(!kr.height && !kr.width) continue;
-        if(kr.bottom > cr.bottom + 0.8 || kr.right > cr.right + 0.8) return true;
+        if(kr.top < cr.top - 0.8 || kr.bottom > cr.bottom + 0.8 || kr.right > cr.right + 0.8) return true;
       }
       return false;
     };
@@ -3533,25 +3536,26 @@ async function gerarPDFBlob(){
           el.style.setProperty("padding", "0", "important");
           var gw = el.querySelector(".gift-wrap-luxo,.gift-wrap-botanico");
           if(gw){
-            if(eo.topRow) gw.style.setProperty("padding-top", "3mm", "important");
-            if(eo.leftCol) gw.style.setProperty("padding-left", "4.2mm", "important");
-            if(eo.rightCol) gw.style.setProperty("padding-right", "4.2mm", "important");
+            gw.style.setProperty("padding-bottom", "2.2mm", "important");
+            if(eo.topRow) gw.style.setProperty("padding-top", "5.0mm", "important");
+            if(eo.leftCol) gw.style.setProperty("padding-left", "5.5mm", "important");
+            if(eo.rightCol) gw.style.setProperty("padding-right", "5.5mm", "important");
           }
         } else {
-          var pTop = eo.topRow ? "3mm" : "1.6mm";
-          var pRight = eo.rightCol ? "4.5mm" : "1.8mm";
-          var pBottom = "0.4mm";
-          var pLeft = eo.leftCol ? "4.5mm" : "1.8mm";
+          var pTop = eo.topRow ? "5.0mm" : "2.2mm";
+          var pRight = eo.rightCol ? "5.5mm" : "2.2mm";
+          var pBottom = "2.2mm";
+          var pLeft = eo.leftCol ? "5.5mm" : "2.2mm";
           el.style.setProperty("padding", pTop + " " + pRight + " " + pBottom + " " + pLeft, "important");
-          el.style.setProperty("--header-h", "13.5%", "important");
+          el.style.setProperty("--header-h", "13.8%", "important");
           var ft = el.querySelector(".footer-container");
-          if(ft){ ft.style.setProperty("height", "7.8%", "important"); ft.style.setProperty("padding", "0.5px 1px 0 1px", "important"); }
+          if(ft){ ft.style.setProperty("height", "8.5%", "important"); ft.style.setProperty("padding", "0.5px 1px 0 1px", "important"); }
           var bc = el.querySelector(".barcode-container");
           if(bc){
             var hasDep = !!(el.querySelector(".deposit-row.show"));
-            bc.style.setProperty("height", hasDep ? "14.2%" : "15.5%", "important");
+            bc.style.setProperty("height", hasDep ? "14.0%" : "15.8%", "important");
             var svgWrap = bc.querySelector(".svg-container");
-            if(svgWrap){ svgWrap.style.setProperty("height", "78%", "important"); }
+            if(svgWrap){ svgWrap.style.setProperty("height", "76%", "important"); }
             var svgEl = bc.querySelector("svg"); if(svgEl) svgEl.style.setProperty("width", "78%", "important");
             var eanTxt = bc.querySelector(".ean-text"); if(eanTxt){ eanTxt.style.setProperty("color", "#000000", "important"); eanTxt.style.setProperty("font-weight", "900", "important"); eanTxt.style.setProperty("font-size", "clamp(5.8px,1.7cqw,8.5px)", "important"); }
           }
