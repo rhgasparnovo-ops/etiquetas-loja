@@ -1476,7 +1476,6 @@ function setFormData(d){
   if(!d) return;
   currentFormId = d._id||null;
   var fv = d.presetSizes||d.formato||"amanhecer_oficial";
-  if(fv === "amanhecer") fv = "amanhecer_oficial";
   var selPreset = $("presetSizes");
   var opt = selPreset.querySelector('option[value="'+fv+'"]');
   if(opt){
